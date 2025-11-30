@@ -1,0 +1,223 @@
+/* eslint-disable no-console */
+import fs from "fs";
+import path from "path";
+
+import { db, schema } from "../schema";
+
+const SEEDING_DATA_PATH = path.resolve(__dirname, "./seeding-data.json");
+const COMBINATION_SIZE = 6;
+
+interface InputData {
+  traits: { name: string }[];
+  troops: { name: string; traits: string[] }[];
+}
+
+interface NamedEntity {
+  id: number;
+  name: string;
+}
+
+function loadSeedingData(): InputData | null {
+  try {
+    const fileContent = fs.readFileSync(SEEDING_DATA_PATH, "utf8");
+    return JSON.parse(fileContent);
+  } catch (error) {
+    console.error("Failed to load seeding data:", error);
+    return null;
+  }
+}
+
+async function clearDatabase() {
+  console.log("Clearing previous data...");
+  await db.delete(schema.traitsToCombinations);
+  await db.delete(schema.troopsToCombinations);
+  await db.delete(schema.traitsToTroops);
+  await db.delete(schema.combinations);
+  await db.delete(schema.troops);
+  await db.delete(schema.traits);
+}
+
+async function seedTraits(traits: { name: string }[]) {
+  console.log("Creating Traits...");
+  const created = await db.insert(schema.traits).values(traits).returning();
+  console.log(`Created ${created.length} traits.`);
+  return created;
+}
+
+async function seedTroops(troops: { name: string }[]) {
+  console.log("Creating Troops...");
+  const troopValues = troops.map((t) => ({ name: t.name }));
+  const created = await db
+    .insert(schema.troops)
+    .values(troopValues)
+    .returning();
+  console.log(`Created ${created.length} troops.`);
+  return created;
+}
+
+function createIdMap(entities: NamedEntity[]): Record<string, number> {
+  return entities.reduce(
+    (acc, entity) => {
+      acc[entity.name] = entity.id;
+      return acc;
+    },
+    {} as Record<string, number>,
+  );
+}
+
+async function assignTraits(
+  inputTroops: InputData["troops"],
+  dbTroops: NamedEntity[],
+  dbTraits: NamedEntity[],
+) {
+  console.log("Assigning Traits to Troops...");
+
+  const traitMap = createIdMap(dbTraits);
+  const troopMap = createIdMap(dbTroops);
+  const traitToTroopRows: { traitId: number; troopId: number }[] = [];
+
+  for (const troop of inputTroops) {
+    const troopId = troopMap[troop.name];
+
+    if (troopId == null) {
+      console.warn(`Troop not found: ${troop.name}`);
+      continue;
+    }
+
+    for (const traitName of troop.traits) {
+      const traitId = traitMap[traitName];
+
+      if (traitId == null) {
+        console.warn(`Trait not found for ${troop.name}: ${traitName}`);
+        continue;
+      }
+
+      traitToTroopRows.push({ traitId, troopId });
+    }
+  }
+
+  if (traitToTroopRows.length > 0) {
+    await db.insert(schema.traitsToTroops).values(traitToTroopRows);
+    console.log(
+      `Assigned ${traitToTroopRows.length} trait-to-troop relations.`,
+    );
+  } else {
+    console.log("No relations to insert.");
+  }
+}
+
+async function seedCombinations(
+  dbTroops: NamedEntity[],
+  troopToTraitMap: Record<number, number[]>,
+) {
+  function getArrayCombinations<T>(array: T[], n: number): T[][] {
+    if (n === 0) {
+      return [[]];
+    }
+
+    if (array.length === 0) {
+      return [];
+    }
+
+    const [first, ...rest] = array;
+    const withFirst = getArrayCombinations(rest, n - 1).map((combination) => [
+      first,
+      ...combination,
+    ]);
+    const withoutFirst = getArrayCombinations(rest, n);
+    return [...withFirst, ...withoutFirst];
+  }
+
+  console.log(`Generating Combinations (Size: ${COMBINATION_SIZE})...`);
+
+  const combinations = getArrayCombinations(dbTroops, COMBINATION_SIZE);
+  console.log(`Generated ${combinations.length} unique combinations.`);
+
+  let processedCount = 0;
+
+  for (const combination of combinations) {
+    const [createdCombination] = await db
+      .insert(schema.combinations)
+      .values({})
+      .returning();
+
+    const combinationId = createdCombination.id;
+
+    const troopLinks = combination.map((troop) => ({
+      combinationId,
+      troopId: troop.id,
+    }));
+
+    const traitCounts = new Map<number, number>();
+
+    combination.forEach((troop) => {
+      const traits = troopToTraitMap[troop.id] || [];
+      traits.forEach((tId) => {
+        const currentCount = traitCounts.get(tId) || 0;
+        traitCounts.set(tId, currentCount + 1);
+      });
+    });
+
+    const traitLinks = Array.from(traitCounts.entries()).map(
+      ([traitId, count]) => ({
+        combinationId,
+        traitId,
+        traitCount: count,
+      }),
+    );
+
+    if (troopLinks.length) {
+      await db.insert(schema.troopsToCombinations).values(troopLinks);
+    }
+
+    if (traitLinks.length) {
+      await db.insert(schema.traitsToCombinations).values(traitLinks);
+    }
+
+    processedCount++;
+    if (processedCount % 100 === 0) {
+      console.log(`Seeded ${processedCount} combinations...`);
+    }
+  }
+
+  console.log("Combinations seeding finished.");
+}
+
+async function main() {
+  console.log("Starting Seed");
+
+  const data = loadSeedingData();
+  if (data == null) {
+    return;
+  }
+
+  await clearDatabase();
+
+  const createdTraits = await seedTraits(data.traits);
+  const createdTroops = await seedTroops(data.troops);
+
+  await assignTraits(data.troops, createdTroops, createdTraits);
+
+  const traitNameMap = createIdMap(createdTraits);
+  const troopNameMap = createIdMap(createdTroops);
+
+  const troopToTraitIds: Record<number, number[]> = {};
+
+  data.troops.forEach((tInput) => {
+    const tId = troopNameMap[tInput.name];
+    if (tId) {
+      const tIds = tInput.traits
+        .map((name) => traitNameMap[name])
+        .filter((id): id is number => id !== undefined);
+      troopToTraitIds[tId] = tIds;
+    }
+  });
+
+  await seedCombinations(createdTroops, troopToTraitIds);
+
+  console.log("Seeding Complete.");
+}
+
+main();
+
+// .sort((a, b) => a.name.localeCompare(b.name)),

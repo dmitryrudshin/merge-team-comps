@@ -1,0 +1,65 @@
+import {
+  integer,
+  pgTable,
+  primaryKey,
+  serial,
+  text,
+} from "drizzle-orm/pg-core";
+
+export const traits = pgTable("traits", {
+  id: serial().primaryKey(),
+  name: text().notNull(),
+});
+
+export const troops = pgTable("troops", {
+  id: serial().primaryKey(),
+  name: text().notNull(),
+});
+
+export const combinations = pgTable("combinations", {
+  id: serial().primaryKey(),
+});
+
+export const traitsToTroops = pgTable(
+  "traits_to_troops",
+  {
+    traitId: integer("trait_id")
+      .notNull()
+      .references(() => traits.id),
+    troopId: integer("troop_id")
+      .notNull()
+      .references(() => troops.id),
+  },
+  (table) => [primaryKey({ columns: [table.traitId, table.troopId] })],
+);
+
+export const troopsToCombinations = pgTable(
+  "troops_to_combinations",
+  {
+    troopId: integer("troop_id")
+      .notNull()
+      .references(() => troops.id),
+    combinationId: integer("combination_id")
+      .notNull()
+      .references(() => combinations.id),
+  },
+  (table) => [primaryKey({ columns: [table.troopId, table.combinationId] })],
+);
+
+export const traitsToCombinations = pgTable(
+  "traits_to_combinations",
+  {
+    traitId: integer("trait_id")
+      .notNull()
+      .references(() => traits.id),
+    combinationId: integer("combination_id")
+      .notNull()
+      .references(() => combinations.id),
+    traitCount: integer().notNull(),
+  },
+  (table) => [
+    primaryKey({
+      columns: [table.traitId, table.combinationId],
+    }),
+  ],
+);

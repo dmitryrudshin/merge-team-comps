@@ -1,0 +1,20 @@
+import { InferSelectModel } from "drizzle-orm";
+
+import { schema } from "@/db/schema";
+
+export type Troop = InferSelectModel<typeof schema.troops>;
+export type Trait = InferSelectModel<typeof schema.traits>;
+export type Combination = InferSelectModel<typeof schema.combinations>;
+
+export type TroopWithTraits = Troop & { traits?: Trait[] };
+export type CombinationWithRelations = Combination & {
+  troops?: TroopWithTraits[];
+  traits?: Trait[];
+};
+
+export interface Pagination {
+  page: number;
+  pageSize: number;
+  totalItems: number;
+  totalPages: number;
+}

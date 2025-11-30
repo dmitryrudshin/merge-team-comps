@@ -1,0 +1,27 @@
+{
+  "traits": [
+    { "name": "ace" },
+    { "name": "assassin" },
+    { "name": "blaster" },
+    { "name": "brawler" },
+    { "name": "brutalist" },
+    { "name": "clan" },
+    { "name": "giant" },
+    { "name": "goblin" },
+    { "name": "pekka" },
+    { "name": "noble" },
+    { "name": "ranger" },
+    { "name": "superstar" },
+    { "name": "undead" }
+  ],
+  "troops": [
+    { "name": "Mini P.E.K.K.A.", "traits": ["pekka", "brutalist"] },
+    { "name": "Goblin", "traits": ["goblin", "assassin"] },
+    { "name": "Spear Goblin", "traits": ["goblin", "blaster"] },
+    { "name": "Barbarian", "traits": ["brawler", "clan"] },
+    { "name": "Skeleton Dragons", "traits": ["ranger", "undead"] },
+    { "name": "Wizard", "traits": ["blaster", "clan"] },
+    { "name": "Royal Giant", "traits": ["giant", "ranger"] },
+    { "name": "Musketeer", "traits": ["noble", "superstar"] }
+  ]
+}
