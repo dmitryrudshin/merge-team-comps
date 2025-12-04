@@ -1,20 +1,29 @@
 "use client";
 
+import { useInfiniteQuery } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
-import { useState } from "react";
 
 import { CombinationCard } from "@/components/combination-card";
 import { getCombinations } from "@/lib/data/combinations";
 import { CombinationWithRelations, Pagination } from "@/lib/types";
 
+import { useFilters } from "./providers/filters-context";
 import { Button } from "./ui/button";
 
-export async function fetchCombinationsAction(page: number, pageSize: number) {
+async function fetchCombinationsPage({
+  selectedTraits,
+  pageParam,
+  pageSize,
+}: {
+  selectedTraits: number[];
+  pageParam: number;
+  pageSize: number;
+}) {
   const { data, meta } = await getCombinations({
-    page,
+    requiredTraits: selectedTraits,
+    page: pageParam,
     pageSize,
   });
-
   return { data, meta };
 }
 
@@ -25,59 +34,91 @@ export function CombinationList({
   initialCombinations: CombinationWithRelations[];
   initialPagination: Pagination;
 }) {
-  const [combinations, setCombinations] =
-    useState<CombinationWithRelations[]>(initialCombinations);
-  const [page, setPage] = useState(1);
-  const [isLoading, setIsLoading] = useState(false);
-  const [hasMore, setHasMore] = useState(initialPagination.totalPages > 1);
+  const { selectedTraits } = useFilters();
 
-  const loadMore = async () => {
-    if (isLoading || !hasMore) return;
+  const {
+    data,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    status,
+    error,
+  } = useInfiniteQuery({
+    queryKey: ["combinations", selectedTraits],
+    initialData: {
+      pages: [
+        {
+          data: initialCombinations,
+          meta: initialPagination,
+        },
+      ],
+      pageParams: [1],
+    },
+    initialPageParam: 1,
 
-    setIsLoading(true);
-    const nextPage = page + 1;
+    queryFn: ({ pageParam }) =>
+      fetchCombinationsPage({
+        pageParam,
+        selectedTraits,
+        pageSize: initialPagination.pageSize,
+      }),
 
-    try {
-      const { data: newCombinations, meta } = await fetchCombinationsAction(
-        nextPage,
-        initialPagination.pageSize,
-      );
-
-      setCombinations((prev) => [...prev, ...newCombinations]);
-      setPage(nextPage);
-
-      if (nextPage >= meta.totalPages) {
-        setHasMore(false);
+    getNextPageParam: (lastPage) => {
+      if (lastPage.meta.page < lastPage.meta.totalPages) {
+        return lastPage.meta.page + 1;
       }
-    } catch (error) {
-      console.error("Failed to load more combinations:", error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
+      return undefined;
+    },
+  });
+
+  const combinations = data?.pages.flatMap((page) => page.data) ?? [];
+
+  if (status === "error") {
+    return (
+      <div className="text-destructive py-10 text-center">
+        <p>Failed to load combinations.</p>
+        <p className="text-muted-foreground text-sm">
+          {(error as Error).message}
+        </p>
+      </div>
+    );
+  }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <div className="space-y-4">
         {combinations.map((combination) => (
           <CombinationCard key={combination.id} combination={combination} />
         ))}
       </div>
 
-      {hasMore && (
-        <div className="flex justify-center pt-4">
-          <Button onClick={loadMore} disabled={isLoading} variant="outline">
-            {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            {isLoading ? "Loading..." : "Load More"}
-          </Button>
-        </div>
-      )}
+      <div className="flex flex-col items-center justify-center gap-4 pt-4">
+        {isFetchingNextPage && (
+          <Loader2 className="text-muted-foreground h-6 w-6 animate-spin" />
+        )}
 
-      {!hasMore && combinations.length > 0 && (
-        <p className="text-muted-foreground mt-4 text-center text-sm">
-          No more combinations to load.
-        </p>
-      )}
+        {!isFetchingNextPage && hasNextPage && (
+          <Button
+            onClick={() => fetchNextPage()}
+            variant="outline"
+            className="min-w-[150px]"
+          >
+            Load More
+          </Button>
+        )}
+
+        {!hasNextPage && combinations.length > 0 && (
+          <p className="text-muted-foreground text-sm">
+            No more combinations to load.
+          </p>
+        )}
+
+        {combinations.length === 0 && (
+          <div className="text-muted-foreground py-8 text-center">
+            No combinations found for these filters.
+          </div>
+        )}
+      </div>
     </div>
   );
 }
