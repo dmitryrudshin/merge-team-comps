@@ -18,3 +18,9 @@ export interface Pagination {
   totalItems: number;
   totalPages: number;
 }
+
+export interface Filters {
+  requiredTraits: number[];
+  minActive2Traits: number | null;
+  minActive4Traits: number | null;
+}

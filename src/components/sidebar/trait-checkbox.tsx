@@ -2,13 +2,13 @@
 
 import { Trait } from "@/lib/types";
 
-import { useFilters } from "./providers/filters-context";
-import { Checkbox } from "./ui/checkbox";
-import { Label } from "./ui/label";
+import { useFilters } from "../providers/filters-provider";
+import { Checkbox } from "../ui/checkbox";
+import { Label } from "../ui/label";
 
 export function TraitCheckbox({ trait }: { trait: Trait }) {
-  const { selectedTraits, toggleTrait } = useFilters();
-  const isChecked = selectedTraits.includes(trait.id);
+  const { filters, toggleTrait } = useFilters();
+  const isChecked = filters.requiredTraits.includes(trait.id);
 
   return (
     <Label className="hover:bg-accent/50 flex items-start gap-3 rounded-lg border p-3 has-aria-checked:border-blue-600 has-aria-checked:bg-blue-50 dark:has-aria-checked:border-blue-900 dark:has-aria-checked:bg-blue-950">

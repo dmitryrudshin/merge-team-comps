@@ -3,38 +3,41 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
 
-import { CombinationCard } from "@/components/combination-card";
 import { getCombinations } from "@/lib/data/combinations";
-import { CombinationWithRelations, Pagination } from "@/lib/types";
+import { CombinationWithRelations, Filters, Pagination } from "@/lib/types";
 
-import { useFilters } from "./providers/filters-context";
-import { Button } from "./ui/button";
+import { useFilters } from "../providers/filters-provider";
+import { Button } from "../ui/button";
+import { CombinationCard } from "./combination-card";
 
 async function fetchCombinationsPage({
-  selectedTraits,
-  pageParam,
-  pageSize,
+  filters,
+  pagination: { page, pageSize },
 }: {
-  selectedTraits: number[];
-  pageParam: number;
-  pageSize: number;
+  filters: Filters;
+  pagination: {
+    page: number;
+    pageSize: number;
+  };
 }) {
   const { data, meta } = await getCombinations({
-    requiredTraits: selectedTraits,
-    page: pageParam,
-    pageSize,
+    filters,
+    pagination: {
+      page,
+      pageSize,
+    },
   });
   return { data, meta };
 }
 
 export function CombinationList({
-  initialCombinations,
-  initialPagination,
+  initialData,
+  initialMeta,
 }: {
-  initialCombinations: CombinationWithRelations[];
-  initialPagination: Pagination;
+  initialData: CombinationWithRelations[];
+  initialMeta: Pagination;
 }) {
-  const { selectedTraits } = useFilters();
+  const { filters } = useFilters();
 
   const {
     data,
@@ -44,12 +47,12 @@ export function CombinationList({
     status,
     error,
   } = useInfiniteQuery({
-    queryKey: ["combinations", selectedTraits],
+    queryKey: ["combinations", filters],
     initialData: {
       pages: [
         {
-          data: initialCombinations,
-          meta: initialPagination,
+          data: initialData,
+          meta: initialMeta,
         },
       ],
       pageParams: [1],
@@ -58,9 +61,11 @@ export function CombinationList({
 
     queryFn: ({ pageParam }) =>
       fetchCombinationsPage({
-        pageParam,
-        selectedTraits,
-        pageSize: initialPagination.pageSize,
+        filters,
+        pagination: {
+          page: pageParam,
+          pageSize: initialMeta.pageSize,
+        },
       }),
 
     getNextPageParam: (lastPage) => {
@@ -76,10 +81,8 @@ export function CombinationList({
   if (status === "error") {
     return (
       <div className="text-destructive py-10 text-center">
-        <p>Failed to load combinations.</p>
-        <p className="text-muted-foreground text-sm">
-          {(error as Error).message}
-        </p>
+        <p className="text-semibold">Failed to load combinations.</p>
+        <p className="text-muted-foreground text-sm">{error.message}</p>
       </div>
     );
   }

@@ -5,24 +5,20 @@ import { SQL, and, count, eq, exists, gte } from "drizzle-orm";
 import { db } from "@/db/schema";
 import { combinations, traitsToCombinations } from "@/db/schema/tables";
 
-export type PaginationOptions = {
-  page?: number;
-  pageSize?: number;
-};
+import { Filters } from "../types";
 
-export type FilterOptions = {
-  requiredTraits?: number[];
-  traitsOf2?: number[];
-  traitsOf4?: number[];
-};
-
-export async function getCombinations(
-  options?: FilterOptions & PaginationOptions,
-) {
-  const page = options?.page || 1;
-  const pageSize = options?.pageSize || 10;
+export async function getCombinations(options?: {
+  filters?: Filters;
+  pagination?: {
+    page?: number;
+    pageSize?: number;
+  };
+}) {
+  const page = options?.pagination?.page || 1;
+  const pageSize = options?.pagination?.pageSize || 10;
   const offset = (page - 1) * pageSize;
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   function buildWhereClause(table: any) {
     if (options == null) {
       return undefined;
@@ -45,23 +41,23 @@ export async function getCombinations(
       );
     };
 
-    if (options.requiredTraits?.length) {
-      options.requiredTraits.forEach((traitId) =>
+    if (options.filters?.requiredTraits?.length) {
+      options.filters?.requiredTraits.forEach((traitId) =>
         conditions.push(hasTraitWithCount(traitId, 1)),
       );
     }
 
-    if (options.traitsOf2?.length) {
-      options.traitsOf2.forEach((traitId) =>
-        conditions.push(hasTraitWithCount(traitId, 2)),
-      );
-    }
+    // if (options.filters.active2TraitsCount?.length) {
+    //   options.filters.active2TraitsCount.forEach((traitId) =>
+    //     conditions.push(hasTraitWithCount(traitId, 2)),
+    //   );
+    // }
 
-    if (options.traitsOf4?.length) {
-      options.traitsOf4.forEach((traitId) =>
-        conditions.push(hasTraitWithCount(traitId, 4)),
-      );
-    }
+    // if (options.filters.traitsOf4?.length) {
+    //   options.filters.traitsOf4.forEach((traitId) =>
+    //     conditions.push(hasTraitWithCount(traitId, 4)),
+    //   );
+    // }
 
     return conditions.length > 0 ? and(...conditions) : undefined;
   }

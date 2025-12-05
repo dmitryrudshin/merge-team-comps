@@ -2,10 +2,14 @@
 
 import { ReactNode, createContext, useContext, useState } from "react";
 
+import { Filters } from "@/lib/types";
+
 const FiltersContext = createContext<
   | {
-      selectedTraits: number[];
+      filters: Filters;
       toggleTrait: (traitId: number) => void;
+      setMinActive2Traits: (count: number | null) => void;
+      setMinActive4Traits: (count: number | null) => void;
       resetFilters: () => void;
     }
   | undefined
@@ -13,6 +17,8 @@ const FiltersContext = createContext<
 
 export function FiltersProvider({ children }: { children: ReactNode }) {
   const [selectedTraits, setSelectedTraits] = useState<number[]>([]);
+  const [minActive2Traits, setMinActive2Traits] = useState<number | null>(null);
+  const [minActive4Traits, setMinActive4Traits] = useState<number | null>(null);
 
   const toggleTrait = (traitId: number) => {
     setSelectedTraits((prev) =>
@@ -25,11 +31,21 @@ export function FiltersProvider({ children }: { children: ReactNode }) {
   const resetFilters = () => setSelectedTraits([]);
 
   return (
-    <FiltersContext.Provider
-      value={{ selectedTraits, toggleTrait, resetFilters }}
+    <FiltersContext
+      value={{
+        filters: {
+          requiredTraits: selectedTraits,
+          minActive2Traits: minActive2Traits,
+          minActive4Traits: minActive4Traits,
+        },
+        setMinActive2Traits,
+        setMinActive4Traits,
+        toggleTrait,
+        resetFilters,
+      }}
     >
       {children}
-    </FiltersContext.Provider>
+    </FiltersContext>
   );
 }
 
