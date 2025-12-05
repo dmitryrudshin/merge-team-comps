@@ -9,7 +9,7 @@ export type Combination = InferSelectModel<typeof schema.combinations>;
 export type TroopWithTraits = Troop & { traits?: Trait[] };
 export type CombinationWithRelations = Combination & {
   troops?: TroopWithTraits[];
-  traits?: Trait[];
+  traits?: (Trait & { traitCount: number })[];
 };
 
 export interface Pagination {

@@ -1,6 +1,16 @@
 "use server";
 
-import { SQL, and, asc, count, desc, eq, exists, gte } from "drizzle-orm";
+import {
+  SQL,
+  and,
+  asc,
+  count,
+  desc,
+  eq,
+  exists,
+  gte,
+  inArray,
+} from "drizzle-orm";
 import { PgColumn } from "drizzle-orm/pg-core";
 
 import { db } from "@/db/schema";
@@ -22,27 +32,22 @@ export async function getCombinations(options?: {
 
   function buildOrderByClause() {
     const { field = "id", direction = "asc" } = options?.sorting || {};
-
     const sortableColumns: Record<string, PgColumn | undefined> = {
       elixir: combinations.elixir,
       id: combinations.id,
     };
-
     const column = sortableColumns[field];
-
     if (!column) {
       return asc(combinations.id);
     }
-
     return direction === "desc" ? desc(column) : asc(column);
   }
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   function buildWhereClause(table: any) {
-    if (options == null) {
+    if (!options) {
       return undefined;
     }
-
     const conditions: SQL<unknown>[] = [];
 
     const hasTraitWithCount = (traitId: number, minCount: number) => {
@@ -61,39 +66,50 @@ export async function getCombinations(options?: {
     };
 
     if (options.filters?.requiredTraits?.length) {
-      options.filters?.requiredTraits.forEach((traitId) =>
-        conditions.push(hasTraitWithCount(traitId, 1)),
+      options.filters.requiredTraits.forEach((traitId) =>
+        conditions.push(hasTraitWithCount(traitId, 2)),
       );
     }
-
-    // if (options.filters.active2TraitsCount?.length) {
-    //   options.filters.active2TraitsCount.forEach((traitId) =>
-    //     conditions.push(hasTraitWithCount(traitId, 2)),
-    //   );
-    // }
-
-    // if (options.filters.traitsOf4?.length) {
-    //   options.filters.traitsOf4.forEach((traitId) =>
-    //     conditions.push(hasTraitWithCount(traitId, 4)),
-    //   );
-    // }
 
     return conditions.length > 0 ? and(...conditions) : undefined;
   }
 
-  const dataQuery = db.query.combinations.findMany({
-    where: (table) => buildWhereClause(table),
+  const idsQuery = db
+    .select({ id: combinations.id })
+    .from(combinations)
+    .where(buildWhereClause(combinations))
+    .orderBy(buildOrderByClause())
+    .limit(pageSize)
+    .offset(offset);
+
+  const countQuery = db
+    .select({ value: count() })
+    .from(combinations)
+    .where(buildWhereClause(combinations));
+
+  const [idsResult, totalResult] = await Promise.all([idsQuery, countQuery]);
+
+  const totalItems = totalResult[0].value;
+  const totalPages = Math.ceil(totalItems / pageSize);
+
+  if (idsResult.length === 0) {
+    return {
+      data: [],
+      meta: { page, pageSize, totalItems, totalPages },
+    };
+  }
+
+  const targetedIds = idsResult.map((r) => r.id);
+
+  const rawData = await db.query.combinations.findMany({
+    where: inArray(combinations.id, targetedIds),
     orderBy: buildOrderByClause(),
-    limit: pageSize,
-    offset: offset,
     with: {
       troopsToCombinations: {
-        columns: {},
         with: {
           troop: {
             with: {
               traitsToTroops: {
-                columns: {},
                 with: { trait: true },
               },
             },
@@ -106,17 +122,7 @@ export async function getCombinations(options?: {
     },
   });
 
-  const countQuery = db
-    .select({ value: count() })
-    .from(combinations)
-    .where(buildWhereClause(combinations));
-
-  const [data, totalResult] = await Promise.all([dataQuery, countQuery]);
-
-  const totalItems = totalResult[0].value;
-  const totalPages = Math.ceil(totalItems / pageSize);
-
-  const formattedData = data.map((combination) => {
+  const formattedData = rawData.map((combination) => {
     return {
       id: combination.id,
       elixir: combination.elixir,
@@ -125,6 +131,7 @@ export async function getCombinations(options?: {
         name: troop.troop.name,
         elixir: troop.troop.elixir,
         traits: troop.troop.traitsToTroops.map((trait) => trait.trait),
+        imageUrl: troop.troop.imageUrl,
       })),
       traits: combination.traitsToCombinations.map((trait) => ({
         id: trait.trait.id,

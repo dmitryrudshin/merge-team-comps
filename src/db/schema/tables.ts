@@ -1,4 +1,5 @@
 import {
+  index,
   integer,
   numeric,
   pgTable,
@@ -16,12 +17,17 @@ export const troops = pgTable("troops", {
   id: serial().primaryKey(),
   name: text().notNull(),
   elixir: integer().notNull(),
+  imageUrl: text("image_url").notNull(),
 });
 
-export const combinations = pgTable("combinations", {
-  id: serial().primaryKey(),
-  elixir: numeric({ precision: 10, scale: 2 }).notNull(),
-});
+export const combinations = pgTable(
+  "combinations",
+  {
+    id: serial().primaryKey(),
+    elixir: numeric({ precision: 10, scale: 2 }).notNull(),
+  },
+  (table) => [index("elixir_idx").on(table.elixir)],
+);
 
 export const traitsToTroops = pgTable(
   "traits_to_troops",
@@ -46,7 +52,10 @@ export const troopsToCombinations = pgTable(
       .notNull()
       .references(() => combinations.id),
   },
-  (table) => [primaryKey({ columns: [table.troopId, table.combinationId] })],
+  (table) => [
+    primaryKey({ columns: [table.troopId, table.combinationId] }),
+    index("troops_combination_idx").on(table.combinationId),
+  ],
 );
 
 export const traitsToCombinations = pgTable(
@@ -64,5 +73,10 @@ export const traitsToCombinations = pgTable(
     primaryKey({
       columns: [table.traitId, table.combinationId],
     }),
+    index("trait_combination_idx").on(
+      table.combinationId,
+      table.traitId,
+      table.traitCount,
+    ),
   ],
 );

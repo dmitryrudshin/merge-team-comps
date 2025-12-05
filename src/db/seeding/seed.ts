@@ -5,11 +5,16 @@ import path from "path";
 import { db, schema } from "../schema";
 
 const SEEDING_DATA_PATH = path.resolve(__dirname, "./seeding-data.json");
-const COMBINATION_SIZE = 6;
+const COMBINATION_SIZE = 4;
 
 interface InputData {
   traits: { name: string }[];
-  troops: { name: string; elixir: number; traits: string[] }[];
+  troops: {
+    name: string;
+    elixir: number;
+    traits: string[];
+    imageUrl: string;
+  }[];
 }
 
 interface DbTrait {
@@ -21,6 +26,7 @@ interface DbTroop {
   id: number;
   name: string;
   elixir: number;
+  imageUrl: string;
 }
 
 function loadSeedingData(): InputData | null {
@@ -50,7 +56,9 @@ async function seedTraits(traits: { name: string }[]) {
   return created;
 }
 
-async function seedTroops(troops: { name: string; elixir: number }[]) {
+async function seedTroops(
+  troops: { name: string; elixir: number; imageUrl: string }[],
+) {
   console.log("Creating Troops...");
   const created = await db
     .insert(schema.troops)
@@ -58,6 +66,7 @@ async function seedTroops(troops: { name: string; elixir: number }[]) {
       troops.map((troop) => ({
         name: troop.name,
         elixir: troop.elixir,
+        imageUrl: troop.imageUrl,
       })),
     )
     .returning();
