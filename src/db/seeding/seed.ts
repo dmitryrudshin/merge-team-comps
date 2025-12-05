@@ -9,12 +9,18 @@ const COMBINATION_SIZE = 6;
 
 interface InputData {
   traits: { name: string }[];
-  troops: { name: string; traits: string[] }[];
+  troops: { name: string; elixir: number; traits: string[] }[];
 }
 
-interface NamedEntity {
+interface DbTrait {
   id: number;
   name: string;
+}
+
+interface DbTroop {
+  id: number;
+  name: string;
+  elixir: number;
 }
 
 function loadSeedingData(): InputData | null {
@@ -44,18 +50,22 @@ async function seedTraits(traits: { name: string }[]) {
   return created;
 }
 
-async function seedTroops(troops: { name: string }[]) {
+async function seedTroops(troops: { name: string; elixir: number }[]) {
   console.log("Creating Troops...");
-  const troopValues = troops.map((t) => ({ name: t.name }));
   const created = await db
     .insert(schema.troops)
-    .values(troopValues)
+    .values(
+      troops.map((troop) => ({
+        name: troop.name,
+        elixir: troop.elixir,
+      })),
+    )
     .returning();
   console.log(`Created ${created.length} troops.`);
   return created;
 }
 
-function createIdMap(entities: NamedEntity[]): Record<string, number> {
+function createIdMap(entities: DbTroop[] | DbTrait[]): Record<string, number> {
   return entities.reduce(
     (acc, entity) => {
       acc[entity.name] = entity.id;
@@ -67,8 +77,8 @@ function createIdMap(entities: NamedEntity[]): Record<string, number> {
 
 async function assignTraits(
   inputTroops: InputData["troops"],
-  dbTroops: NamedEntity[],
-  dbTraits: NamedEntity[],
+  dbTroops: DbTroop[],
+  dbTraits: DbTrait[],
 ) {
   console.log("Assigning Traits to Troops...");
 
@@ -107,7 +117,7 @@ async function assignTraits(
 }
 
 async function seedCombinations(
-  dbTroops: NamedEntity[],
+  dbTroops: DbTroop[],
   troopToTraitMap: Record<number, number[]>,
 ) {
   function getArrayCombinations<T>(array: T[], n: number): T[][] {
@@ -136,9 +146,14 @@ async function seedCombinations(
   let processedCount = 0;
 
   for (const combination of combinations) {
+    const averageElixir =
+      combination.reduce((acc, dbTroop) => {
+        return (acc += dbTroop.elixir);
+      }, 0) / COMBINATION_SIZE;
+
     const [createdCombination] = await db
       .insert(schema.combinations)
-      .values({})
+      .values({ elixir: averageElixir.toFixed(2) })
       .returning();
 
     const combinationId = createdCombination.id;

@@ -1,5 +1,6 @@
 import {
   integer,
+  numeric,
   pgTable,
   primaryKey,
   serial,
@@ -14,10 +15,12 @@ export const traits = pgTable("traits", {
 export const troops = pgTable("troops", {
   id: serial().primaryKey(),
   name: text().notNull(),
+  elixir: integer().notNull(),
 });
 
 export const combinations = pgTable("combinations", {
   id: serial().primaryKey(),
+  elixir: numeric({ precision: 10, scale: 2 }).notNull(),
 });
 
 export const traitsToTroops = pgTable(

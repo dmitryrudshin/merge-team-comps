@@ -4,7 +4,12 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
 
 import { getCombinations } from "@/lib/data/combinations";
-import { CombinationWithRelations, Filters, Pagination } from "@/lib/types";
+import {
+  CombinationWithRelations,
+  Filters,
+  Pagination,
+  Sorting,
+} from "@/lib/types";
 
 import { useFilters } from "../providers/filters-provider";
 import { Button } from "../ui/button";
@@ -12,9 +17,11 @@ import { CombinationCard } from "./combination-card";
 
 async function fetchCombinationsPage({
   filters,
+  sorting,
   pagination: { page, pageSize },
 }: {
   filters: Filters;
+  sorting: Sorting;
   pagination: {
     page: number;
     pageSize: number;
@@ -22,6 +29,7 @@ async function fetchCombinationsPage({
 }) {
   const { data, meta } = await getCombinations({
     filters,
+    sorting,
     pagination: {
       page,
       pageSize,
@@ -37,7 +45,7 @@ export function CombinationList({
   initialData: CombinationWithRelations[];
   initialMeta: Pagination;
 }) {
-  const { filters } = useFilters();
+  const { filters, sorting } = useFilters();
 
   const {
     data,
@@ -47,7 +55,7 @@ export function CombinationList({
     status,
     error,
   } = useInfiniteQuery({
-    queryKey: ["combinations", filters],
+    queryKey: ["combinations", filters, sorting],
     initialData: {
       pages: [
         {
@@ -62,6 +70,7 @@ export function CombinationList({
     queryFn: ({ pageParam }) =>
       fetchCombinationsPage({
         filters,
+        sorting,
         pagination: {
           page: pageParam,
           pageSize: initialMeta.pageSize,

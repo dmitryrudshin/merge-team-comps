@@ -1,14 +1,16 @@
 "use server";
 
-import { SQL, and, count, eq, exists, gte } from "drizzle-orm";
+import { SQL, and, asc, count, desc, eq, exists, gte } from "drizzle-orm";
+import { PgColumn } from "drizzle-orm/pg-core";
 
 import { db } from "@/db/schema";
 import { combinations, traitsToCombinations } from "@/db/schema/tables";
 
-import { Filters } from "../types";
+import { Filters, Sorting } from "../types";
 
 export async function getCombinations(options?: {
   filters?: Filters;
+  sorting?: Sorting;
   pagination?: {
     page?: number;
     pageSize?: number;
@@ -17,6 +19,23 @@ export async function getCombinations(options?: {
   const page = options?.pagination?.page || 1;
   const pageSize = options?.pagination?.pageSize || 10;
   const offset = (page - 1) * pageSize;
+
+  function buildOrderByClause() {
+    const { field = "id", direction = "asc" } = options?.sorting || {};
+
+    const sortableColumns: Record<string, PgColumn | undefined> = {
+      elixir: combinations.elixir,
+      id: combinations.id,
+    };
+
+    const column = sortableColumns[field];
+
+    if (!column) {
+      return asc(combinations.id);
+    }
+
+    return direction === "desc" ? desc(column) : asc(column);
+  }
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   function buildWhereClause(table: any) {
@@ -64,6 +83,7 @@ export async function getCombinations(options?: {
 
   const dataQuery = db.query.combinations.findMany({
     where: (table) => buildWhereClause(table),
+    orderBy: buildOrderByClause(),
     limit: pageSize,
     offset: offset,
     with: {
@@ -99,9 +119,11 @@ export async function getCombinations(options?: {
   const formattedData = data.map((combination) => {
     return {
       id: combination.id,
+      elixir: combination.elixir,
       troops: combination.troopsToCombinations.map((troop) => ({
         id: troop.troop.id,
         name: troop.troop.name,
+        elixir: troop.troop.elixir,
         traits: troop.troop.traitsToTroops.map((trait) => trait.trait),
       })),
       traits: combination.traitsToCombinations.map((trait) => ({
