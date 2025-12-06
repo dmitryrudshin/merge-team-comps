@@ -94,7 +94,7 @@ function Traits({ combination }: { combination: CombinationWithRelations }) {
           return (
             <div key={trait.name} className={`flex w-8 flex-col items-center`}>
               <div
-                className={`flex size-8 items-center justify-center rounded-full border border-black ${activation === "max" ? "" : "bg-black/40"}`}
+                className={`flex size-8 items-center justify-center rounded-full border border-black ${activation === "max" ? "" : "bg-black/50 dark:bg-black/40"}`}
                 style={{
                   backgroundColor:
                     activation === "max"
@@ -114,13 +114,13 @@ function Traits({ combination }: { combination: CombinationWithRelations }) {
                 className={`-mt-2 ml-8 rounded-full bg-black px-1.5 py-0.5 text-[0.6rem] font-bold ${activation === "off" ? "text-muted-foreground" : ""}`}
               >
                 <span
-                  className={` ${activation === "off" ? "" : "text-green-500"}`}
+                  className={`dark ${activation === "off" ? "text-foreground" : "text-green-500"}`}
                 >
                   {trait.traitCount}
                 </span>
 
                 <span
-                  className={`${activation === "max" ? "text-green-500" : ""}`}
+                  className={`dark ${activation === "max" ? "text-green-500" : "text-foreground"}`}
                 >
                   /{trait.maxCount}
                 </span>

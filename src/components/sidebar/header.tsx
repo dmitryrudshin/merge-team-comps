@@ -1,7 +1,9 @@
 "use client";
 
 import { ChevronsUpDown, Swords } from "lucide-react";
+import { useTheme } from "next-themes";
 
+import { Button } from "../ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,6 +15,7 @@ import {
 import { SidebarHeader, useSidebar } from "../ui/sidebar";
 
 export function Header() {
+  const { resolvedTheme, setTheme } = useTheme();
   const { state } = useSidebar();
 
   const isCollapsed = state === "collapsed";
@@ -36,7 +39,14 @@ export function Header() {
           )}
         </DropdownMenuTrigger>
         <DropdownMenuContent>
-          <DropdownMenuLabel>Ok</DropdownMenuLabel>
+          <DropdownMenuItem
+            onClick={() =>
+              setTheme(resolvedTheme === "dark" ? "light" : "dark")
+            }
+          >
+            Theme: {resolvedTheme}
+            {/* </Button> */}
+          </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem>Ok</DropdownMenuItem>
         </DropdownMenuContent>
