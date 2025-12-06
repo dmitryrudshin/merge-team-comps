@@ -30,13 +30,13 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} flex min-h-screen antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} flex h-screen antialiased`}
       >
         <Providers>
           <AppSidebar />
           <main className="flex-1 overflow-y-auto">
             <div className="p-2">
-              <SidebarTrigger className="fixed" />
+              <SidebarTrigger className="sticky top-0 z-10" />
               {children}
             </div>
           </main>

@@ -29,7 +29,7 @@ export function TraitCheckbox({ trait }: { trait: Trait }) {
         className={`flex flex-row gap-2 ${isCollapsed ? "justify-center" : ""}`}
       >
         <Image
-          src={`/traits/${trait.name}.webp`}
+          src={`/traits/color/${trait.name}.webp`}
           width={64}
           height={64}
           alt={trait.name}
