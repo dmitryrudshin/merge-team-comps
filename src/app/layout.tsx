@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Merge Team Comp DB",
+  title: "Merge Team Comps",
   description: "Database of all possible Merge Tactics team compositions.",
 };
 

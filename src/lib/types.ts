@@ -18,9 +18,9 @@ export interface Pagination {
   totalItems: number;
   totalPages: number;
 }
-
+export type RequiredTrait = { id: number; count: number };
 export interface Filters {
-  requiredTraits: number[];
+  requiredTraits: RequiredTrait[];
   minActive2Traits: number | null;
   minActive4Traits: number | null;
 }

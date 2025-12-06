@@ -91,8 +91,8 @@ export async function getCombinations(options?: {
     };
 
     if (options.filters?.requiredTraits?.length) {
-      options.filters.requiredTraits.forEach((traitId) =>
-        conditions.push(hasTraitWithCount(traitId, 2)),
+      options.filters.requiredTraits.forEach((trait) =>
+        conditions.push(hasTraitWithCount(trait.id, trait.count)),
       );
     }
 

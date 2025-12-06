@@ -2,13 +2,22 @@
 
 import { ReactNode, createContext, useContext, useState } from "react";
 
-import { Filters, SortDirection, SortField, Sorting } from "@/lib/types";
+import { SortDirection, SortField, Sorting } from "@/lib/types";
+
+export type RequiredTrait = { id: number; count: number };
+
+export interface Filters {
+  requiredTraits: RequiredTrait[];
+  minActive2Traits: number | null;
+  minActive4Traits: number | null;
+}
 
 const FiltersContext = createContext<
   | {
       filters: Filters;
       sorting: Sorting;
       toggleTrait: (traitId: number) => void;
+      setTraitCount: (traitId: number, count: number) => void;
       setMinActive2Traits: (count: number | null) => void;
       setMinActive4Traits: (count: number | null) => void;
       setSortField: (field: SortField) => void;
@@ -19,17 +28,28 @@ const FiltersContext = createContext<
 >(undefined);
 
 export function FiltersProvider({ children }: { children: ReactNode }) {
-  const [requiredTraits, setRequiredTraits] = useState<number[]>([]);
+  const [requiredTraits, setRequiredTraits] = useState<RequiredTrait[]>([]);
+
   const [minActive2Traits, setMinActive2Traits] = useState<number | null>(null);
   const [minActive4Traits, setMinActive4Traits] = useState<number | null>(null);
   const [sortField, setSortField] = useState<SortField>("id");
   const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
 
   const toggleTrait = (traitId: number) => {
+    setRequiredTraits((prev) => {
+      const exists = prev.some((trait) => trait.id === traitId);
+
+      if (exists) {
+        return prev.filter((trait) => trait.id !== traitId);
+      }
+
+      return [...prev, { id: traitId, count: 2 }];
+    });
+  };
+
+  const setTraitCount = (traitId: number, count: number) => {
     setRequiredTraits((prev) =>
-      prev.includes(traitId)
-        ? prev.filter((id) => id !== traitId)
-        : [...prev, traitId],
+      prev.map((trait) => (trait.id === traitId ? { ...trait, count } : trait)),
     );
   };
 
@@ -49,6 +69,7 @@ export function FiltersProvider({ children }: { children: ReactNode }) {
         setSortField,
         setSortDirection,
         toggleTrait,
+        setTraitCount,
         resetFilters,
       }}
     >

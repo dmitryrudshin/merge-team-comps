@@ -118,7 +118,7 @@
     {
       "name": "Valkyrie",
       "elixir": 3,
-      "traits": ["brutalist"],
+      "traits": ["brutalist", "clan"],
       "imageUrl": "https://api-assets.clashroyale.com/cards/300/0lIoYf3Y_plFTzo95zZL93JVxpfb3MMgFDDhgSDGU9A.png"
     },
     {
