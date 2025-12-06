@@ -54,15 +54,38 @@ function Troops({ combination }: { combination: CombinationWithRelations }) {
     <div className="flex flex-row gap-1">
       {combination.troops?.map((troop) => {
         return (
-          <div key={troop.name} className="w-11 sm:w-16">
-            <Image
-              src={`/troops/${troop.name.toLowerCase().replace(/\./g, "").trim().replace(/\s+/g, "_")}.png`}
-              width={100}
-              height={150}
-              alt={troop.name}
-              className="w-full"
-            />
-          </div>
+          <Tooltip key={troop.name}>
+            <TooltipTrigger asChild>
+              <div className="w-11 sm:w-16">
+                <Image
+                  src={`/troops/${troop.name.toLowerCase().replace(/\./g, "").trim().replace(/\s+/g, "_")}.png`}
+                  width={100}
+                  height={150}
+                  alt={troop.name}
+                  className="w-full"
+                />
+              </div>
+            </TooltipTrigger>
+            <TooltipContent>
+              <div className="flex flex-col items-center gap-1">
+                <p className="font-semibold">{troop.name}</p>
+                <div className="flex flex-row gap-1">
+                  {troop.traits?.map((trait) => {
+                    return (
+                      <Image
+                        key={trait.name}
+                        src={`/traits/color/${trait.name}.webp`}
+                        width={64}
+                        height={64}
+                        alt={trait.name}
+                        className="size-6"
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+            </TooltipContent>
+          </Tooltip>
         );
       })}
     </div>
@@ -122,48 +145,59 @@ function TraitItem({ trait }: { trait: Trait & { traitCount: number } }) {
   const activation = getTraitActivation(trait.traitCount, trait.maxCount);
 
   return (
-    <div className="flex w-8 flex-col items-center">
-      <div
-        className={`flex size-8 items-center justify-center rounded-full border border-black ${
-          activation === "max" ? "" : "bg-black/50 dark:bg-black/40"
-        }`}
-        style={{
-          backgroundColor:
-            activation === "max"
-              ? `oklch(from ${trait.color} l calc(c + 0.05) h)`
-              : "",
-        }}
-      >
-        <Image
-          src={`/traits/${activation === "max" ? "white" : "color"}/${trait.name}.webp`}
-          width={64}
-          height={64}
-          alt={trait.name}
-          className={`w-6 ${activation === "off" ? "grayscale" : ""} ${
-            activation === "max" ? "drop-shadow-sm drop-shadow-black/50" : ""
-          }`}
-        />
-      </div>
-      <p
-        className={`-mt-2 ml-8 rounded-full bg-black px-1.5 py-0.5 text-[0.6rem] font-bold ${
-          activation === "off" ? "text-muted-foreground" : ""
-        }`}
-      >
-        <span
-          className={`dark ${
-            activation === "off" ? "text-foreground" : "text-green-500"
-          }`}
-        >
-          {trait.traitCount}
-        </span>
-        <span
-          className={`dark ${
-            activation === "max" ? "text-green-500" : "text-foreground"
-          }`}
-        >
-          /{trait.maxCount}
-        </span>
-      </p>
-    </div>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <div className="flex w-8 flex-col items-center">
+          <div
+            className={`flex size-8 items-center justify-center rounded-full border border-black ${
+              activation === "max" ? "" : "bg-black/50 dark:bg-black/40"
+            }`}
+            style={{
+              backgroundColor:
+                activation === "max"
+                  ? `oklch(from ${trait.color} l calc(c + 0.05) h)`
+                  : "",
+            }}
+          >
+            <Image
+              src={`/traits/${activation === "max" ? "white" : "color"}/${trait.name}.webp`}
+              width={64}
+              height={64}
+              alt={trait.name}
+              className={`w-6 ${activation === "off" ? "grayscale" : ""} ${
+                activation === "max"
+                  ? "drop-shadow-sm drop-shadow-black/50"
+                  : ""
+              }`}
+            />
+          </div>
+          <p
+            className={`-mt-2 ml-8 rounded-full bg-black px-1.5 py-0.5 text-[0.6rem] font-bold ${
+              activation === "off" ? "text-muted-foreground" : ""
+            }`}
+          >
+            <span
+              className={`dark ${
+                activation === "off" ? "text-foreground" : "text-green-500"
+              }`}
+            >
+              {trait.traitCount}
+            </span>
+            <span
+              className={`dark ${
+                activation === "max" ? "text-green-500" : "text-foreground"
+              }`}
+            >
+              /{trait.maxCount}
+            </span>
+          </p>
+        </div>
+      </TooltipTrigger>
+      <TooltipContent>
+        <p className="font-semibold">
+          {trait.name.charAt(0).toUpperCase() + trait.name.slice(1)}
+        </p>
+      </TooltipContent>
+    </Tooltip>
   );
 }
