@@ -5,10 +5,10 @@ import path from "path";
 import { db, schema } from "../schema";
 
 const SEEDING_DATA_PATH = path.resolve(__dirname, "./seeding-data.json");
-const COMBINATION_SIZE = 4;
+const COMBINATION_SIZE = 3;
 
 interface InputData {
-  traits: { name: string }[];
+  traits: { name: string; maxCount: number; color: string }[];
   troops: {
     name: string;
     elixir: number;
@@ -49,7 +49,9 @@ async function clearDatabase() {
   await db.delete(schema.traits);
 }
 
-async function seedTraits(traits: { name: string }[]) {
+async function seedTraits(
+  traits: { name: string; maxCount: number; color: string }[],
+) {
   console.log("Creating Traits...");
   const created = await db.insert(schema.traits).values(traits).returning();
   console.log(`Created ${created.length} traits.`);
@@ -133,11 +135,9 @@ async function seedCombinations(
     if (n === 0) {
       return [[]];
     }
-
     if (array.length === 0) {
       return [];
     }
-
     const [first, ...rest] = array;
     const withFirst = getArrayCombinations(rest, n - 1).map((combination) => [
       first,
@@ -148,60 +148,76 @@ async function seedCombinations(
   }
 
   console.log(`Generating Combinations (Size: ${COMBINATION_SIZE})...`);
-
   const combinations = getArrayCombinations(dbTroops, COMBINATION_SIZE);
-  console.log(`Generated ${combinations.length} unique combinations.`);
+  console.log(
+    `Generated ${combinations.length} unique combinations. Starting Batch Insert...`,
+  );
 
-  let processedCount = 0;
+  const BATCH_SIZE = 1000;
 
-  for (const combination of combinations) {
-    const averageElixir =
-      combination.reduce((acc, dbTroop) => {
-        return (acc += dbTroop.elixir);
-      }, 0) / COMBINATION_SIZE;
+  for (let i = 0; i < combinations.length; i += BATCH_SIZE) {
+    const chunk = combinations.slice(i, i + BATCH_SIZE);
 
-    const [createdCombination] = await db
+    const combinationValues = chunk.map((combo) => {
+      const avgElixir =
+        combo.reduce((acc, troop) => acc + troop.elixir, 0) / COMBINATION_SIZE;
+
+      return {
+        elixir: avgElixir.toFixed(2),
+      };
+    });
+
+    const insertedCombinations = await db
       .insert(schema.combinations)
-      .values({ elixir: averageElixir.toFixed(2) })
-      .returning();
+      .values(combinationValues)
+      .returning({ id: schema.combinations.id });
 
-    const combinationId = createdCombination.id;
+    const troopLinksToInsert: { combinationId: number; troopId: number }[] = [];
+    const traitLinksToInsert: {
+      combinationId: number;
+      traitId: number;
+      traitCount: number;
+    }[] = [];
 
-    const troopLinks = combination.map((troop) => ({
-      combinationId,
-      troopId: troop.id,
-    }));
+    insertedCombinations.forEach((insertedRow, index) => {
+      const combinationId = insertedRow.id;
+      const originalTroops = chunk[index];
 
-    const traitCounts = new Map<number, number>();
+      originalTroops.forEach((troop) => {
+        troopLinksToInsert.push({
+          combinationId,
+          troopId: troop.id,
+        });
+      });
 
-    combination.forEach((troop) => {
-      const traits = troopToTraitMap[troop.id] || [];
-      traits.forEach((tId) => {
-        const currentCount = traitCounts.get(tId) || 0;
-        traitCounts.set(tId, currentCount + 1);
+      const traitCounts = new Map<number, number>();
+      originalTroops.forEach((troop) => {
+        const traits = troopToTraitMap[troop.id] || [];
+        traits.forEach((tId) => {
+          traitCounts.set(tId, (traitCounts.get(tId) || 0) + 1);
+        });
+      });
+
+      traitCounts.forEach((count, traitId) => {
+        traitLinksToInsert.push({
+          combinationId,
+          traitId,
+          traitCount: count,
+        });
       });
     });
 
-    const traitLinks = Array.from(traitCounts.entries()).map(
-      ([traitId, count]) => ({
-        combinationId,
-        traitId,
-        traitCount: count,
-      }),
+    if (troopLinksToInsert.length > 0) {
+      await db.insert(schema.troopsToCombinations).values(troopLinksToInsert);
+    }
+
+    if (traitLinksToInsert.length > 0) {
+      await db.insert(schema.traitsToCombinations).values(traitLinksToInsert);
+    }
+
+    console.log(
+      `Processed ${Math.min(i + BATCH_SIZE, combinations.length)} / ${combinations.length} combinations...`,
     );
-
-    if (troopLinks.length) {
-      await db.insert(schema.troopsToCombinations).values(troopLinks);
-    }
-
-    if (traitLinks.length) {
-      await db.insert(schema.traitsToCombinations).values(traitLinks);
-    }
-
-    processedCount++;
-    if (processedCount % 100 === 0) {
-      console.log(`Seeded ${processedCount} combinations...`);
-    }
   }
 
   console.log("Combinations seeding finished.");

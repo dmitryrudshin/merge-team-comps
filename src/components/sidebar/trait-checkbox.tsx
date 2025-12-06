@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { Trait } from "@/lib/types";
 
 import { useFilters } from "../providers/filters-provider";
@@ -15,11 +17,17 @@ export function TraitCheckbox({ trait }: { trait: Trait }) {
       <Checkbox
         checked={isChecked}
         onCheckedChange={() => toggleTrait(trait.id)}
-        className="data-[state=checked]:border-blue-600 data-[state=checked]:bg-blue-600 data-[state=checked]:text-white dark:data-[state=checked]:border-blue-700 dark:data-[state=checked]:bg-blue-700"
+        className="hidden"
       />
-      <div className="grid gap-1.5 font-normal">
-        <p className="text-sm leading-none font-medium">{trait.name}</p>
-        <p className="text-muted-foreground text-sm">{trait.id}</p>
+      <div className="flex flex-row gap-2">
+        <Image
+          src={`/traits/${trait.name}.webp`}
+          width={64}
+          height={64}
+          alt={trait.name}
+          className={`w-6`}
+        />
+        <p className="text-sm font-medium">{trait.name}</p>
       </div>
     </Label>
   );

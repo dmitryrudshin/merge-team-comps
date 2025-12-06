@@ -31,3 +31,5 @@ export interface Sorting {
   field: SortField;
   direction: SortDirection;
 }
+
+export type traitActivation = "off" | "active" | "max";

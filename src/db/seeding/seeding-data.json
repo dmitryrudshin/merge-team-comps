@@ -1,43 +1,69 @@
 {
   "traits": [
     {
-      "name": "ace"
+      "name": "ace",
+      "maxCount": 4,
+      "color": "#a58cfc"
     },
     {
-      "name": "assassin"
+      "name": "assassin",
+      "maxCount": 4,
+      "color": "#f16247"
     },
     {
-      "name": "blaster"
+      "name": "blaster",
+      "maxCount": 4,
+      "color": "#b19050"
     },
     {
-      "name": "brawler"
+      "name": "brawler",
+      "maxCount": 4,
+      "color": "#f08e68"
     },
     {
-      "name": "brutalist"
+      "name": "brutalist",
+      "maxCount": 4,
+      "color": "#f0b678"
     },
     {
-      "name": "clan"
+      "name": "clan",
+      "maxCount": 4,
+      "color": "#79c0f3"
     },
     {
-      "name": "giant"
+      "name": "giant",
+      "maxCount": 2,
+      "color": "#e0e756"
     },
     {
-      "name": "goblin"
+      "name": "goblin",
+      "maxCount": 4,
+      "color": "#84e030"
     },
     {
-      "name": "pekka"
+      "name": "pekka",
+      "maxCount": 2,
+      "color": "#ac8ffa"
     },
     {
-      "name": "noble"
+      "name": "noble",
+      "maxCount": 4,
+      "color": "#f4d25d"
     },
     {
-      "name": "ranger"
+      "name": "ranger",
+      "maxCount": 4,
+      "color": "#9cfad0"
     },
     {
-      "name": "superstar"
+      "name": "superstar",
+      "maxCount": 4,
+      "color": "#7ecbfb"
     },
     {
-      "name": "undead"
+      "name": "undead",
+      "maxCount": 4,
+      "color": "#a5fbb7"
     }
   ],
   "troops": [

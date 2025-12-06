@@ -137,6 +137,8 @@ export async function getCombinations(options?: {
         id: trait.trait.id,
         name: trait.trait.name,
         traitCount: trait.traitCount,
+        maxCount: trait.trait.maxCount,
+        color: trait.trait.color,
       })),
     };
   });

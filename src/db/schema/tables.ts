@@ -11,6 +11,8 @@ import {
 export const traits = pgTable("traits", {
   id: serial().primaryKey(),
   name: text().notNull(),
+  maxCount: integer("max_count").notNull(),
+  color: text().notNull(),
 });
 
 export const troops = pgTable("troops", {
