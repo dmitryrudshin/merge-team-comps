@@ -26,7 +26,7 @@ export function SortingSelects() {
   return (
     <>
       <Select value={sorting.field} onValueChange={setSortFieldValue}>
-        <SelectTrigger className="w-[180px]">
+        <SelectTrigger className="w-full">
           <SelectValue placeholder="Sort by..." />
         </SelectTrigger>
         <SelectContent>
@@ -39,7 +39,7 @@ export function SortingSelects() {
       </Select>
 
       <Select value={sorting.direction} onValueChange={setSortDirectionValue}>
-        <SelectTrigger className="w-[180px]">
+        <SelectTrigger className="w-full">
           <SelectValue placeholder="Select sorting direction" />
         </SelectTrigger>
         <SelectContent>

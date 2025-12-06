@@ -29,7 +29,7 @@ export function TraitsCount({ type }: { type: 2 | 4 }) {
 
   return (
     <Select value={currentValue} onValueChange={setValue}>
-      <SelectTrigger className="w-[180px]">
+      <SelectTrigger className="w-full">
         <SelectValue placeholder={`Select ${type}-trait count`} />
       </SelectTrigger>
       <SelectContent>

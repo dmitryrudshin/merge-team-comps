@@ -13,7 +13,7 @@ export function TraitCheckbox({ trait }: { trait: Trait }) {
   const isChecked = filters.requiredTraits.includes(trait.id);
 
   return (
-    <Label className="hover:bg-accent/50 flex items-start gap-3 rounded-lg border p-3 has-aria-checked:border-blue-600 has-aria-checked:bg-blue-50 dark:has-aria-checked:border-blue-900 dark:has-aria-checked:bg-blue-950">
+    <Label className="hover:bg-accent/50 dark:has-aria-checked:bg-accent dark:has-aria-checked:border-foreground/25 has-aria-checked:border-foreground/25 has-aria-checked:bg-accent rounded-lg border p-2 transition">
       <Checkbox
         checked={isChecked}
         onCheckedChange={() => toggleTrait(trait.id)}
@@ -27,7 +27,9 @@ export function TraitCheckbox({ trait }: { trait: Trait }) {
           alt={trait.name}
           className={`w-6`}
         />
-        <p className="text-sm font-medium">{trait.name}</p>
+        <p className="text-sm font-medium">
+          {trait.name.charAt(0).toUpperCase() + trait.name.slice(1)}
+        </p>
       </div>
     </Label>
   );

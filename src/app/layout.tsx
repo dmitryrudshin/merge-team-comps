@@ -28,15 +28,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} flex min-h-screen antialiased`}
       >
         <Providers>
           <AppSidebar />
           <main className="flex-1 overflow-y-auto">
-            <SidebarTrigger />
-            {children}
+            <div className="p-2">
+              <SidebarTrigger />
+              {children}
+            </div>
           </main>
         </Providers>
       </body>
