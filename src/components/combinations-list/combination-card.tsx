@@ -83,7 +83,7 @@ function Traits({ combination }: { combination: CombinationWithRelations }) {
       );
     }) || [];
 
-  const shouldSplit = sortedTraits.length > 8;
+  const shouldSplit = sortedTraits.length >= 8;
 
   const midPoint = Math.ceil(sortedTraits.length / 2);
   const firstHalf = sortedTraits.slice(0, midPoint);
