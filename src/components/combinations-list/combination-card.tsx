@@ -98,12 +98,12 @@ function Traits({ combination }: { combination: CombinationWithRelations }) {
                 style={{
                   backgroundColor:
                     activation === "max"
-                      ? `oklch(from  ${trait.color} l calc(c + 0.1) h)`
+                      ? `oklch(from  ${trait.color} l calc(c + 0.05) h)`
                       : "",
                 }}
               >
                 <Image
-                  src={`/traits/${trait.name}.webp`}
+                  src={`/traits/${activation === "max" ? "white" : "color"}/${trait.name}.webp`}
                   width={64}
                   height={64}
                   alt={trait.name}
