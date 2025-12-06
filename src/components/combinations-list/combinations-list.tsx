@@ -50,6 +50,13 @@ export function CombinationList({
   const { filters, sorting } = useFilters();
   const { ref, inView } = useInView();
 
+  const isDefaultFilterState =
+    filters.requiredTraits.length === 0 &&
+    filters.minActive2Traits === null &&
+    filters.minActive4Traits === null &&
+    sorting.field === "id" &&
+    sorting.direction === "asc";
+
   const {
     data,
     fetchNextPage,
@@ -59,15 +66,17 @@ export function CombinationList({
     error,
   } = useInfiniteQuery({
     queryKey: ["combinations", filters, sorting],
-    initialData: {
-      pages: [
-        {
-          data: initialData,
-          meta: initialMeta,
-        },
-      ],
-      pageParams: [1],
-    },
+    initialData: isDefaultFilterState
+      ? {
+          pages: [
+            {
+              data: initialData,
+              meta: initialMeta,
+            },
+          ],
+          pageParams: [1],
+        }
+      : undefined,
     initialPageParam: 1,
 
     queryFn: ({ pageParam }) =>

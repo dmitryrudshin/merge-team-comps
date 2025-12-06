@@ -98,7 +98,7 @@ export async function getCombinations(options?: {
 
     if (options.filters?.minActive2Traits) {
       conditions.push(
-        hasTraitQuantityInRange(options.filters.minActive2Traits, 2, 4),
+        hasTraitQuantityInRange(options.filters.minActive2Traits, 2, 3),
       );
     }
 
