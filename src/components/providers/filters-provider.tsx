@@ -8,6 +8,7 @@ export type RequiredTrait = { id: number; count: number };
 
 export interface Filters {
   requiredTraits: RequiredTrait[];
+  requiredTroops: number[];
   minActive2Traits: number | null;
   minActive4Traits: number | null;
 }
@@ -18,6 +19,7 @@ const FiltersContext = createContext<
       sorting: Sorting;
       toggleTrait: (traitId: number) => void;
       setTraitCount: (traitId: number, count: number) => void;
+      toggleTroop: (troopId: number) => void;
       setMinActive2Traits: (count: number | null) => void;
       setMinActive4Traits: (count: number | null) => void;
       setSortField: (field: SortField) => void;
@@ -29,6 +31,7 @@ const FiltersContext = createContext<
 
 export function FiltersProvider({ children }: { children: ReactNode }) {
   const [requiredTraits, setRequiredTraits] = useState<RequiredTrait[]>([]);
+  const [requiredTroops, setRequiredTroops] = useState<number[]>([]);
 
   const [minActive2Traits, setMinActive2Traits] = useState<number | null>(null);
   const [minActive4Traits, setMinActive4Traits] = useState<number | null>(null);
@@ -53,13 +56,25 @@ export function FiltersProvider({ children }: { children: ReactNode }) {
     );
   };
 
-  const resetFilters = () => setRequiredTraits([]);
+  const toggleTroop = (troopId: number) => {
+    setRequiredTroops((prev) =>
+      prev.includes(troopId)
+        ? prev.filter((id) => id !== troopId)
+        : [...prev, troopId],
+    );
+  };
+
+  const resetFilters = () => {
+    setRequiredTraits([]);
+    setRequiredTroops([]);
+  };
 
   return (
     <FiltersContext
       value={{
         filters: {
           requiredTraits,
+          requiredTroops,
           minActive2Traits,
           minActive4Traits,
         },
@@ -70,6 +85,7 @@ export function FiltersProvider({ children }: { children: ReactNode }) {
         setSortDirection,
         toggleTrait,
         setTraitCount,
+        toggleTroop,
         resetFilters,
       }}
     >

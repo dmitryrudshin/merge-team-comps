@@ -52,6 +52,7 @@ export function CombinationList({
 
   const isDefaultFilterState =
     filters.requiredTraits.length === 0 &&
+    filters.requiredTroops.length === 0 &&
     filters.minActive2Traits === null &&
     filters.minActive4Traits === null &&
     sorting.field === "id" &&
@@ -62,7 +63,8 @@ export function CombinationList({
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-    status,
+    isPending,
+    isError,
     error,
   } = useInfiniteQuery({
     queryKey: ["combinations", filters, sorting],
@@ -105,11 +107,20 @@ export function CombinationList({
 
   const combinations = data?.pages.flatMap((page) => page.data) ?? [];
 
-  if (status === "error") {
+  if (isPending) {
+    return (
+      <div className="mt-12 flex flex-col items-center justify-center space-y-4">
+        <Loader2 className="text-primary h-10 w-10 animate-spin" />
+        <p className="text-muted-foreground text-sm">Finding combinations...</p>
+      </div>
+    );
+  }
+
+  if (isError) {
     return (
       <div className="text-destructive py-10 text-center">
-        <p className="text-semibold">Failed to load combinations.</p>
-        <p className="text-muted-foreground text-sm">{error.message}</p>
+        <p className="font-semibold">Failed to load combinations.</p>
+        <p className="text-muted-foreground text-sm">{error?.message}</p>
       </div>
     );
   }

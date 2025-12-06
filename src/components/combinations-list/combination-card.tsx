@@ -1,8 +1,11 @@
 import Image from "next/image";
 
 import { CombinationWithRelations, Trait, TraitActivation } from "@/lib/types";
+import { formatTraitName } from "@/utils/formatTraitName";
 import { getTraitActivation } from "@/utils/getTraitActivation";
+import { getTroopImageFilename } from "@/utils/getTroopImageFilename";
 
+import { TroopTooltip } from "../troop-tooltip";
 import { Badge } from "../ui/badge";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
 
@@ -17,7 +20,7 @@ export function CombinationCard({
         <div className="flex w-full items-center space-x-2">
           <Tooltip>
             <TooltipTrigger asChild>
-              <Badge className="font-semibold">ID: {combination.id}</Badge>
+              <Badge className="font-semibold">ID {combination.id}</Badge>
             </TooltipTrigger>
             <TooltipContent>
               <p className="font-semibold">Database ID</p>
@@ -58,7 +61,7 @@ function Troops({ combination }: { combination: CombinationWithRelations }) {
             <TooltipTrigger asChild>
               <div className="w-11 sm:w-16">
                 <Image
-                  src={`/troops/${troop.name.toLowerCase().replace(/\./g, "").trim().replace(/\s+/g, "_")}.png`}
+                  src={`/troops/${getTroopImageFilename(troop.name)}.png`}
                   width={100}
                   height={150}
                   alt={troop.name}
@@ -66,25 +69,7 @@ function Troops({ combination }: { combination: CombinationWithRelations }) {
                 />
               </div>
             </TooltipTrigger>
-            <TooltipContent>
-              <div className="flex flex-col items-center gap-1">
-                <p className="font-semibold">{troop.name}</p>
-                <div className="flex flex-row gap-1">
-                  {troop.traits?.map((trait) => {
-                    return (
-                      <Image
-                        key={trait.name}
-                        src={`/traits/color/${trait.name}.webp`}
-                        width={64}
-                        height={64}
-                        alt={trait.name}
-                        className="size-6"
-                      />
-                    );
-                  })}
-                </div>
-              </div>
-            </TooltipContent>
+            <TroopTooltip troop={troop} />
           </Tooltip>
         );
       })}
@@ -194,9 +179,7 @@ function TraitItem({ trait }: { trait: Trait & { traitCount: number } }) {
         </div>
       </TooltipTrigger>
       <TooltipContent>
-        <p className="font-semibold">
-          {trait.name.charAt(0).toUpperCase() + trait.name.slice(1)}
-        </p>
+        <p className="font-semibold">{formatTraitName(trait.name)}</p>
       </TooltipContent>
     </Tooltip>
   );

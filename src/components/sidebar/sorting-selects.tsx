@@ -14,17 +14,9 @@ import {
 import { SortDirection, SortField } from "@/lib/types";
 
 import { useFilters } from "../providers/filters-provider";
-import { useSidebar } from "../ui/sidebar";
 
 export function Sorting() {
   const { sorting, setSortField, setSortDirection } = useFilters();
-  const { state } = useSidebar();
-
-  const isCollapsed = state === "collapsed";
-
-  if (isCollapsed) {
-    return null;
-  }
 
   return (
     <div className="flex w-full items-center gap-2">

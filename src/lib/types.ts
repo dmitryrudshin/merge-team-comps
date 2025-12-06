@@ -21,6 +21,7 @@ export interface Pagination {
 export type RequiredTrait = { id: number; count: number };
 export interface Filters {
   requiredTraits: RequiredTrait[];
+  requiredTroops: number[];
   minActive2Traits: number | null;
   minActive4Traits: number | null;
 }

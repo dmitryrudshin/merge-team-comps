@@ -3,10 +3,21 @@
 import "dotenv/config";
 
 import { db } from "@/db/schema";
-import { troops } from "@/db/schema/tables";
-import { Troop } from "@/lib/types";
+import { TroopWithTraits } from "@/lib/types";
 
-export async function getTroops(): Promise<Troop[]> {
-  const data = await db.select().from(troops);
-  return data;
+export async function getTroops(): Promise<TroopWithTraits[]> {
+  const data = await db.query.troops.findMany({
+    with: {
+      traitsToTroops: {
+        with: {
+          trait: true,
+        },
+      },
+    },
+  });
+
+  return data.map((troop) => ({
+    ...troop,
+    traits: troop.traitsToTroops.map((pivot) => pivot.trait),
+  }));
 }

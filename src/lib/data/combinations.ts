@@ -15,7 +15,11 @@ import {
 import { PgColumn } from "drizzle-orm/pg-core";
 
 import { db } from "@/db/schema";
-import { combinations, traitsToCombinations } from "@/db/schema/tables";
+import {
+  combinations,
+  traitsToCombinations,
+  troopsToCombinations,
+} from "@/db/schema/tables";
 
 import { Filters, Sorting } from "../types";
 
@@ -89,6 +93,24 @@ export async function getCombinations(options?: {
 
       return gte(traitCountSubquery, requiredQuantity);
     };
+
+    if (options.filters?.requiredTroops?.length) {
+      options.filters.requiredTroops.forEach((troop) =>
+        conditions.push(
+          exists(
+            db
+              .select()
+              .from(troopsToCombinations)
+              .where(
+                and(
+                  eq(troopsToCombinations.combinationId, table.id),
+                  eq(troopsToCombinations.troopId, troop),
+                ),
+              ),
+          ),
+        ),
+      );
+    }
 
     if (options.filters?.requiredTraits?.length) {
       options.filters.requiredTraits.forEach((trait) =>

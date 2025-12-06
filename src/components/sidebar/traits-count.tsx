@@ -11,17 +11,9 @@ import {
 } from "@/components/ui/select";
 
 import { useFilters } from "../providers/filters-provider";
-import { useSidebar } from "../ui/sidebar";
 
 export function TraitsCount({ type }: { type: 2 | 4 }) {
   const { filters, setMinActive2Traits, setMinActive4Traits } = useFilters();
-  const { state } = useSidebar();
-
-  const isCollapsed = state === "collapsed";
-
-  if (isCollapsed) {
-    return null;
-  }
 
   const rawValue =
     type === 2 ? filters.minActive2Traits : filters.minActive4Traits;
@@ -45,12 +37,11 @@ export function TraitsCount({ type }: { type: 2 | 4 }) {
         <SelectGroup>
           <SelectLabel>{`${type}-trait counts`}</SelectLabel>
           <SelectItem value="0">Any</SelectItem>
-          <SelectItem value="1">1</SelectItem>
-          <SelectItem value="2">2</SelectItem>
-          <SelectItem value="3">3</SelectItem>
-          <SelectItem value="4">4</SelectItem>
-          <SelectItem value="5">5</SelectItem>
-          <SelectItem value="6">6</SelectItem>
+          {Array.from({ length: 6 }, (_, i) => (
+            <SelectItem key={i + 1} value={String(i + 1)}>
+              {i + 1}
+            </SelectItem>
+          ))}
         </SelectGroup>
       </SelectContent>
     </Select>

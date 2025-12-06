@@ -15,9 +15,7 @@ import { SidebarHeader, useSidebar } from "../ui/sidebar";
 
 export function Header() {
   const { resolvedTheme, setTheme } = useTheme();
-  const { state } = useSidebar();
-
-  const isCollapsed = state === "collapsed";
+  const { isCollapsed } = useSidebar();
 
   return (
     <SidebarHeader>
@@ -50,7 +48,7 @@ export function Header() {
           <DropdownMenuSeparator />
 
           <DropdownMenuLabel>Links</DropdownMenuLabel>
-          <DropdownMenuItem>Ok</DropdownMenuItem>
+          <DropdownMenuItem>Placeholder</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     </SidebarHeader>

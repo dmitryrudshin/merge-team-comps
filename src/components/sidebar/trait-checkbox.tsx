@@ -10,6 +10,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Trait } from "@/lib/types";
+import { formatTraitName } from "@/utils/formatTraitName";
 
 import { useFilters } from "../providers/filters-provider";
 import { Checkbox } from "../ui/checkbox";
@@ -18,17 +19,19 @@ import { useSidebar } from "../ui/sidebar";
 
 export function TraitCheckbox({ trait }: { trait: Trait }) {
   const { filters, toggleTrait, setTraitCount } = useFilters();
-  const { state } = useSidebar();
+  const { isCollapsed } = useSidebar();
 
-  const activeTrait = filters.requiredTraits.find((t) => t.id === trait.id);
-  const isChecked = !!activeTrait;
+  const activeTrait = filters.requiredTraits.find(
+    (requiredTrait) => requiredTrait.id === trait.id,
+  );
+  const isChecked = !!filters.requiredTraits.find(
+    (requiredTrait) => requiredTrait.id === trait.id,
+  );
   const count = activeTrait?.count ?? 1;
-
-  const isCollapsed = state === "collapsed";
 
   return (
     <Label
-      className={`hover:bg-accent/50 dark:has-aria-checked:bg-accent dark:has-aria-checked:border-foreground/25 has-aria-checked:border-foreground/25 has-aria-checked:bg-accent flex cursor-pointer items-center rounded-lg border transition ${
+      className={`hover:bg-accent/50 has-aria-checked:border-foreground/25 has-aria-checked:bg-accent flex cursor-pointer items-center rounded-lg border transition ${
         isCollapsed ? "size-8 justify-center" : "p-2"
       }`}
     >
@@ -52,7 +55,7 @@ export function TraitCheckbox({ trait }: { trait: Trait }) {
         {!isCollapsed && (
           <>
             <p className="flex-1 text-sm font-medium">
-              {trait.name.charAt(0).toUpperCase() + trait.name.slice(1)}
+              {formatTraitName(trait.name)}
             </p>
 
             {isChecked && (
