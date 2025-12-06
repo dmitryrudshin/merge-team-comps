@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { CombinationWithRelations, traitActivation } from "@/lib/types";
+import { CombinationWithRelations, Trait, TraitActivation } from "@/lib/types";
 import { getTraitActivation } from "@/utils/getTraitActivation";
 
 import { Badge } from "../ui/badge";
@@ -32,7 +32,7 @@ export function CombinationCard({
                   width={32}
                   height={32}
                   alt={"elixir"}
-                  className="size-3 object-contain"
+                  className="size-3 object-contain drop-shadow-sm drop-shadow-white/25"
                 />
                 <span>{combination.elixir}</span>
               </Badge>
@@ -70,64 +70,100 @@ function Troops({ combination }: { combination: CombinationWithRelations }) {
 }
 
 function Traits({ combination }: { combination: CombinationWithRelations }) {
+  const sortedTraits =
+    combination.traits?.sort((a, b) => {
+      const activationWeight: Record<TraitActivation, number> = {
+        max: 3,
+        active: 2,
+        off: 1,
+      };
+      return (
+        activationWeight[getTraitActivation(b.traitCount, b.maxCount)] -
+        activationWeight[getTraitActivation(a.traitCount, a.maxCount)]
+      );
+    }) || [];
+
+  const shouldSplit = sortedTraits.length > 8;
+
+  const midPoint = Math.ceil(sortedTraits.length / 2);
+  const firstHalf = sortedTraits.slice(0, midPoint);
+  const secondHalf = sortedTraits.slice(midPoint);
+
   return (
-    <div className="flex flex-row gap-1 sm:gap-2">
-      {combination.traits
-        ?.sort((a, b) => {
-          const activationWeight: Record<traitActivation, number> = {
-            max: 3,
-            active: 2,
-            off: 1,
-          };
+    <>
+      <div
+        className={`flex-row gap-2 ${shouldSplit ? "hidden sm:flex" : "flex"}`}
+      >
+        {sortedTraits.map((trait) => (
+          <TraitItem key={trait.name} trait={trait} />
+        ))}
+      </div>
 
-          return (
-            activationWeight[getTraitActivation(b.traitCount, b.maxCount)] -
-            activationWeight[getTraitActivation(a.traitCount, a.maxCount)]
-          );
-        })
-        .map((trait) => {
-          const activation = getTraitActivation(
-            trait.traitCount,
-            trait.maxCount,
-          );
+      {shouldSplit && (
+        <div className="flex flex-col gap-y-4 sm:hidden">
+          <div className="flex flex-row justify-center gap-2">
+            {firstHalf.map((trait) => (
+              <TraitItem key={trait.name} trait={trait} />
+            ))}
+          </div>
 
-          return (
-            <div key={trait.name} className={`flex w-8 flex-col items-center`}>
-              <div
-                className={`flex size-8 items-center justify-center rounded-full border border-black ${activation === "max" ? "" : "bg-black/50 dark:bg-black/40"}`}
-                style={{
-                  backgroundColor:
-                    activation === "max"
-                      ? `oklch(from  ${trait.color} l calc(c + 0.05) h)`
-                      : "",
-                }}
-              >
-                <Image
-                  src={`/traits/${activation === "max" ? "white" : "color"}/${trait.name}.webp`}
-                  width={64}
-                  height={64}
-                  alt={trait.name}
-                  className={`w-6 ${activation === "off" ? "grayscale" : ""} ${activation === "max" ? "drop-shadow-sm drop-shadow-black/50" : ""}`}
-                />
-              </div>
-              <p
-                className={`-mt-2 ml-8 rounded-full bg-black px-1.5 py-0.5 text-[0.6rem] font-bold ${activation === "off" ? "text-muted-foreground" : ""}`}
-              >
-                <span
-                  className={`dark ${activation === "off" ? "text-foreground" : "text-green-500"}`}
-                >
-                  {trait.traitCount}
-                </span>
+          <div className="flex flex-row justify-center gap-2">
+            {secondHalf.map((trait) => (
+              <TraitItem key={trait.name} trait={trait} />
+            ))}
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
 
-                <span
-                  className={`dark ${activation === "max" ? "text-green-500" : "text-foreground"}`}
-                >
-                  /{trait.maxCount}
-                </span>
-              </p>
-            </div>
-          );
-        })}
+function TraitItem({ trait }: { trait: Trait & { traitCount: number } }) {
+  const activation = getTraitActivation(trait.traitCount, trait.maxCount);
+
+  return (
+    <div className="flex w-8 flex-col items-center">
+      <div
+        className={`flex size-8 items-center justify-center rounded-full border border-black ${
+          activation === "max" ? "" : "bg-black/50 dark:bg-black/40"
+        }`}
+        style={{
+          backgroundColor:
+            activation === "max"
+              ? `oklch(from ${trait.color} l calc(c + 0.05) h)`
+              : "",
+        }}
+      >
+        <Image
+          src={`/traits/${activation === "max" ? "white" : "color"}/${trait.name}.webp`}
+          width={64}
+          height={64}
+          alt={trait.name}
+          className={`w-6 ${activation === "off" ? "grayscale" : ""} ${
+            activation === "max" ? "drop-shadow-sm drop-shadow-black/50" : ""
+          }`}
+        />
+      </div>
+      <p
+        className={`-mt-2 ml-8 rounded-full bg-black px-1.5 py-0.5 text-[0.6rem] font-bold ${
+          activation === "off" ? "text-muted-foreground" : ""
+        }`}
+      >
+        <span
+          className={`dark ${
+            activation === "off" ? "text-foreground" : "text-green-500"
+          }`}
+        >
+          {trait.traitCount}
+        </span>
+        <span
+          className={`dark ${
+            activation === "max" ? "text-green-500" : "text-foreground"
+          }`}
+        >
+          /{trait.maxCount}
+        </span>
+      </p>
     </div>
   );
 }

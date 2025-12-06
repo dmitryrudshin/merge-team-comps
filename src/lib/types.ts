@@ -32,4 +32,4 @@ export interface Sorting {
   direction: SortDirection;
 }
 
-export type traitActivation = "off" | "active" | "max";
+export type TraitActivation = "off" | "active" | "max";

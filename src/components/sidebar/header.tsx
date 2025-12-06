@@ -3,7 +3,6 @@
 import { ChevronsUpDown, Swords } from "lucide-react";
 import { useTheme } from "next-themes";
 
-import { Button } from "../ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -32,22 +31,25 @@ export function Header() {
           {!isCollapsed && (
             <>
               <h1 className="grow overflow-hidden text-left text-sm font-semibold whitespace-nowrap">
-                Merge Teamcomps
+                Merge Team Comps
               </h1>
               <ChevronsUpDown className="size-4 shrink-0" />
             </>
           )}
         </DropdownMenuTrigger>
-        <DropdownMenuContent>
+        <DropdownMenuContent className="m-2 min-w-64">
+          <DropdownMenuLabel>Appearance</DropdownMenuLabel>
           <DropdownMenuItem
             onClick={() =>
               setTheme(resolvedTheme === "dark" ? "light" : "dark")
             }
           >
             Theme: {resolvedTheme}
-            {/* </Button> */}
           </DropdownMenuItem>
+
           <DropdownMenuSeparator />
+
+          <DropdownMenuLabel>Links</DropdownMenuLabel>
           <DropdownMenuItem>Ok</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

@@ -1,9 +1,9 @@
-import { traitActivation } from "@/lib/types";
+import { TraitActivation } from "@/lib/types";
 
 export function getTraitActivation(
   count: number,
   maxCount: number,
-): traitActivation {
+): TraitActivation {
   if (count === maxCount) {
     return "max";
   }
