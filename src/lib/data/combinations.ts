@@ -10,6 +10,7 @@ import {
   exists,
   gte,
   inArray,
+  lte,
 } from "drizzle-orm";
 import { PgColumn } from "drizzle-orm/pg-core";
 
@@ -65,9 +66,45 @@ export async function getCombinations(options?: {
       );
     };
 
+    const hasTraitQuantityInRange = (
+      requiredQuantity: number,
+      minTraitCount: number,
+      maxTraitCount?: number,
+    ) => {
+      const whereConditions = [
+        eq(traitsToCombinations.combinationId, table.id),
+        gte(traitsToCombinations.traitCount, minTraitCount),
+      ];
+
+      if (maxTraitCount !== undefined) {
+        whereConditions.push(
+          lte(traitsToCombinations.traitCount, maxTraitCount),
+        );
+      }
+
+      const traitCountSubquery = db
+        .select({ value: count() })
+        .from(traitsToCombinations)
+        .where(and(...whereConditions));
+
+      return gte(traitCountSubquery, requiredQuantity);
+    };
+
     if (options.filters?.requiredTraits?.length) {
       options.filters.requiredTraits.forEach((traitId) =>
         conditions.push(hasTraitWithCount(traitId, 2)),
+      );
+    }
+
+    if (options.filters?.minActive2Traits) {
+      conditions.push(
+        hasTraitQuantityInRange(options.filters.minActive2Traits, 2, 4),
+      );
+    }
+
+    if (options.filters?.minActive4Traits) {
+      conditions.push(
+        hasTraitQuantityInRange(options.filters.minActive4Traits, 4),
       );
     }
 

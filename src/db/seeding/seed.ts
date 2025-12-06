@@ -5,7 +5,7 @@ import path from "path";
 import { db, schema } from "../schema";
 
 const SEEDING_DATA_PATH = path.resolve(__dirname, "./seeding-data.json");
-const COMBINATION_SIZE = 3;
+const COMBINATION_SIZE = 6;
 
 interface InputData {
   traits: { name: string; maxCount: number; color: string }[];

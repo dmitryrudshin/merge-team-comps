@@ -1,5 +1,7 @@
 "use client";
 
+import { ArrowDown, ArrowUp } from "lucide-react";
+
 import {
   Select,
   SelectContent,
@@ -12,20 +14,24 @@ import {
 import { SortDirection, SortField } from "@/lib/types";
 
 import { useFilters } from "../providers/filters-provider";
+import { useSidebar } from "../ui/sidebar";
 
-export function SortingSelects() {
+export function Sorting() {
   const { sorting, setSortField, setSortDirection } = useFilters();
+  const { state } = useSidebar();
 
-  function setSortFieldValue(value: SortField) {
-    setSortField(value);
-  }
-  function setSortDirectionValue(value: SortDirection) {
-    setSortDirection(value);
+  const isCollapsed = state === "collapsed";
+
+  if (isCollapsed) {
+    return null;
   }
 
   return (
-    <>
-      <Select value={sorting.field} onValueChange={setSortFieldValue}>
+    <div className="flex w-full items-center gap-2">
+      <Select
+        value={sorting.field}
+        onValueChange={(value: SortField) => setSortField(value)}
+      >
         <SelectTrigger className="w-full">
           <SelectValue placeholder="Sort by..." />
         </SelectTrigger>
@@ -38,18 +44,25 @@ export function SortingSelects() {
         </SelectContent>
       </Select>
 
-      <Select value={sorting.direction} onValueChange={setSortDirectionValue}>
-        <SelectTrigger className="w-full">
-          <SelectValue placeholder="Select sorting direction" />
+      <Select
+        value={sorting.direction}
+        onValueChange={(value: SortDirection) => setSortDirection(value)}
+      >
+        <SelectTrigger>
+          <SelectValue placeholder="Direction" />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
-            <SelectLabel>Directions</SelectLabel>
-            <SelectItem value="asc">Ascending</SelectItem>
-            <SelectItem value="desc">Descending</SelectItem>
+            <SelectLabel>Direction</SelectLabel>
+            <SelectItem value="asc">
+              <ArrowUp />
+            </SelectItem>
+            <SelectItem value="desc">
+              <ArrowDown />
+            </SelectItem>
           </SelectGroup>
         </SelectContent>
       </Select>
-    </>
+    </div>
   );
 }
