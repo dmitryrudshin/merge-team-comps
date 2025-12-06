@@ -2,6 +2,8 @@
 
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
+import { useEffect } from "react";
+import { useInView } from "react-intersection-observer";
 
 import { getCombinations } from "@/lib/data/combinations";
 import {
@@ -46,6 +48,7 @@ export function CombinationList({
   initialMeta: Pagination;
 }) {
   const { filters, sorting } = useFilters();
+  const { ref, inView } = useInView();
 
   const {
     data,
@@ -85,6 +88,12 @@ export function CombinationList({
     },
   });
 
+  useEffect(() => {
+    if (inView && hasNextPage) {
+      fetchNextPage();
+    }
+  }, [inView, hasNextPage, fetchNextPage]);
+
   const combinations = data?.pages.flatMap((page) => page.data) ?? [];
 
   if (status === "error") {
@@ -105,9 +114,14 @@ export function CombinationList({
       </div>
 
       <div className="flex flex-col items-center justify-center gap-4 pt-4">
-        {isFetchingNextPage && (
-          <Loader2 className="text-muted-foreground h-6 w-6 animate-spin" />
-        )}
+        <div
+          ref={ref}
+          className="col-span-1 mt-1 flex items-center justify-center sm:col-span-2 md:col-span-3 lg:col-span-4"
+        >
+          {isFetchingNextPage && (
+            <Loader2 className="text-muted-foreground h-6 w-6 animate-spin" />
+          )}
+        </div>
 
         {!isFetchingNextPage && hasNextPage && (
           <Button

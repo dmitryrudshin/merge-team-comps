@@ -54,7 +54,7 @@ function Troops({ combination }: { combination: CombinationWithRelations }) {
     <div className="flex flex-row gap-1">
       {combination.troops?.map((troop) => {
         return (
-          <div key={troop.name} className="w-16">
+          <div key={troop.name} className="w-11 sm:w-16">
             <Image
               src={`/troops/${troop.name.toLowerCase().replace(/\./g, "").trim().replace(/\s+/g, "_")}.png`}
               width={100}
@@ -71,7 +71,7 @@ function Troops({ combination }: { combination: CombinationWithRelations }) {
 
 function Traits({ combination }: { combination: CombinationWithRelations }) {
   return (
-    <div className="flex flex-row gap-2">
+    <div className="flex flex-row gap-1 sm:gap-2">
       {combination.traits
         ?.sort((a, b) => {
           const activationWeight: Record<traitActivation, number> = {
@@ -114,7 +114,7 @@ function Traits({ combination }: { combination: CombinationWithRelations }) {
                 className={`-mt-2 ml-8 rounded-full bg-black px-1.5 py-0.5 text-[0.6rem] font-bold ${activation === "off" ? "text-muted-foreground" : ""}`}
               >
                 <span
-                  className={`${activation === "off" ? "" : "text-green-500"}`}
+                  className={` ${activation === "off" ? "" : "text-green-500"}`}
                 >
                   {trait.traitCount}
                 </span>
