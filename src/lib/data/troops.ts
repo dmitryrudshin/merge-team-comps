@@ -2,7 +2,7 @@
 
 import "dotenv/config";
 
-import { db } from "@/db/schema";
+import { db } from "@/db";
 import { TroopWithTraits } from "@/lib/types";
 
 export async function getTroops(): Promise<TroopWithTraits[]> {

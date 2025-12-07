@@ -14,7 +14,7 @@ import {
 } from "drizzle-orm";
 import { PgColumn } from "drizzle-orm/pg-core";
 
-import { db } from "@/db/schema";
+import { db } from "@/db";
 import {
   combinations,
   traitsToCombinations,

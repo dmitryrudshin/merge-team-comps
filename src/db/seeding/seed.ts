@@ -2,7 +2,7 @@
 import fs from "fs";
 import path from "path";
 
-import { db, schema } from "../schema";
+import { db, schema } from "..";
 
 const SEEDING_DATA_PATH = path.resolve(__dirname, "./seeding-data.json");
 const COMBINATION_SIZE = 6;

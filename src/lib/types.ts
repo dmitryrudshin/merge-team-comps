@@ -1,6 +1,6 @@
 import { InferSelectModel } from "drizzle-orm";
 
-import { schema } from "@/db/schema";
+import { schema } from "@/db";
 
 export type Troop = InferSelectModel<typeof schema.troops>;
 export type Trait = InferSelectModel<typeof schema.traits>;
