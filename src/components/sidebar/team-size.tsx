@@ -24,9 +24,7 @@ export function TeamSize() {
         value="5"
         id="size-5"
         className={cn(
-          isCollapsed
-            ? "w-full rounded-t-md border-b-0 px-2"
-            : "rounded-l-md border-r-0 px-4",
+          isCollapsed ? "rounded-t-md border-b-0" : "rounded-l-md border-r-0",
         )}
       >
         5
@@ -35,9 +33,7 @@ export function TeamSize() {
       <RadioOption
         value="6"
         id="size-6"
-        className={cn(
-          isCollapsed ? "w-full border-x border-b-0 px-2" : "border-r-0 px-4",
-        )}
+        className={cn(isCollapsed ? "border-x border-b-0" : "border-r-0")}
       >
         6
       </RadioOption>
@@ -45,9 +41,7 @@ export function TeamSize() {
       <RadioOption
         value="7"
         id="size-7"
-        className={cn(
-          isCollapsed ? "w-full rounded-b-md px-2" : "rounded-r-md px-4",
-        )}
+        className={cn(isCollapsed ? "rounded-b-md" : "rounded-r-md")}
       >
         7
       </RadioOption>
@@ -66,14 +60,17 @@ function RadioOption({
   className?: string;
   children: React.ReactNode;
 }) {
+  const { isCollapsed } = useSidebar();
+
   return (
-    <div className={cn("relative", className?.includes("w-full") && "w-full")}>
+    <div>
       <RadioGroupItem value={value} id={id} className="peer sr-only" />
       <Label
         htmlFor={id}
         className={cn(
           "border-input dark:hover:bg-input/50 dark:bg-input/30 flex cursor-pointer items-center justify-center border bg-transparent py-2 text-sm font-medium transition-all",
-          "peer-data-[state=checked]:bg-primary dark:peer-data-[state=checked]:bg-primary",
+          "peer-data-[state=checked]:bg-primary dark:peer-data-[state=checked]:bg-input",
+          isCollapsed ? "w-full px-2 py-1" : "px-4",
           className,
         )}
       >

@@ -1,29 +1,29 @@
-import Image from "next/image";
-
 import { TroopWithTraits } from "@/types";
 
-import { TooltipContent } from "./ui/tooltip";
+import { ImageBadge } from "./image-badge";
 
-export function TroopTooltip({ troop }: { troop: TroopWithTraits }) {
+export function TroopTooltip(troop: TroopWithTraits) {
   return (
-    <TooltipContent>
-      <div className="flex flex-col items-center gap-1">
-        <p className="font-semibold">{troop.name}</p>
-        <div className="flex flex-row gap-1">
-          {troop.traits?.map((trait) => {
-            return (
-              <Image
-                key={trait.name}
-                src={`/traits/color/${trait.simplifiedName}.webp`}
-                width={64}
-                height={64}
-                alt={trait.name}
-                className="size-6"
-              />
-            );
-          })}
-        </div>
+    <div className="flex flex-col gap-2">
+      <div className="flex flex-row items-center gap-1">
+        <ImageBadge
+          src={`/elixir.png`}
+          alt="elixir"
+          text={String(troop.elixir)}
+        />
+        {troop.traits?.map((trait) => {
+          return (
+            <ImageBadge
+              key={trait.name}
+              src={`/traits/color/${trait.simplifiedName}.webp`}
+              alt={trait.name}
+              text={trait.name}
+            />
+          );
+        })}
       </div>
-    </TooltipContent>
+      <p className="font-bold">{troop.name}</p>
+      <p className="text-muted-foreground text-xs">{troop.description}</p>
+    </div>
   );
 }

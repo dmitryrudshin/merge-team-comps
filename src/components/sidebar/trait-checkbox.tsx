@@ -9,9 +9,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useTooltip } from "@/hooks/use-tooltip";
 import { Trait } from "@/types";
 
 import { useFilters } from "../providers/filters-provider";
+import { TraitTooltip } from "../trait-tooltip";
 import { Checkbox } from "../ui/checkbox";
 import { Label } from "../ui/label";
 import { useSidebar } from "../ui/sidebar";
@@ -19,6 +21,8 @@ import { useSidebar } from "../ui/sidebar";
 export function TraitCheckbox({ trait }: { trait: Trait }) {
   const { filters, toggleTrait, setTraitCount } = useFilters();
   const { isCollapsed } = useSidebar();
+
+  const { getTooltipProps } = useTooltip();
 
   const activeTrait = filters.requiredTraits.find(
     (requiredTrait) => requiredTrait.id === trait.id,
@@ -33,6 +37,7 @@ export function TraitCheckbox({ trait }: { trait: Trait }) {
       className={`hover:bg-accent/50 has-aria-checked:border-foreground/25 has-aria-checked:bg-accent flex cursor-pointer items-center rounded-lg border transition ${
         isCollapsed ? "size-8 justify-center" : "p-2"
       }`}
+      {...getTooltipProps(<TraitTooltip {...trait} />)}
     >
       <Checkbox
         checked={isChecked}
