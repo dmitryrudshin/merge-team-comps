@@ -95,8 +95,8 @@ export function CombinationList() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-1 gap-4 min-[1300px]:grid-cols-2 min-[1750px]:grid-cols-3">
+    <div>
+      <div className="mx-auto flex flex-col gap-4 xl:w-2/3 2xl:w-1/2">
         {combinations.map((combination) => (
           <CombinationCard key={combination.id} combination={combination} />
         ))}

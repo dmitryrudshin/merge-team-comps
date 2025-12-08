@@ -17,7 +17,7 @@ export function CombinationCard({
   const { getTooltipProps } = useTooltip();
 
   return (
-    <div className="bg-card flex flex-col gap-1 rounded-xl border p-2">
+    <div className="content-visibility-auto bg-card flex flex-col gap-1 rounded-xl border p-2">
       <div className="flex flex-col items-center gap-2">
         <div className="flex w-full items-center space-x-2">
           <Badge
