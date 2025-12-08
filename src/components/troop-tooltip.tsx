@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { TroopWithTraits } from "@/lib/types";
+import { TroopWithTraits } from "@/types";
 
 import { TooltipContent } from "./ui/tooltip";
 
@@ -14,7 +14,7 @@ export function TroopTooltip({ troop }: { troop: TroopWithTraits }) {
             return (
               <Image
                 key={trait.name}
-                src={`/traits/color/${trait.name}.webp`}
+                src={`/traits/color/${trait.simplifiedName}.webp`}
                 width={64}
                 height={64}
                 alt={trait.name}

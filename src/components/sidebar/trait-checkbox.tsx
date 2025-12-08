@@ -9,8 +9,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Trait } from "@/lib/types";
-import { formatTraitName } from "@/utils/formatTraitName";
+import { Trait } from "@/types";
 
 import { useFilters } from "../providers/filters-provider";
 import { Checkbox } from "../ui/checkbox";
@@ -45,7 +44,7 @@ export function TraitCheckbox({ trait }: { trait: Trait }) {
         className={`flex flex-1 flex-row items-center gap-2 ${isCollapsed ? "justify-center" : ""}`}
       >
         <Image
-          src={`/traits/color/${trait.name}.webp`}
+          src={`/traits/color/${trait.simplifiedName}.webp`}
           width={64}
           height={64}
           alt={trait.name}
@@ -54,9 +53,7 @@ export function TraitCheckbox({ trait }: { trait: Trait }) {
 
         {!isCollapsed && (
           <>
-            <p className="flex-1 text-sm font-medium">
-              {formatTraitName(trait.name)}
-            </p>
+            <p className="flex-1 text-sm font-medium">{trait.name}</p>
 
             {isChecked && (
               <Select

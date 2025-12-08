@@ -6,7 +6,7 @@ import {
 } from "@/components/ui/sidebar";
 import { getTraits } from "@/lib/data/traits";
 import { getTroops } from "@/lib/data/troops";
-import { Trait, TroopWithTraits } from "@/lib/types";
+import { Trait, TroopWithTraits } from "@/types";
 
 import { Header } from "./header";
 import { SidebarBox } from "./sidebar-box";

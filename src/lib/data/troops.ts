@@ -3,7 +3,7 @@
 import "dotenv/config";
 
 import { db } from "@/db";
-import { TroopWithTraits } from "@/lib/types";
+import { TroopWithTraits } from "@/types";
 
 export async function getTroops(): Promise<TroopWithTraits[]> {
   const data = await db.query.troops.findMany({

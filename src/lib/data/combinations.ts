@@ -20,8 +20,7 @@ import {
   traitsToCombinations,
   troopsToCombinations,
 } from "@/db/schema/tables";
-
-import { Filters, Sorting } from "../types";
+import { Filters, Sorting } from "@/types";
 
 export async function getCombinations(options?: {
   filters?: Filters;
@@ -190,19 +189,33 @@ export async function getCombinations(options?: {
       id: combination.id,
       teamSize: combination.teamSize,
       elixir: combination.elixir,
-      troops: combination.troopsToCombinations.map((troop) => ({
-        id: troop.troop.id,
-        name: troop.troop.name,
-        elixir: troop.troop.elixir,
-        traits: troop.troop.traitsToTroops.map((trait) => trait.trait),
-        imageUrl: troop.troop.imageUrl,
+
+      troops: combination.troopsToCombinations.map((joinEntry) => ({
+        id: joinEntry.troop.id,
+
+        name: joinEntry.troop.name,
+        simplifiedName: joinEntry.troop.simplifiedName,
+
+        description: joinEntry.troop.description,
+
+        elixir: joinEntry.troop.elixir,
+        traits: joinEntry.troop.traitsToTroops.map((trait) => trait.trait),
       })),
-      traits: combination.traitsToCombinations.map((trait) => ({
-        id: trait.trait.id,
-        name: trait.trait.name,
-        traitCount: trait.traitCount,
-        maxCount: trait.trait.maxCount,
-        color: trait.trait.color,
+
+      traits: combination.traitsToCombinations.map((joinEntry) => ({
+        id: joinEntry.trait.id,
+
+        name: joinEntry.trait.name,
+        simplifiedName: joinEntry.trait.simplifiedName,
+
+        description: joinEntry.trait.description,
+        descriptionActive: joinEntry.trait.descriptionActive,
+        descriptionMaxed: joinEntry.trait.descriptionMaxed,
+
+        maxCount: joinEntry.trait.maxCount,
+        color: joinEntry.trait.color,
+
+        traitCount: joinEntry.traitCount,
       })),
     };
   });

@@ -11,7 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { SortDirection, SortField } from "@/lib/types";
+import { SortDirection, SortField } from "@/types";
 
 import { useFilters } from "../providers/filters-provider";
 

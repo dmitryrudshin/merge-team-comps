@@ -8,7 +8,7 @@ import {
   SortDirection,
   SortField,
   Sorting,
-} from "@/lib/types";
+} from "@/types";
 
 const FiltersContext = createContext<
   | {

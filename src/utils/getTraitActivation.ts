@@ -1,14 +1,14 @@
-import { TraitActivation } from "@/lib/types";
+import { TraitActivation } from "@/types";
 
 export function getTraitActivation(
   count: number,
   maxCount: number,
-): TraitActivation {
+): { activation: TraitActivation; weight: number } {
   if (count === maxCount) {
-    return "max";
+    return { activation: "max", weight: 2 };
   }
   if (count === 0 || count === 1) {
-    return "off";
+    return { activation: "off", weight: 0 };
   }
-  return "active";
+  return { activation: "active", weight: 1 };
 }

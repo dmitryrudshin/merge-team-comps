@@ -10,16 +10,27 @@ import {
 
 export const traits = pgTable("traits", {
   id: serial().primaryKey(),
+
   name: text().notNull(),
+  simplifiedName: text("simplified_name").notNull(),
+
+  description: text().notNull(),
+  descriptionActive: text("description_active"),
+  descriptionMaxed: text("description_maxed").notNull(),
+
   maxCount: integer("max_count").notNull(),
   color: text().notNull(),
 });
 
 export const troops = pgTable("troops", {
   id: serial().primaryKey(),
+
   name: text().notNull(),
+  simplifiedName: text("simplified_name").notNull(),
+
+  description: text().notNull(),
+
   elixir: integer().notNull(),
-  imageUrl: text("image_url").notNull(),
 });
 
 export const combinations = pgTable(

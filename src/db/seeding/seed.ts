@@ -7,14 +7,27 @@ import { db, schema } from "..";
 const SEEDING_DATA_PATH = path.resolve(__dirname, "./seeding-data.json");
 const COMBINATION_SIZES = [5, 6, 7];
 
+interface InputTrait {
+  name: string;
+  simplifiedName: string;
+  maxCount: number;
+  color: string;
+  description: string;
+  active?: string;
+  maxed: string;
+}
+
+interface InputTroop {
+  name: string;
+  simplifiedName: string;
+  elixir: number;
+  traits: string[];
+  description: string;
+}
+
 interface InputData {
-  traits: { name: string; maxCount: number; color: string }[];
-  troops: {
-    name: string;
-    elixir: number;
-    traits: string[];
-    imageUrl: string;
-  }[];
+  traits: InputTrait[];
+  troops: InputTroop[];
 }
 
 interface DbTrait {
@@ -26,7 +39,6 @@ interface DbTroop {
   id: number;
   name: string;
   elixir: number;
-  imageUrl: string;
 }
 
 function loadSeedingData(): InputData | null {
@@ -49,29 +61,43 @@ async function clearDatabase() {
   await db.delete(schema.traits);
 }
 
-async function seedTraits(
-  traits: { name: string; maxCount: number; color: string }[],
-) {
+async function seedTraits(inputTraits: InputTrait[]) {
   console.log("Creating Traits...");
-  const created = await db.insert(schema.traits).values(traits).returning();
+
+  const valuesToInsert = inputTraits.map((t) => ({
+    name: t.name,
+    simplifiedName: t.simplifiedName,
+    maxCount: t.maxCount,
+    color: t.color,
+    description: t.description,
+    descriptionActive: t.active ?? null,
+    descriptionMaxed: t.maxed,
+  }));
+
+  const created = await db
+    .insert(schema.traits)
+    .values(valuesToInsert)
+    .returning();
+
   console.log(`Created ${created.length} traits.`);
   return created;
 }
 
-async function seedTroops(
-  troops: { name: string; elixir: number; imageUrl: string }[],
-) {
+async function seedTroops(inputTroops: InputTroop[]) {
   console.log("Creating Troops...");
+
+  const valuesToInsert = inputTroops.map((troop) => ({
+    name: troop.name,
+    simplifiedName: troop.simplifiedName,
+    description: troop.description,
+    elixir: troop.elixir,
+  }));
+
   const created = await db
     .insert(schema.troops)
-    .values(
-      troops.map((troop) => ({
-        name: troop.name,
-        elixir: troop.elixir,
-        imageUrl: troop.imageUrl,
-      })),
-    )
+    .values(valuesToInsert)
     .returning();
+
   console.log(`Created ${created.length} troops.`);
   return created;
 }
@@ -87,7 +113,7 @@ function createIdMap(entities: DbTroop[] | DbTrait[]): Record<string, number> {
 }
 
 async function assignTraits(
-  inputTroops: InputData["troops"],
+  inputTroops: InputTroop[],
   dbTroops: DbTroop[],
   dbTraits: DbTrait[],
 ) {
@@ -106,10 +132,47 @@ async function assignTraits(
     }
 
     for (const traitName of troop.traits) {
-      const traitId = traitMap[traitName];
+      const traitSimplifiedMap = dbTraits.reduce(
+        (acc, t) => {
+          return acc;
+        },
+        {} as Record<string, number>,
+      );
+    }
+  }
+}
+
+async function assignTraitsWithCorrectMapping(
+  inputTroops: InputTroop[],
+  dbTroops: { id: number; name: string }[],
+  dbTraits: (typeof schema.traits.$inferSelect)[],
+) {
+  console.log("Assigning Traits to Troops...");
+
+  const traitMap = dbTraits.reduce(
+    (acc, t) => {
+      acc[t.simplifiedName] = t.id;
+      return acc;
+    },
+    {} as Record<string, number>,
+  );
+
+  const troopMap = createIdMap(dbTroops);
+  const traitToTroopRows: { traitId: number; troopId: number }[] = [];
+
+  for (const troop of inputTroops) {
+    const troopId = troopMap[troop.name];
+
+    if (troopId == null) {
+      console.warn(`Troop not found: ${troop.name}`);
+      continue;
+    }
+
+    for (const traitSimpleName of troop.traits) {
+      const traitId = traitMap[traitSimpleName];
 
       if (traitId == null) {
-        console.warn(`Trait not found for ${troop.name}: ${traitName}`);
+        console.warn(`Trait not found for ${troop.name}: ${traitSimpleName}`);
         continue;
       }
 
@@ -236,9 +299,20 @@ async function main() {
   const createdTraits = await seedTraits(data.traits);
   const createdTroops = await seedTroops(data.troops);
 
-  await assignTraits(data.troops, createdTroops, createdTraits);
+  await assignTraitsWithCorrectMapping(
+    data.troops,
+    createdTroops,
+    createdTraits,
+  );
 
-  const traitNameMap = createIdMap(createdTraits);
+  const traitSimplifiedMap = createdTraits.reduce(
+    (acc, t) => {
+      acc[t.simplifiedName] = t.id;
+      return acc;
+    },
+    {} as Record<string, number>,
+  );
+
   const troopNameMap = createIdMap(createdTroops);
 
   const troopToTraitIds: Record<number, number[]> = {};
@@ -247,7 +321,7 @@ async function main() {
     const tId = troopNameMap[tInput.name];
     if (tId) {
       const tIds = tInput.traits
-        .map((name) => traitNameMap[name])
+        .map((simplifiedName) => traitSimplifiedMap[simplifiedName])
         .filter((id): id is number => id !== undefined);
       troopToTraitIds[tId] = tIds;
     }

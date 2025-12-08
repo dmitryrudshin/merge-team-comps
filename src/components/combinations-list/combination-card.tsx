@@ -1,13 +1,12 @@
 import Image from "next/image";
 
-import { CombinationWithRelations, Trait, TraitActivation } from "@/lib/types";
-import { formatTraitName } from "@/utils/formatTraitName";
+import { CombinationWithRelations } from "@/types";
 import { getTraitActivation } from "@/utils/getTraitActivation";
-import { getTroopImageFilename } from "@/utils/getTroopImageFilename";
 
 import { TroopTooltip } from "../troop-tooltip";
 import { Badge } from "../ui/badge";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
+import { TraitItem } from "./trait-item";
 
 export function CombinationCard({
   combination,
@@ -51,21 +50,20 @@ export function CombinationCard({
     </div>
   );
 }
-
 function Troops({ combination }: { combination: CombinationWithRelations }) {
   return (
-    <div className="flex flex-row gap-1">
+    <div className="flex w-full flex-row gap-1 sm:w-4/6 xl:w-5/6">
       {combination.troops?.map((troop) => {
         return (
-          <Tooltip key={troop.name}>
+          <Tooltip key={troop.simplifiedName}>
             <TooltipTrigger asChild>
-              <div className="w-11 sm:w-16">
+              <div className="min-w-0 flex-1">
                 <Image
-                  src={`/troops/${getTroopImageFilename(troop.name)}.png`}
-                  width={100}
-                  height={150}
+                  src={`/troops/${troop.simplifiedName}.png`}
+                  width={200}
+                  height={250}
                   alt={troop.name}
-                  className="w-full"
+                  className="h-auto w-full object-contain"
                 />
               </div>
             </TooltipTrigger>
@@ -78,109 +76,19 @@ function Troops({ combination }: { combination: CombinationWithRelations }) {
 }
 
 function Traits({ combination }: { combination: CombinationWithRelations }) {
-  const sortedTraits =
+  const traits =
     combination.traits?.sort((a, b) => {
-      const activationWeight: Record<TraitActivation, number> = {
-        max: 3,
-        active: 2,
-        off: 1,
-      };
       return (
-        activationWeight[getTraitActivation(b.traitCount, b.maxCount)] -
-        activationWeight[getTraitActivation(a.traitCount, a.maxCount)]
+        getTraitActivation(b.traitCount, b.maxCount).weight -
+        getTraitActivation(a.traitCount, a.maxCount).weight
       );
     }) || [];
 
-  const shouldSplit = sortedTraits.length >= 8;
-
-  const midPoint = Math.ceil(sortedTraits.length / 2);
-  const firstHalf = sortedTraits.slice(0, midPoint);
-  const secondHalf = sortedTraits.slice(midPoint);
-
   return (
-    <>
-      <div
-        className={`flex-row gap-2 ${shouldSplit ? "hidden sm:flex" : "flex"}`}
-      >
-        {sortedTraits.map((trait) => (
-          <TraitItem key={trait.name} trait={trait} />
-        ))}
-      </div>
-
-      {shouldSplit && (
-        <div className="flex flex-col gap-y-4 sm:hidden">
-          <div className="flex flex-row justify-center gap-2">
-            {firstHalf.map((trait) => (
-              <TraitItem key={trait.name} trait={trait} />
-            ))}
-          </div>
-
-          <div className="flex flex-row justify-center gap-2">
-            {secondHalf.map((trait) => (
-              <TraitItem key={trait.name} trait={trait} />
-            ))}
-          </div>
-        </div>
-      )}
-    </>
-  );
-}
-
-function TraitItem({ trait }: { trait: Trait & { traitCount: number } }) {
-  const activation = getTraitActivation(trait.traitCount, trait.maxCount);
-
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <div className="flex w-8 flex-col items-center">
-          <div
-            className={`flex size-8 items-center justify-center rounded-full border border-black ${
-              activation === "max" ? "" : "bg-black/50 dark:bg-black/40"
-            }`}
-            style={{
-              backgroundColor:
-                activation === "max"
-                  ? `oklch(from ${trait.color} l calc(c + 0.05) h)`
-                  : "",
-            }}
-          >
-            <Image
-              src={`/traits/${activation === "max" ? "white" : "color"}/${trait.name}.webp`}
-              width={64}
-              height={64}
-              alt={trait.name}
-              className={`w-6 ${activation === "off" ? "grayscale" : ""} ${
-                activation === "max"
-                  ? "drop-shadow-sm drop-shadow-black/50"
-                  : ""
-              }`}
-            />
-          </div>
-          <p
-            className={`-mt-2 ml-8 rounded-full bg-black px-1.5 py-0.5 text-[0.6rem] font-bold ${
-              activation === "off" ? "text-muted-foreground" : ""
-            }`}
-          >
-            <span
-              className={`dark ${
-                activation === "off" ? "text-foreground" : "text-green-500"
-              }`}
-            >
-              {trait.traitCount}
-            </span>
-            <span
-              className={`dark ${
-                activation === "max" ? "text-green-500" : "text-foreground"
-              }`}
-            >
-              /{trait.maxCount}
-            </span>
-          </p>
-        </div>
-      </TooltipTrigger>
-      <TooltipContent>
-        <p className="font-semibold">{formatTraitName(trait.name)}</p>
-      </TooltipContent>
-    </Tooltip>
+    <div className="flex w-[60%] flex-wrap items-center justify-center gap-2 sm:w-full">
+      {traits.map((trait) => (
+        <TraitItem key={trait.simplifiedName} trait={trait} />
+      ))}
+    </div>
   );
 }

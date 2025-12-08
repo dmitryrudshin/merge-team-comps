@@ -2,8 +2,7 @@
 
 import Image from "next/image";
 
-import { TroopWithTraits } from "@/lib/types";
-import { getTroopImageFilename } from "@/utils/getTroopImageFilename";
+import { TroopWithTraits } from "@/types";
 
 import { useFilters } from "../providers/filters-provider";
 import { TroopTooltip } from "../troop-tooltip";
@@ -32,7 +31,7 @@ export function TroopCheckbox({ troop }: { troop: TroopWithTraits }) {
             className="hidden"
           />
           <Image
-            src={`/troops/${getTroopImageFilename(troop.name)}.png`}
+            src={`/troops/${troop.simplifiedName}.png`}
             width={128}
             height={128}
             alt={troop.name}

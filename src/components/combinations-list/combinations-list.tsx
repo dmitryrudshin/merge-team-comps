@@ -6,7 +6,7 @@ import { useEffect } from "react";
 import { useInView } from "react-intersection-observer";
 
 import { getCombinations } from "@/lib/data/combinations";
-import { Filters, Sorting } from "@/lib/types";
+import { Filters, Sorting } from "@/types";
 
 import { useFilters } from "../providers/filters-provider";
 import { Button } from "../ui/button";

@@ -1,215 +1,289 @@
 {
   "traits": [
     {
-      "name": "ace",
+      "name": "Ace",
+      "simplifiedName": "ace",
       "maxCount": 4,
-      "color": "#a58cfc"
+      "color": "#a58cfc",
+      "description": "Combat Start: Aces gain +20% Hit Speed. Your strongest Ace becomes the Captain",
+      "active": "Captain gains +40% bonus Damage and gains +40% HP of Damage dealt",
+      "maxed": "Captain gains +70% bonus Damage and gains +70% HP of Damage dealt"
     },
     {
-      "name": "assassin",
+      "name": "Assassin",
+      "simplifiedName": "assassin",
       "maxCount": 4,
-      "color": "#f16247"
+      "color": "#f16247",
+      "description": "Combat Start: Assassins will leap to the enemy’s backline Troops",
+      "active": "+25% Critical Chance and Critical Damage",
+      "maxed": "+45% Critical Chance and Critical Damage"
     },
     {
-      "name": "blaster",
+      "name": "Blaster",
+      "simplifiedName": "blaster",
       "maxCount": 4,
-      "color": "#b19050"
+      "color": "#b19050",
+      "description": "Blasters gain +1 Attack Range and deal more Damage to distant targets",
+      "active": "+10% Damage per Hex",
+      "maxed": "+15% Damage per Hex"
     },
     {
-      "name": "brawler",
+      "name": "Brawler",
+      "simplifiedName": "brawler",
       "maxCount": 4,
-      "color": "#f08e68"
+      "color": "#f08e68",
+      "description": "Brawlers gain bonus max HP",
+      "active": "+50%",
+      "maxed": "+100%"
     },
     {
-      "name": "brutalist",
+      "name": "Brutalist",
+      "simplifiedName": "brutalist",
       "maxCount": 4,
-      "color": "#f0b678"
+      "color": "#f0b678",
+      "description": "Brutalists gain bonus Hit Speed, marking enemies with each hit. Enemy traget loses HP after 4 marks",
+      "active": "+30%, -20% of max HP",
+      "maxed": "+60%, -40% of max HP"
     },
     {
-      "name": "clan",
+      "name": "Clan",
+      "simplifiedName": "clan",
       "maxCount": 4,
-      "color": "#79c0f3"
+      "color": "#79c0f3",
+      "description": "Once per round, Clans rapidly heal and gain bonus Hit Speed at 50% HP",
+      "active": "Heals 35% of max HP and gains +35% Hit Speed",
+      "maxed": "Heals 70% of max HP and gains +70% Hit Speed"
     },
     {
-      "name": "giant",
+      "name": "Giant",
+      "simplifiedName": "giant",
       "maxCount": 2,
-      "color": "#e0e756"
+      "color": "#e0e756",
+      "description": "Giants take less damage",
+      "maxed": "-40%"
     },
     {
-      "name": "goblin",
+      "name": "Goblin",
+      "simplifiedName": "goblin",
       "maxCount": 4,
-      "color": "#84e030"
+      "color": "#84e030",
+      "description": "You’ll get an extra random Goblin for free next round",
+      "active": "Gain a 2 or 3-Elixir Goblin",
+      "maxed": "Gain a 3 or 4-Elixir Goblin"
     },
     {
-      "name": "pekka",
+      "name": "P.E.K.K.A.",
+      "simplifiedName": "pekka",
       "maxCount": 2,
-      "color": "#ac8ffa"
+      "color": "#ac8ffa",
+      "description": "P.E.K.K.As gain bonus damage. They also heal after defeating a troop",
+      "maxed": "+30%, heals 30% of max HP"
     },
     {
-      "name": "noble",
+      "name": "Noble",
+      "simplifiedName": "noble",
       "maxCount": 4,
-      "color": "#f4d25d"
+      "color": "#f4d25d",
+      "description": "Frontline Nobles take less Damage while backline Nobles gain bonus Damage",
+      "active": "-25%, +25%",
+      "maxed": "-40%, +40%"
     },
     {
-      "name": "ranger",
+      "name": "Ranger",
+      "simplifiedName": "ranger",
       "maxCount": 4,
-      "color": "#9cfad0"
+      "color": "#9cfad0",
+      "description": "Rangers gain Hit Speed per attack, stacking up to 25x",
+      "active": "10%",
+      "maxed": "15%"
     },
     {
-      "name": "superstar",
+      "name": "Superstar",
+      "simplifiedName": "superstar",
       "maxCount": 4,
-      "color": "#7ecbfb"
+      "color": "#7ecbfb",
+      "description": "Combat Start: Superstars' ability bar is partially filled. 50% chance to recast after casting their ability.",
+      "active": "1/3",
+      "maxed": "2/3"
     },
     {
-      "name": "undead",
+      "name": "Undead",
+      "simplifiedName": "undead",
       "maxCount": 4,
-      "color": "#a5fbb7"
+      "color": "#a5fbb7",
+      "description": "The enemy with the highest HP is cursed, and your Undead gain 30% bonus Damage when that enemy is defeated",
+      "active": "Curses 2 enemies, max HP cut by -25%",
+      "maxed": "Curses 3 enemies, max HP cut by -50%"
     }
   ],
   "troops": [
     {
       "name": "Mini P.E.K.K.A.",
+      "simplifiedName": "mini_pekka",
       "elixir": 2,
       "traits": ["pekka", "brutalist"],
-      "imageUrl": "https://api-assets.clashroyale.com/cards/300/Fmltc4j3Ve9vO_xhHHPEO3PRP3SmU2oKp2zkZQHRZT4.png"
+      "description": "Troop descriptions will be added in the future"
     },
     {
       "name": "Goblins",
+      "simplifiedName": "goblins",
       "elixir": 2,
       "traits": ["goblin", "assassin"],
-      "imageUrl": "https://api-assets.clashroyale.com/cards/300/X_DQUye_OaS3QN6VC9CPw05Fit7wvSm3XegXIXKP--0.png"
+      "description": "Troop descriptions will be added in the future"
     },
     {
       "name": "Spear Goblins",
+      "simplifiedName": "spear_goblins",
       "elixir": 2,
       "traits": ["goblin", "blaster"],
-      "imageUrl": "https://api-assets.clashroyale.com/cards/300/FSDFotjaXidI4ku_WFpVCTWS1hKGnFh1sxX0lxM43_E.png"
+      "description": "Troop descriptions will be added in the future"
     },
     {
       "name": "Barbarians",
+      "simplifiedName": "barbarians",
       "elixir": 2,
       "traits": ["brawler", "clan"],
-      "imageUrl": "https://api-assets.clashroyale.com/cards/300/TvJsuu2S4yhyk1jVYUAQwdKOnW4U77KuWWOTPOWnwfI.png"
+      "description": "Troop descriptions will be added in the future"
     },
     {
       "name": "Skeleton Dragons",
+      "simplifiedName": "skeleton_dragons",
       "elixir": 2,
       "traits": ["ranger", "undead"],
-      "imageUrl": "https://api-assets.clashroyale.com/cards/300/qPOtg9uONh47_NLxGhhFc_ww9PlZ6z3Ry507q1NZUXs.png"
+      "description": "Troop descriptions will be added in the future"
     },
     {
       "name": "Wizard",
+      "simplifiedName": "wizard",
       "elixir": 2,
       "traits": ["blaster", "clan"],
-      "imageUrl": "https://api-assets.clashroyale.com/cards/300/Mej7vnv4H_3p_8qPs_N6_GKahy6HDr7pU7i9eTHS84U.png"
+      "description": "Troop descriptions will be added in the future"
     },
     {
       "name": "Royal Giant",
+      "simplifiedName": "royal_giant",
       "elixir": 2,
       "traits": ["giant", "ranger"],
-      "imageUrl": "https://api-assets.clashroyale.com/cards/300/mnlRaNtmfpQx2e6mp70sLd0ND-pKPF70Cf87_agEKg4.png"
+      "description": "Troop descriptions will be added in the future"
     },
     {
       "name": "Musketeer",
+      "simplifiedName": "musketeer",
       "elixir": 3,
       "traits": ["noble", "superstar"],
-      "imageUrl": "https://api-assets.clashroyale.com/cards/300/Tex1C48UTq9FKtAX-3tzG0FJmc9jzncUZG3bb5Vf-Ds.png"
+      "description": "Troop descriptions will be added in the future"
     },
     {
       "name": "Valkyrie",
+      "simplifiedName": "valkyrie",
       "elixir": 3,
       "traits": ["brutalist", "clan"],
-      "imageUrl": "https://api-assets.clashroyale.com/cards/300/0lIoYf3Y_plFTzo95zZL93JVxpfb3MMgFDDhgSDGU9A.png"
+      "description": "Troop descriptions will be added in the future"
     },
     {
       "name": "P.E.K.K.A.",
+      "simplifiedName": "pekka",
       "elixir": 3,
       "traits": ["brawler", "pekka"],
-      "imageUrl": "https://api-assets.clashroyale.com/cards/300/MlArURKhn_zWAZY-Xj1qIRKLVKquarG25BXDjUQajNs.png"
+      "description": "Troop descriptions will be added in the future"
     },
     {
       "name": "Prince",
+      "simplifiedName": "prince",
       "elixir": 3,
       "traits": ["noble", "brawler"],
-      "imageUrl": "https://api-assets.clashroyale.com/cards/300/3JntJV62aY0G1Qh6LIs-ek-0ayeYFY3VItpG7cb9I60.png"
+      "description": "Troop descriptions will be added in the future"
     },
     {
       "name": "Dart Goblin",
+      "simplifiedName": "dart_goblin",
       "elixir": 3,
       "traits": ["goblin", "ranger"],
-      "imageUrl": "https://api-assets.clashroyale.com/cards/300/BmpK3bqEAviflqHCdxxnfm-_l3pRPJw3qxHkwS55nCY.png"
+      "description": "Troop descriptions will be added in the future"
     },
     {
       "name": "Electro Giant",
+      "simplifiedName": "electro_giant",
       "elixir": 3,
       "traits": ["giant", "superstar"],
-      "imageUrl": "https://api-assets.clashroyale.com/cards/300/_uChZkNHAMq6tPb3v6A49xinOe3CnhjstOhG6OZbPYc.png"
+      "description": "Troop descriptions will be added in the future"
     },
     {
       "name": "Executioner",
+      "simplifiedName": "executioner",
       "elixir": 3,
       "traits": ["blaster", "ace"],
-      "imageUrl": "https://api-assets.clashroyale.com/cards/300/9XL5BP2mqzV8kza6KF8rOxrpCZTyuGLp2l413DTjEoM.png"
+      "description": "Troop descriptions will be added in the future"
     },
     {
       "name": "Witch",
+      "simplifiedName": "witch",
       "elixir": 4,
       "traits": ["undead", "superstar"],
-      "imageUrl": "https://api-assets.clashroyale.com/cards/300/cfwk1vzehVyHC-uloEIH6NOI0hOdofCutR5PyhIgO6w.png"
+      "description": "Troop descriptions will be added in the future"
     },
     {
       "name": "Mega Knight",
+      "simplifiedName": "mega_knight",
       "elixir": 4,
       "traits": ["ace", "brawler"],
-      "imageUrl": "https://api-assets.clashroyale.com/cards/300/O2NycChSNhn_UK9nqBXUhhC_lILkiANzPuJjtjoz0CE.png"
+      "description": "Troop descriptions will be added in the future"
     },
     {
       "name": "Princess",
+      "simplifiedName": "princess",
       "elixir": 4,
       "traits": ["noble", "blaster"],
-      "imageUrl": "https://api-assets.clashroyale.com/cards/300/bAwMcqp9EKVIKH3ZLm_m0MqZFSG72zG-vKxpx8aKoVs.png"
+      "description": "Troop descriptions will be added in the future"
     },
     {
       "name": "Royal Ghost",
+      "simplifiedName": "royal_ghost",
       "elixir": 4,
       "traits": ["assassin", "undead"],
-      "imageUrl": "https://api-assets.clashroyale.com/cards/300/3En2cz0ISQAaMTHY3hj3rTveFN2kJYq-H4VxvdJNvCM.png"
+      "description": "Troop descriptions will be added in the future"
     },
     {
       "name": "Bandit",
+      "simplifiedName": "bandit",
       "elixir": 4,
       "traits": ["ace", "assassin"],
-      "imageUrl": "https://api-assets.clashroyale.com/cards/300/QWDdXMKJNpv0go-HYaWQWP6p8uIOHjqn-zX7G0p3DyM.png"
+      "description": "Troop descriptions will be added in the future"
     },
     {
       "name": "Goblin Machine",
+      "simplifiedName": "goblin_machine",
       "elixir": 4,
       "traits": ["goblin", "brutalist"],
-      "imageUrl": "https://api-assets.clashroyale.com/cards/300/-iLlotr6GCFndL_1BSBqWBb6DnsHBhLerd5EblZDNfU.png"
+      "description": "Troop descriptions will be added in the future"
     },
     {
       "name": "Golden Knight",
+      "simplifiedName": "golden_knight",
       "elixir": 5,
       "traits": ["noble", "assassin"],
-      "imageUrl": "https://api-assets.clashroyale.com/cards/300/WJd207D0O1sN-l1FTb8P9KhYL2oF5jY26vRUfTUW3FQ.png"
+      "description": "Troop descriptions will be added in the future"
     },
     {
       "name": "Skeleton King",
+      "simplifiedName": "skeleton_king",
       "elixir": 5,
       "traits": ["undead", "brutalist"],
-      "imageUrl": "https://api-assets.clashroyale.com/cards/300/dCd69_wN9f8DxwuqOGtR4QgWhHIPIaTNxZ1e23RzAAc.png"
+      "description": "Troop descriptions will be added in the future"
     },
     {
       "name": "Archer Queen",
+      "simplifiedName": "archer_queen",
       "elixir": 5,
       "traits": ["ranger", "clan"],
-      "imageUrl": "https://api-assets.clashroyale.com/cards/300/p7OQmOAFTery7zCzlpDdm-LOD1kINTm42AwIHchZfWk.png"
+      "description": "Troop descriptions will be added in the future"
     },
     {
       "name": "Monk",
+      "simplifiedName": "monk",
       "elixir": 5,
       "traits": ["ace", "superstar"],
-      "imageUrl": "https://api-assets.clashroyale.com/cards/300/2onG4t4-CxqwFVZAn6zpWxFz3_mG2ksSj4Q7zldo1SM.png"
+      "description": "Troop descriptions will be added in the future"
     }
   ]
 }
