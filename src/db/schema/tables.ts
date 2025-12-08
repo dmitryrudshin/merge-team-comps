@@ -26,9 +26,13 @@ export const combinations = pgTable(
   "combinations",
   {
     id: serial().primaryKey(),
+    teamSize: integer("team_size").notNull(),
     elixir: numeric({ precision: 10, scale: 2 }).notNull(),
   },
-  (table) => [index("elixir_idx").on(table.elixir)],
+  (table) => [
+    index("size_idx").on(table.teamSize),
+    index("elixir_idx").on(table.elixir),
+  ],
 );
 
 export const traitsToTroops = pgTable(

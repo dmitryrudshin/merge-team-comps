@@ -6,16 +6,13 @@ import { useEffect } from "react";
 import { useInView } from "react-intersection-observer";
 
 import { getCombinations } from "@/lib/data/combinations";
-import {
-  CombinationWithRelations,
-  Filters,
-  Pagination,
-  Sorting,
-} from "@/lib/types";
+import { Filters, Sorting } from "@/lib/types";
 
 import { useFilters } from "../providers/filters-provider";
 import { Button } from "../ui/button";
 import { CombinationCard } from "./combination-card";
+
+const PAGE_SIZE = 10;
 
 async function fetchCombinationsPage({
   filters,
@@ -40,24 +37,9 @@ async function fetchCombinationsPage({
   return { data, meta };
 }
 
-export function CombinationList({
-  initialData,
-  initialMeta,
-}: {
-  initialData: CombinationWithRelations[];
-  initialMeta: Pagination;
-}) {
+export function CombinationList() {
   const { filters, sorting } = useFilters();
   const { ref, inView } = useInView();
-
-  const isDefaultFilterState =
-    filters.requiredTraits.length === 0 &&
-    filters.requiredTroops.length === 0 &&
-    filters.minActive2Traits === null &&
-    filters.minActive4Traits === null &&
-    sorting.field === "id" &&
-    sorting.direction === "asc";
-
   const {
     data,
     fetchNextPage,
@@ -68,29 +50,16 @@ export function CombinationList({
     error,
   } = useInfiniteQuery({
     queryKey: ["combinations", filters, sorting],
-    initialData: isDefaultFilterState
-      ? {
-          pages: [
-            {
-              data: initialData,
-              meta: initialMeta,
-            },
-          ],
-          pageParams: [1],
-        }
-      : undefined,
     initialPageParam: 1,
-
     queryFn: ({ pageParam }) =>
       fetchCombinationsPage({
         filters,
         sorting,
         pagination: {
           page: pageParam,
-          pageSize: initialMeta.pageSize,
+          pageSize: PAGE_SIZE,
         },
       }),
-
     getNextPageParam: (lastPage) => {
       if (lastPage.meta.page < lastPage.meta.totalPages) {
         return lastPage.meta.page + 1;

@@ -11,6 +11,7 @@ import { Trait, TroopWithTraits } from "@/lib/types";
 import { Header } from "./header";
 import { SidebarBox } from "./sidebar-box";
 import { Sorting } from "./sorting-selects";
+import { TeamSize } from "./team-size";
 import { TraitCheckbox } from "./trait-checkbox";
 import { TraitsCount } from "./traits-count";
 import { TroopCheckbox } from "./troop-checkbox";
@@ -23,6 +24,9 @@ export async function AppSidebar() {
     <Sidebar collapsible="icon">
       <Header />
       <SidebarContent>
+        <SidebarBox label="Team size">
+          <TeamSize />
+        </SidebarBox>
         <SidebarBox label="Sort by" hideOnCollapse>
           <Sorting />
         </SidebarBox>

@@ -2,21 +2,19 @@
 
 import { ReactNode, createContext, useContext, useState } from "react";
 
-import { SortDirection, SortField, Sorting } from "@/lib/types";
-
-export type RequiredTrait = { id: number; count: number };
-
-export interface Filters {
-  requiredTraits: RequiredTrait[];
-  requiredTroops: number[];
-  minActive2Traits: number | null;
-  minActive4Traits: number | null;
-}
+import {
+  Filters,
+  RequiredTrait,
+  SortDirection,
+  SortField,
+  Sorting,
+} from "@/lib/types";
 
 const FiltersContext = createContext<
   | {
       filters: Filters;
       sorting: Sorting;
+      setTeamSize: (size: number) => void;
       toggleTrait: (traitId: number) => void;
       setTraitCount: (traitId: number, count: number) => void;
       toggleTroop: (troopId: number) => void;
@@ -30,6 +28,8 @@ const FiltersContext = createContext<
 >(undefined);
 
 export function FiltersProvider({ children }: { children: ReactNode }) {
+  const [teamSize, setTeamSize] = useState<number>(6);
+
   const [requiredTraits, setRequiredTraits] = useState<RequiredTrait[]>([]);
   const [requiredTroops, setRequiredTroops] = useState<number[]>([]);
 
@@ -73,12 +73,14 @@ export function FiltersProvider({ children }: { children: ReactNode }) {
     <FiltersContext
       value={{
         filters: {
+          teamSize,
           requiredTraits,
           requiredTroops,
           minActive2Traits,
           minActive4Traits,
         },
         sorting: { field: sortField, direction: sortDirection },
+        setTeamSize,
         setMinActive2Traits,
         setMinActive4Traits,
         setSortField,

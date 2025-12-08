@@ -12,20 +12,14 @@ export type CombinationWithRelations = Combination & {
   traits?: (Trait & { traitCount: number })[];
 };
 
-export interface Pagination {
-  page: number;
-  pageSize: number;
-  totalItems: number;
-  totalPages: number;
-}
 export type RequiredTrait = { id: number; count: number };
 export interface Filters {
+  teamSize: number;
   requiredTraits: RequiredTrait[];
   requiredTroops: number[];
   minActive2Traits: number | null;
   minActive4Traits: number | null;
 }
-
 export type SortField = "id" | "elixir";
 export type SortDirection = "asc" | "desc";
 export interface Sorting {

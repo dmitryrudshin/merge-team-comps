@@ -55,6 +55,10 @@ export async function getCombinations(options?: {
     }
     const conditions: SQL<unknown>[] = [];
 
+    if (options?.filters?.teamSize) {
+      conditions.push(eq(table.teamSize, options.filters.teamSize));
+    }
+
     const hasTraitWithCount = (traitId: number, minCount: number) => {
       return exists(
         db
@@ -184,6 +188,7 @@ export async function getCombinations(options?: {
   const formattedData = rawData.map((combination) => {
     return {
       id: combination.id,
+      teamSize: combination.teamSize,
       elixir: combination.elixir,
       troops: combination.troopsToCombinations.map((troop) => ({
         id: troop.troop.id,
