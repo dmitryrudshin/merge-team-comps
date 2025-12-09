@@ -87,7 +87,7 @@ export function TooltipProvider({ children }: { children: ReactNode }) {
         >
           <div
             className={cn(
-              "bg-popover text-popover-foreground rounded-md border px-4 py-2 shadow-md",
+              "bg-popover text-popover-foreground rounded-md border px-4 py-3 shadow-md",
               "text-sm",
               "animate-in fade-in-0 zoom-in-95",
             )}

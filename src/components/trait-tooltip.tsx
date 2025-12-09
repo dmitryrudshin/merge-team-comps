@@ -1,9 +1,20 @@
+import Image from "next/image";
+
 import { Trait } from "@/types";
 
 export function TraitTooltip(trait: Trait) {
   return (
     <div className="flex flex-col gap-2">
-      <p className="font-bold">{trait.name}</p>
+      <div className="flex flex-row items-center gap-1">
+        <Image
+          src={`/traits/color/${trait.simplifiedName}.webp`}
+          width={64}
+          height={64}
+          alt={trait.name}
+          className="size-6 object-contain"
+        />
+        <p className="font-bold">{trait.name}</p>
+      </div>
       <p className="text-muted-foreground text-xs">{trait.description}</p>
 
       {trait.descriptionActive && (
