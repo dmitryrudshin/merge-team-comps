@@ -4,12 +4,12 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
 import { useEffect } from "react";
 import { useInView } from "react-intersection-observer";
+import { VList } from "virtua";
 
 import { getCombinations } from "@/lib/data/combinations";
 import { Filters, Sorting } from "@/types";
 
 import { useFilters } from "../providers/filters-provider";
-import { Button } from "../ui/button";
 import { CombinationCard } from "./combination-card";
 
 const PAGE_SIZE = 10;
@@ -39,7 +39,9 @@ async function fetchCombinationsPage({
 
 export function CombinationList() {
   const { filters, sorting } = useFilters();
+
   const { ref, inView } = useInView();
+
   const {
     data,
     fetchNextPage,
@@ -69,16 +71,16 @@ export function CombinationList() {
   });
 
   useEffect(() => {
-    if (inView && hasNextPage) {
+    if (inView && hasNextPage && !isFetchingNextPage) {
       fetchNextPage();
     }
-  }, [inView, hasNextPage, fetchNextPage]);
+  }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage]);
 
   const combinations = data?.pages.flatMap((page) => page.data) ?? [];
 
   if (isPending) {
     return (
-      <div className="mt-12 flex flex-col items-center justify-center space-y-4">
+      <div className="flex h-96 w-full flex-col items-center justify-center space-y-4">
         <Loader2 className="text-primary h-10 w-10 animate-spin" />
         <p className="text-muted-foreground text-sm">Finding combinations...</p>
       </div>
@@ -95,45 +97,32 @@ export function CombinationList() {
   }
 
   return (
-    <div>
-      <div className="mx-auto flex flex-col gap-4 xl:w-2/3 2xl:w-1/2">
-        {combinations.map((combination) => (
-          <CombinationCard key={combination.id} combination={combination} />
-        ))}
-      </div>
-
-      <div className="flex flex-col items-center justify-center gap-4 pt-4">
-        <div
-          ref={ref}
-          className="col-span-1 mt-1 flex items-center justify-center sm:col-span-2 md:col-span-3 lg:col-span-4"
-        >
-          {isFetchingNextPage && (
-            <Loader2 className="text-muted-foreground h-6 w-6 animate-spin" />
-          )}
+    <div className="mx-auto h-full w-full xl:w-2/3 2xl:w-1/2">
+      {combinations.length === 0 ? (
+        <div className="text-muted-foreground py-8 text-center">
+          No combinations found for these filters.
         </div>
+      ) : (
+        <VList className="h-full">
+          {combinations.map((combination) => (
+            <div key={combination.id} className="mb-4 pr-4">
+              <CombinationCard combination={combination} />
+            </div>
+          ))}
 
-        {!isFetchingNextPage && hasNextPage && (
-          <Button
-            onClick={() => fetchNextPage()}
-            variant="outline"
-            className="min-w-[150px]"
-          >
-            Load More
-          </Button>
-        )}
+          {(hasNextPage || isFetchingNextPage) && (
+            <div ref={ref} className="flex justify-center py-4">
+              <Loader2 className="text-muted-foreground h-6 w-6 animate-spin" />
+            </div>
+          )}
 
-        {!hasNextPage && combinations.length > 0 && (
-          <p className="text-muted-foreground text-sm">
-            No more combinations to load.
-          </p>
-        )}
-
-        {combinations.length === 0 && (
-          <div className="text-muted-foreground py-8 text-center">
-            No combinations found for these filters.
-          </div>
-        )}
-      </div>
+          {!hasNextPage && combinations.length > 0 && (
+            <p className="text-muted-foreground py-4 text-center text-sm">
+              No more combinations to load.
+            </p>
+          )}
+        </VList>
+      )}
     </div>
   );
 }

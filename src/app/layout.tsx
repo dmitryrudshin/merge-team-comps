@@ -35,8 +35,8 @@ export default function RootLayout({
         <Providers>
           <AppSidebar />
           <main className="flex-1 overflow-y-auto">
-            <div className="p-2">
-              <SidebarTrigger className="sticky top-2 z-10" />
+            <div className="flex h-full flex-col">
+              <SidebarTrigger className="fixed top-2 z-10 ml-2" />
               {children}
             </div>
           </main>
