@@ -36,7 +36,7 @@ export async function AppSidebar() {
           </div>
         </div>
       </SidebarHeader>
-      <SidebarContent className="">
+      <SidebarContent>
         <SidebarBox label="Team size">
           <TeamSize />
         </SidebarBox>

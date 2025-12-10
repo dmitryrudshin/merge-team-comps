@@ -3,6 +3,9 @@
 import { ChevronDown } from "lucide-react";
 import { ReactNode } from "react";
 
+import { useIsMobile } from "@/hooks/use-mobile";
+import { cn } from "@/lib/utils";
+
 import {
   Collapsible,
   CollapsibleContent,
@@ -23,9 +26,11 @@ export function SidebarBox({
   defaultOpen?: boolean;
   children: ReactNode;
 }) {
+  const isMobile = useIsMobile();
+
   return (
     <Collapsible defaultOpen={defaultOpen} className="group/collapsible">
-      <SidebarGroup className="space-y-2 p-0">
+      <SidebarGroup className={cn("space-y-2", isMobile ? "p-2" : "p-0")}>
         <SidebarGroupLabel asChild>
           <CollapsibleTrigger>
             {label}
