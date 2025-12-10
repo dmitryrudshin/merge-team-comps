@@ -9,8 +9,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-
-import { useFilters } from "../providers/filters-provider";
+import { useFilters } from "@/hooks/use-filters";
 
 export function TraitsCount({ type }: { type: 2 | 4 }) {
   const { filters, setMinActive2Traits, setMinActive4Traits } = useFilters();

@@ -1,4 +1,4 @@
-import { CombinationList } from "@/components/combinations-list/combinations-list";
+import { CombinationList } from "@/features/combinations/components/combinations-list";
 
 export default async function Home() {
   return (

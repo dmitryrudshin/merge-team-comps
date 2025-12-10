@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
 import { ModeToggle } from "@/components/mode-toggle";
-import { Providers } from "@/components/providers/providers";
-import { AppSidebar } from "@/components/sidebar/app-sidebar";
 import { Separator } from "@/components/ui/separator";
 import { SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
+import { AppSidebar } from "@/features/sidebar/components/app-sidebar";
+import { Providers } from "@/providers/providers";
 
 import "./globals.css";
 

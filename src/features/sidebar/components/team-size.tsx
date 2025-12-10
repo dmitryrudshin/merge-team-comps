@@ -3,9 +3,8 @@
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { useSidebar } from "@/components/ui/sidebar";
+import { useFilters } from "@/hooks/use-filters";
 import { cn } from "@/lib/utils";
-
-import { useFilters } from "../providers/filters-provider";
 
 export function TeamSize() {
   const { isCollapsed } = useSidebar();

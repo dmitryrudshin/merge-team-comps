@@ -1,9 +1,8 @@
 import Image from "next/image";
 
+import { TraitInfoCard } from "@/components/trait-info-card";
 import { Trait, TraitActivation } from "@/types";
 import { getTraitActivation } from "@/utils/getTraitActivation";
-
-import { TraitInfoCard } from "../trait-info-card";
 
 export function TraitItem({
   trait,

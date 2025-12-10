@@ -6,14 +6,13 @@ export function ImageBadge({
   src,
   alt,
   text,
-  ...props
 }: {
   src: string;
   alt: string;
   text: string;
 }) {
   return (
-    <Badge className="flex items-center gap-1" {...props}>
+    <Badge className="flex items-center gap-1">
       <Image
         src={src}
         width={32}

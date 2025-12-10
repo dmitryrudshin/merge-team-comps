@@ -10,7 +10,7 @@ import {
   Sorting,
 } from "@/types";
 
-const FiltersContext = createContext<
+export const FiltersContext = createContext<
   | {
       filters: Filters;
       sorting: Sorting;
@@ -94,12 +94,4 @@ export function FiltersProvider({ children }: { children: ReactNode }) {
       {children}
     </FiltersContext>
   );
-}
-
-export function useFilters() {
-  const context = useContext(FiltersContext);
-  if (context === undefined) {
-    throw new Error("useFilters must be used within a FiltersProvider");
-  }
-  return context;
 }

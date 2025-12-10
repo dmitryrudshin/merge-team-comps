@@ -11,9 +11,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useFilters } from "@/hooks/use-filters";
 import { SortDirection, SortField } from "@/types";
-
-import { useFilters } from "../providers/filters-provider";
 
 export function Sorting() {
   const { sorting, setSortField, setSortDirection } = useFilters();

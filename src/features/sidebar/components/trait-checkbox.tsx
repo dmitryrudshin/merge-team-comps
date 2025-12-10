@@ -2,6 +2,9 @@
 
 import Image from "next/image";
 
+import { TraitInfoCard } from "@/components/trait-info-card";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -9,13 +12,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useSidebar } from "@/components/ui/sidebar";
+import { useFilters } from "@/hooks/use-filters";
 import { Trait } from "@/types";
-
-import { useFilters } from "../providers/filters-provider";
-import { TraitInfoCard } from "../trait-info-card";
-import { Checkbox } from "../ui/checkbox";
-import { Label } from "../ui/label";
-import { useSidebar } from "../ui/sidebar";
 
 export function TraitCheckbox({ trait }: { trait: Trait }) {
   const { filters, toggleTrait, setTraitCount } = useFilters();

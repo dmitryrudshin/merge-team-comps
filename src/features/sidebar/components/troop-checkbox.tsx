@@ -2,13 +2,12 @@
 
 import Image from "next/image";
 
+import { TroopInfoCard } from "@/components/troop-info-card";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { useSidebar } from "@/components/ui/sidebar";
+import { useFilters } from "@/hooks/use-filters";
 import { TroopWithTraits } from "@/types";
-
-import { useFilters } from "../providers/filters-provider";
-import { TroopInfoCard } from "../troop-info-card";
-import { Checkbox } from "../ui/checkbox";
-import { Label } from "../ui/label";
-import { useSidebar } from "../ui/sidebar";
 
 export function TroopCheckbox({ troop }: { troop: TroopWithTraits }) {
   const { filters, toggleTroop } = useFilters();

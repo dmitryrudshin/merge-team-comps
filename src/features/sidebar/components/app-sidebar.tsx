@@ -6,10 +6,10 @@ import {
   SidebarFooter,
   SidebarHeader,
 } from "@/components/ui/sidebar";
-import { getTraits } from "@/lib/data/traits";
-import { getTroops } from "@/lib/data/troops";
 import { Trait, TroopWithTraits } from "@/types";
 
+import { getTraits } from "../api/traits";
+import { getTroops } from "../api/troops";
 import { SidebarBox } from "./sidebar-box";
 import { Sorting } from "./sorting-selects";
 import { TeamSize } from "./team-size";

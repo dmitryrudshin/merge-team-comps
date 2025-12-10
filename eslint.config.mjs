@@ -17,6 +17,21 @@ const eslintConfig = defineConfig([
     rules: {
       curly: ["error"],
       "no-console": ["warn"],
+      "check-file/filename-naming-convention": [
+        "error",
+        {
+          "**/*.{ts,tsx}": "KEBAB_CASE",
+        },
+        {
+          ignoreMiddleExtensions: true,
+        },
+      ],
+      "check-file/folder-naming-convention": [
+        "error",
+        {
+          "src/**/!(__tests__)": "KEBAB_CASE",
+        },
+      ],
     },
   },
 ]);

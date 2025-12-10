@@ -1,12 +1,16 @@
 import Image from "next/image";
 
+import { ImageBadge } from "@/components/image-badge";
+import { TroopInfoCard } from "@/components/troop-info-card";
+import { Badge } from "@/components/ui/badge";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { CombinationWithRelations } from "@/types";
 import { getTraitActivation } from "@/utils/getTraitActivation";
 
-import { ImageBadge } from "../image-badge";
-import { TroopInfoCard } from "../troop-info-card";
-import { Badge } from "../ui/badge";
-import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
 import { TraitItem } from "./trait-item";
 
 export function CombinationCard({
