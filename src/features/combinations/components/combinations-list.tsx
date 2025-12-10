@@ -6,10 +6,10 @@ import { useEffect } from "react";
 import { useInView } from "react-intersection-observer";
 import { VList } from "virtua";
 
-import { getCombinations } from "@/features/combinations/api/get-combinations";
 import { useFilters } from "@/hooks/use-filters";
 import { Filters, Sorting } from "@/types";
 
+import { getCombinations } from "../api/get-combinations";
 import { CombinationCard } from "./combination-card";
 
 const PAGE_SIZE = 5;

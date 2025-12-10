@@ -112,35 +112,35 @@ function createIdMap(entities: DbTroop[] | DbTrait[]): Record<string, number> {
   );
 }
 
-async function assignTraits(
-  inputTroops: InputTroop[],
-  dbTroops: DbTroop[],
-  dbTraits: DbTrait[],
-) {
-  console.log("Assigning Traits to Troops...");
+// async function assignTraits(
+//   inputTroops: InputTroop[],
+//   dbTroops: DbTroop[],
+//   dbTraits: DbTrait[],
+// ) {
+//   console.log("Assigning Traits to Troops...");
 
-  const traitMap = createIdMap(dbTraits);
-  const troopMap = createIdMap(dbTroops);
-  const traitToTroopRows: { traitId: number; troopId: number }[] = [];
+//   const traitMap = createIdMap(dbTraits);
+//   const troopMap = createIdMap(dbTroops);
+//   const traitToTroopRows: { traitId: number; troopId: number }[] = [];
 
-  for (const troop of inputTroops) {
-    const troopId = troopMap[troop.name];
+//   for (const troop of inputTroops) {
+//     const troopId = troopMap[troop.name];
 
-    if (troopId == null) {
-      console.warn(`Troop not found: ${troop.name}`);
-      continue;
-    }
+//     if (troopId == null) {
+//       console.warn(`Troop not found: ${troop.name}`);
+//       continue;
+//     }
 
-    for (const traitName of troop.traits) {
-      const traitSimplifiedMap = dbTraits.reduce(
-        (acc, t) => {
-          return acc;
-        },
-        {} as Record<string, number>,
-      );
-    }
-  }
-}
+//     for (const traitName of troop.traits) {
+//       const traitSimplifiedMap = dbTraits.reduce(
+//         (acc, t) => {
+//           return acc;
+//         },
+//         {} as Record<string, number>,
+//       );
+//     }
+//   }
+// }
 
 async function assignTraitsWithCorrectMapping(
   inputTroops: InputTroop[],
