@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
+import { ModeToggle } from "@/components/mode-toggle";
 import { Providers } from "@/components/providers/providers";
 import { AppSidebar } from "@/components/sidebar/app-sidebar";
-import { SidebarTrigger } from "@/components/ui/sidebar";
+import { Separator } from "@/components/ui/separator";
+import { SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
 
 import "./globals.css";
 
@@ -30,16 +32,23 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} flex h-screen antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} bg-sidebar flex h-screen antialiased`}
       >
         <Providers>
           <AppSidebar />
-          <main className="flex-1 overflow-y-auto">
-            <div className="flex h-full flex-col">
-              <SidebarTrigger className="fixed top-2 z-10 ml-2" />
-              {children}
-            </div>
-          </main>
+          <SidebarInset>
+            <header className="flex h-16 shrink-0 items-center gap-2">
+              <div className="flex items-center gap-2 px-4">
+                <SidebarTrigger size="icon" />
+                <Separator
+                  orientation="vertical"
+                  className="data-[orientation=vertical]:h-4"
+                />
+                <ModeToggle />
+              </div>
+            </header>
+            {children}
+          </SidebarInset>
         </Providers>
       </body>
     </html>

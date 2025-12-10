@@ -12,7 +12,7 @@ import { Filters, Sorting } from "@/types";
 import { useFilters } from "../providers/filters-provider";
 import { CombinationCard } from "./combination-card";
 
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 5;
 
 async function fetchCombinationsPage({
   filters,

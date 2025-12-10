@@ -12,27 +12,20 @@ import {
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
-  useSidebar,
 } from "../ui/sidebar";
 
 export function SidebarBox({
   label,
-  hideOnCollapse,
+  defaultOpen = false,
   children,
 }: {
   label: string;
-  hideOnCollapse?: boolean;
+  defaultOpen?: boolean;
   children: ReactNode;
 }) {
-  const { isCollapsed } = useSidebar();
-
-  if (isCollapsed && hideOnCollapse) {
-    return null;
-  }
-
   return (
-    <Collapsible defaultOpen className="group/collapsible">
-      <SidebarGroup className="space-y-2">
+    <Collapsible defaultOpen={defaultOpen} className="group/collapsible">
+      <SidebarGroup className="space-y-2 p-0">
         <SidebarGroupLabel asChild>
           <CollapsibleTrigger>
             {label}

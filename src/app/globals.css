@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+@plugin "tailwind-scrollbar";
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -117,6 +119,7 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+    @apply scrollbar-thumb-input scrollbar-track-transparent scrollbar-thin scroll-smooth;
   }
   body {
     @apply bg-background text-foreground;
