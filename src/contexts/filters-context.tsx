@@ -6,7 +6,7 @@ import {
   Filters,
   RequiredTrait,
   SortDirection,
-  SortField,
+  SortableFieldKey,
   Sorting,
 } from "@/types";
 
@@ -20,7 +20,7 @@ export const FiltersContext = createContext<
       toggleTroop: (troopId: number) => void;
       setMinActive2Traits: (count: number | null) => void;
       setMinActive4Traits: (count: number | null) => void;
-      setSortField: (field: SortField) => void;
+      setSortField: (field: SortableFieldKey) => void;
       setSortDirection: (direction: SortDirection) => void;
       resetFilters: () => void;
     }
@@ -35,7 +35,7 @@ export function FiltersProvider({ children }: { children: ReactNode }) {
 
   const [minActive2Traits, setMinActive2Traits] = useState<number | null>(null);
   const [minActive4Traits, setMinActive4Traits] = useState<number | null>(null);
-  const [sortField, setSortField] = useState<SortField>("id");
+  const [sortField, setSortField] = useState<SortableFieldKey>("id");
   const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
 
   const toggleTrait = (traitId: number) => {

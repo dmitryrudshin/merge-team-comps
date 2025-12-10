@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, ArrowUp } from "lucide-react";
+import { ArrowDown, ArrowUp, LucideIcon } from "lucide-react";
 
 import {
   Select,
@@ -12,7 +12,17 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useFilters } from "@/hooks/use-filters";
-import { SortDirection, SortField } from "@/types";
+import { SortDirection, SortableFieldKey } from "@/types";
+
+const FIELD_LABELS = {
+  id: "ID",
+  elixir: "Elixir",
+} satisfies Record<SortableFieldKey, string>;
+
+const DIRECTION_ICONS = {
+  asc: ArrowUp,
+  desc: ArrowDown,
+} satisfies Record<SortDirection, LucideIcon>;
 
 export function Sorting() {
   const { sorting, setSortField, setSortDirection } = useFilters();
@@ -21,7 +31,7 @@ export function Sorting() {
     <div className="flex w-full items-center gap-2">
       <Select
         value={sorting.field}
-        onValueChange={(value: SortField) => setSortField(value)}
+        onValueChange={(value: SortableFieldKey) => setSortField(value)}
       >
         <SelectTrigger className="w-full">
           <SelectValue placeholder="Sort by..." />
@@ -29,8 +39,11 @@ export function Sorting() {
         <SelectContent>
           <SelectGroup>
             <SelectLabel>Fields</SelectLabel>
-            <SelectItem value="id">ID</SelectItem>
-            <SelectItem value="elixir">Elixir</SelectItem>
+            {Object.entries(FIELD_LABELS).map(([value, label]) => (
+              <SelectItem key={value} value={value}>
+                {label}
+              </SelectItem>
+            ))}
           </SelectGroup>
         </SelectContent>
       </Select>
@@ -40,17 +53,18 @@ export function Sorting() {
         onValueChange={(value: SortDirection) => setSortDirection(value)}
       >
         <SelectTrigger>
-          <SelectValue placeholder="Direction" />
+          <SelectValue placeholder="Sort direction" />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
-            <SelectLabel>Direction</SelectLabel>
-            <SelectItem value="asc">
-              <ArrowUp />
-            </SelectItem>
-            <SelectItem value="desc">
-              <ArrowDown />
-            </SelectItem>
+            <SelectLabel>Sort direction</SelectLabel>
+            {Object.entries(DIRECTION_ICONS).map(([value, Icon]) => (
+              <SelectItem key={value} value={value}>
+                <div className="flex items-center gap-2">
+                  <Icon className="h-4 w-4" />
+                </div>
+              </SelectItem>
+            ))}
           </SelectGroup>
         </SelectContent>
       </Select>

@@ -14,7 +14,7 @@ import { SidebarBox } from "./sidebar-box";
 import { Sorting } from "./sorting-selects";
 import { TeamSize } from "./team-size";
 import { TraitCheckbox } from "./trait-checkbox";
-import { TraitsCount } from "./traits-count";
+import { TraitCounts } from "./trait-counts";
 import { TroopCheckbox } from "./troop-checkbox";
 
 export async function AppSidebar() {
@@ -44,8 +44,7 @@ export async function AppSidebar() {
           <Sorting />
         </SidebarBox>
         <SidebarBox label="Min. trait counts">
-          <TraitsCount type={2} />
-          <TraitsCount type={4} />
+          <TraitCounts />
         </SidebarBox>
         <SidebarBox label="Required traits" defaultOpen>
           {traits.map((trait) => (

@@ -20,10 +20,10 @@ export interface Filters {
   minActive2Traits: number | null;
   minActive4Traits: number | null;
 }
-export type SortField = "id" | "elixir";
+export type SortableFieldKey = "id" | "elixir";
 export type SortDirection = "asc" | "desc";
 export interface Sorting {
-  field: SortField;
+  field: SortableFieldKey;
   direction: SortDirection;
 }
 
