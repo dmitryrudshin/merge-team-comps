@@ -12,6 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "../ui/dropdown-menu";
 import { SidebarHeader, useSidebar } from "../ui/sidebar";
+import { Switch } from "../ui/switch";
 
 export function Header() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -38,11 +39,20 @@ export function Header() {
         <DropdownMenuContent className="m-2 min-w-64">
           <DropdownMenuLabel>Appearance</DropdownMenuLabel>
           <DropdownMenuItem
-            onClick={() =>
-              setTheme(resolvedTheme === "dark" ? "light" : "dark")
-            }
+            className="flex cursor-pointer items-center gap-2"
+            onSelect={(e) => {
+              // Prevent the menu from closing immediately if you want to see the animation,
+              // otherwise remove e.preventDefault()
+              e.preventDefault();
+              setTheme(resolvedTheme === "dark" ? "light" : "dark");
+            }}
           >
-            Theme: {resolvedTheme}
+            <Switch
+              checked={resolvedTheme === "light"}
+              // 'pointer-events-none' ensures the click passes through to the DropdownMenuItem
+              className="pointer-events-none"
+            />
+            Use light theme
           </DropdownMenuItem>
 
           <DropdownMenuSeparator />

@@ -20,7 +20,7 @@ export function TraitItem({
       <div className="flex w-8 flex-col items-center">
         <div
           className={`flex size-8 items-center justify-center rounded-full border border-black ${
-            activation === "max" ? "" : "bg-black/50 dark:bg-black/40"
+            activation === "max" ? "" : "bg-black/75 dark:bg-black/40"
           }`}
           style={{
             backgroundColor: activation === "max" ? `${trait.color}` : "",
