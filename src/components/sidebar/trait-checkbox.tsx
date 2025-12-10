@@ -9,11 +9,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { useTooltip } from "@/hooks/use-tooltip";
 import { Trait } from "@/types";
 
 import { useFilters } from "../providers/filters-provider";
-import { TraitTooltip } from "../trait-tooltip";
+import { TraitInfoCard } from "../trait-info-card";
 import { Checkbox } from "../ui/checkbox";
 import { Label } from "../ui/label";
 import { useSidebar } from "../ui/sidebar";
@@ -21,8 +20,6 @@ import { useSidebar } from "../ui/sidebar";
 export function TraitCheckbox({ trait }: { trait: Trait }) {
   const { filters, toggleTrait, setTraitCount } = useFilters();
   const { isCollapsed } = useSidebar();
-
-  const { getTooltipProps } = useTooltip();
 
   const activeTrait = filters.requiredTraits.find(
     (requiredTrait) => requiredTrait.id === trait.id,
@@ -37,54 +34,54 @@ export function TraitCheckbox({ trait }: { trait: Trait }) {
       className={`hover:bg-accent/50 has-aria-checked:border-foreground/25 has-aria-checked:bg-accent flex cursor-pointer items-center rounded-lg border transition ${
         isCollapsed ? "size-8 justify-center" : "p-2"
       }`}
-      {...getTooltipProps(<TraitTooltip {...trait} />)}
     >
       <Checkbox
         checked={isChecked}
         onCheckedChange={() => toggleTrait(trait.id)}
-        className="hidden"
+        className="peer sr-only"
       />
+      <TraitInfoCard trait={trait} disableOnMobile>
+        <div
+          className={`flex w-full flex-row items-center gap-2 ${isCollapsed ? "justify-center" : ""}`}
+        >
+          <Image
+            src={`/traits/color/${trait.simplifiedName}.webp`}
+            width={64}
+            height={64}
+            alt={trait.name}
+            className={`h-6 w-6 object-contain`}
+          />
 
-      <div
-        className={`flex flex-1 flex-row items-center gap-2 ${isCollapsed ? "justify-center" : ""}`}
-      >
-        <Image
-          src={`/traits/color/${trait.simplifiedName}.webp`}
-          width={64}
-          height={64}
-          alt={trait.name}
-          className={`h-6 w-6 object-contain`}
-        />
+          {!isCollapsed && (
+            <>
+              <p className="grow text-sm font-medium">{trait.name}</p>
 
-        {!isCollapsed && (
-          <>
-            <p className="flex-1 text-sm font-medium">{trait.name}</p>
-
-            {isChecked && (
-              <Select
-                value={String(count)}
-                onValueChange={(value) =>
-                  setTraitCount(trait.id, Number(value))
-                }
-              >
-                <SelectTrigger className="border-foreground/10">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {trait.maxCount === 2 ? (
-                    <SelectItem value={String(2)}>Maxed</SelectItem>
-                  ) : (
-                    <>
-                      <SelectItem value={String(2)}>Active</SelectItem>
-                      <SelectItem value={String(4)}>Maxed</SelectItem>
-                    </>
-                  )}
-                </SelectContent>
-              </Select>
-            )}
-          </>
-        )}
-      </div>
+              {isChecked && (
+                <Select
+                  value={String(count)}
+                  onValueChange={(value) =>
+                    setTraitCount(trait.id, Number(value))
+                  }
+                >
+                  <SelectTrigger className="border-foreground/10">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {trait.maxCount === 2 ? (
+                      <SelectItem value={String(2)}>Maxed</SelectItem>
+                    ) : (
+                      <>
+                        <SelectItem value={String(2)}>Active</SelectItem>
+                        <SelectItem value={String(4)}>Maxed</SelectItem>
+                      </>
+                    )}
+                  </SelectContent>
+                </Select>
+              )}
+            </>
+          )}
+        </div>
+      </TraitInfoCard>
     </Label>
   );
 }

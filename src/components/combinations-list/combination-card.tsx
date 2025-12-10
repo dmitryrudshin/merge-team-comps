@@ -1,12 +1,12 @@
 import Image from "next/image";
 
-import { useTooltip } from "@/hooks/use-tooltip";
 import { CombinationWithRelations } from "@/types";
 import { getTraitActivation } from "@/utils/getTraitActivation";
 
 import { ImageBadge } from "../image-badge";
-import { TroopTooltip } from "../troop-tooltip";
+import { TroopInfoCard } from "../troop-info-card";
 import { Badge } from "../ui/badge";
+import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
 import { TraitItem } from "./trait-item";
 
 export function CombinationCard({
@@ -14,24 +14,31 @@ export function CombinationCard({
 }: {
   combination: CombinationWithRelations;
 }) {
-  const { getTooltipProps } = useTooltip();
-
   return (
     <div className="content-visibility-auto bg-card flex flex-col gap-1 rounded-xl border p-2">
       <div className="flex flex-col items-center gap-2">
         <div className="flex w-full items-center space-x-2">
-          <Badge
-            className="font-semibold"
-            {...getTooltipProps(<span>Database ID</span>)}
-          >
-            ID {combination.id}
-          </Badge>
-          <ImageBadge
-            src={`/elixir.png`}
-            alt="elixir"
-            text={combination.elixir}
-            {...getTooltipProps(<span>Average elixir</span>)}
-          />
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Badge className="font-semibold">ID {combination.id}</Badge>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p className="font-semibold">Database ID</p>
+            </TooltipContent>
+          </Tooltip>
+
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <ImageBadge
+                src={`/elixir.png`}
+                alt="elixir"
+                text={combination.elixir}
+              />
+            </TooltipTrigger>
+            <TooltipContent>
+              <p className="font-semibold">Average elixir cost</p>
+            </TooltipContent>
+          </Tooltip>
         </div>
         <Troops combination={combination} />
         <Traits combination={combination} />
@@ -40,26 +47,22 @@ export function CombinationCard({
   );
 }
 function Troops({ combination }: { combination: CombinationWithRelations }) {
-  const { getTooltipProps } = useTooltip();
-
   return (
     <div className="flex w-full flex-row justify-center gap-1">
       {combination.troops?.map((troop) => {
         return (
-          <div
-            key={troop.simplifiedName}
-            className="w-16"
-            {...getTooltipProps(<TroopTooltip {...troop} />)}
-          >
-            <Image
-              src={`/troops/${troop.simplifiedName}.png`}
-              width={100}
-              height={150}
-              alt={troop.name}
-              loading="lazy"
-              className="h-auto w-full object-contain"
-            />
-          </div>
+          <TroopInfoCard key={troop.simplifiedName} troop={troop}>
+            <div className="w-16">
+              <Image
+                src={`/troops/${troop.simplifiedName}.png`}
+                width={100}
+                height={150}
+                alt={troop.name}
+                loading="lazy"
+                className="h-auto w-full object-contain"
+              />
+            </div>
+          </TroopInfoCard>
         );
       })}
     </div>
@@ -77,7 +80,7 @@ function Traits({ combination }: { combination: CombinationWithRelations }) {
   );
 
   return (
-    <div className="flex w-[60%] flex-wrap items-center justify-center gap-2 sm:w-full">
+    <div className="flex w-[75%] flex-wrap items-center justify-center gap-2 sm:w-full">
       {traits.map((trait) => (
         <TraitItem key={trait.simplifiedName} trait={trait} />
       ))}
