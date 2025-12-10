@@ -1,3 +1,4 @@
+import { Share2 } from "lucide-react";
 import Image from "next/image";
 
 import { useTooltip } from "@/hooks/use-tooltip";
@@ -5,21 +6,25 @@ import { CombinationWithRelations } from "@/types";
 import { getTraitActivation } from "@/utils/getTraitActivation";
 
 import { ImageBadge } from "../image-badge";
+import { ShareCombinationDialog } from "../share-combination-dialog";
 import { TroopTooltip } from "../troop-tooltip";
 import { Badge } from "../ui/badge";
+import { Button } from "../ui/button";
 import { TraitItem } from "./trait-item";
 
 export function CombinationCard({
   combination,
+  hideShareButton = false,
 }: {
   combination: CombinationWithRelations;
+  hideShareButton?: boolean;
 }) {
   const { getTooltipProps } = useTooltip();
 
   return (
-    <div className="content-visibility-auto bg-card flex flex-col gap-1 rounded-xl border p-2">
+    <div className="bg-card flex flex-col gap-1 rounded-xl border p-2">
       <div className="flex flex-col items-center gap-2">
-        <div className="flex w-full items-center space-x-2">
+        <div className="flex w-full items-start space-x-2">
           <Badge
             className="font-semibold"
             {...getTooltipProps(<span>Database ID</span>)}
@@ -32,6 +37,16 @@ export function CombinationCard({
             text={combination.elixir}
             {...getTooltipProps(<span>Average elixir</span>)}
           />
+          {!hideShareButton && (
+            <ShareCombinationDialog
+              combination={combination}
+              trigger={
+                <Button variant="ghost" className="ml-auto">
+                  <Share2 />
+                </Button>
+              }
+            />
+          )}
         </div>
         <Troops combination={combination} />
         <Traits combination={combination} />

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Toaster } from "sonner";
 
 import { Providers } from "@/components/providers/providers";
 import { AppSidebar } from "@/components/sidebar/app-sidebar";
@@ -38,6 +39,7 @@ export default function RootLayout({
             <div className="flex h-full flex-col">
               <SidebarTrigger className="fixed top-2 z-10 ml-2" />
               {children}
+              <Toaster />
             </div>
           </main>
         </Providers>
