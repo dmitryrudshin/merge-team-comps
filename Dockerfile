@@ -1,0 +1,20 @@
+FROM node:24-alpine
+
+WORKDIR /app
+
+RUN apk add --no-cache libc6-compat
+
+COPY . .
+
+ARG DATABASE_URL
+ARG NEXT_PUBLIC_API_URL
+ENV DATABASE_URL=$DATABASE_URL
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+
+RUN npm ci && npm run build
+
+EXPOSE 3000
+
+CMD ["npm", "start"]
