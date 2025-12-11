@@ -38,7 +38,7 @@ async function fetchCombinationsPage({
 }
 
 export function CombinationList() {
-  const { filters, sorting } = useFilters();
+  const { filters, sorting, setResultsCount } = useFilters();
 
   const { ref, inView } = useInView();
 
@@ -69,6 +69,14 @@ export function CombinationList() {
       return undefined;
     },
   });
+
+  useEffect(() => {
+    if (isPending) {
+      setResultsCount(null);
+    } else if (data?.pages[0]?.meta?.totalItems !== undefined) {
+      setResultsCount(data.pages[0].meta.totalItems);
+    }
+  }, [data, isPending, setResultsCount]);
 
   useEffect(() => {
     if (inView && hasNextPage && !isFetchingNextPage) {

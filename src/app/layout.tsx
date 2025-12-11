@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
-import { ModeToggle } from "@/components/mode-toggle";
-import { Separator } from "@/components/ui/separator";
-import { SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
+import { Header } from "@/components/header";
+import { SidebarInset } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/features/sidebar";
 import { Providers } from "@/providers/providers";
 
@@ -39,16 +38,7 @@ export default function RootLayout({
         <Providers>
           <AppSidebar />
           <SidebarInset>
-            <header className="flex h-16 shrink-0 items-center gap-2">
-              <div className="flex items-center gap-2 px-4">
-                <SidebarTrigger size="icon" />
-                <Separator
-                  orientation="vertical"
-                  className="data-[orientation=vertical]:h-4"
-                />
-                <ModeToggle />
-              </div>
-            </header>
+            <Header />
             {children}
           </SidebarInset>
         </Providers>

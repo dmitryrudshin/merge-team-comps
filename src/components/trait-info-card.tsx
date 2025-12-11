@@ -3,7 +3,7 @@ import { ReactNode } from "react";
 
 import { Trait } from "@/types";
 
-import { PopoverHoverCard } from "./ui/popover-hover-card";
+import { InfoCard } from "./ui/info-card";
 
 export function TraitInfoCard({
   children,
@@ -15,7 +15,7 @@ export function TraitInfoCard({
   disableOnMobile?: boolean;
 }) {
   return (
-    <PopoverHoverCard trigger={children} disableOnMobile={disableOnMobile}>
+    <InfoCard trigger={children} disableOnMobile={disableOnMobile}>
       <div className="flex flex-col gap-2">
         <div className="flex flex-row items-center gap-1">
           <Image
@@ -40,6 +40,6 @@ export function TraitInfoCard({
           <span>{trait.descriptionMaxed}</span>
         </p>
       </div>
-    </PopoverHoverCard>
+    </InfoCard>
   );
 }

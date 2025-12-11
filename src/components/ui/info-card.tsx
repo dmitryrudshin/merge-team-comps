@@ -5,7 +5,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "./hover-card";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";
 
-export function PopoverHoverCard({
+export function InfoCard({
   trigger,
   children,
   disableOnMobile = false,
