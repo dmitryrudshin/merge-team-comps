@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 
-import { TroopInfoCard } from "@/components/troop-info-card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { useSidebar } from "@/components/ui/sidebar";
@@ -26,15 +25,13 @@ export function TroopCheckbox({ troop }: { troop: TroopWithTraits }) {
         onCheckedChange={() => toggleTroop(troop.id)}
         className="peer sr-only"
       />
-      <TroopInfoCard troop={troop} disableOnMobile>
-        <Image
-          src={`/troops/${troop.simplifiedName}.png`}
-          width={128}
-          height={128}
-          alt={troop.name}
-          className={`h-full w-full scale-[1.2] object-cover`}
-        />
-      </TroopInfoCard>
+      <Image
+        src={`/troops/${troop.simplifiedName}.png`}
+        width={128}
+        height={128}
+        alt={troop.name}
+        className={`h-full w-full scale-[1.2] object-cover`}
+      />
     </Label>
   );
 }

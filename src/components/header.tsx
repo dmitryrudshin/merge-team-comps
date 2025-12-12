@@ -10,7 +10,7 @@ export function Header() {
   const { resultsCount } = useFilters();
 
   return (
-    <header className="flex w-full shrink-0 items-center gap-2 p-4">
+    <header className="flex w-full shrink-0 items-center gap-2 px-4 py-3">
       <SidebarTrigger size="icon" />
       <Separator
         orientation="vertical"

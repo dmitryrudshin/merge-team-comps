@@ -42,7 +42,7 @@ export default function RootLayout({
             <Header />
             {children}
           </SidebarInset>
-          <Toaster position="top-center" />
+          <Toaster />
         </Providers>
       </body>
     </html>

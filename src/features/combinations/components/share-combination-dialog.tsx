@@ -16,6 +16,11 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { CombinationWithRelations } from "@/types";
 
 import { CombinationCard } from "./combination-card";
@@ -55,7 +60,14 @@ export function ShareCombinationDialog({
 
   return (
     <Dialog>
-      <DialogTrigger asChild>{children}</DialogTrigger>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <DialogTrigger asChild>{children}</DialogTrigger>
+        </TooltipTrigger>
+        <TooltipContent>
+          <p className="font-semibold">Share / copy</p>
+        </TooltipContent>
+      </Tooltip>
       <DialogContent className="w-[calc(100%-2rem)] rounded-lg">
         <DialogHeader>
           <DialogTitle>Share Combination</DialogTitle>
@@ -90,12 +102,14 @@ export function ShareCombinationDialog({
               Close
             </Button>
           </DialogClose>
-          <Button
-            onClick={() => copyDivToClipboard("capture-combination-image")}
-          >
-            <Copy className="size-4" />
-            Copy image to clipboard
-          </Button>
+          <DialogClose asChild>
+            <Button
+              onClick={() => copyDivToClipboard("capture-combination-image")}
+            >
+              <Copy className="size-4" />
+              Copy image to clipboard
+            </Button>
+          </DialogClose>
         </DialogFooter>
       </DialogContent>
     </Dialog>

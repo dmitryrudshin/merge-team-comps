@@ -1,10 +1,10 @@
 import { Share2 } from "lucide-react";
 import Image from "next/image";
 
-import { ImageBadge } from "@/components/image-badge";
 import { TroopInfoCard } from "@/components/troop-info-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ImageBadge } from "@/components/ui/image-badge";
 import {
   Tooltip,
   TooltipContent,
@@ -36,34 +36,19 @@ export function CombinationCard({
             </TooltipContent>
           </Tooltip>
 
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <ImageBadge
-                src={`/elixir.png`}
-                alt="elixir"
-                text={combination.elixir}
-              />
-            </TooltipTrigger>
-            <TooltipContent>
-              <p className="font-semibold">Average elixir cost</p>
-            </TooltipContent>
-          </Tooltip>
+          <ImageBadge
+            src={`/elixir.png`}
+            alt="elixir"
+            text={combination.elixir}
+            tooltip="Average elixir cost"
+          />
 
           {!hideShareButton && (
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <ShareCombinationDialog combination={combination}>
-                  <Button variant="ghost" className="ml-auto size-8">
-                    <Share2 />
-                  </Button>
-                </ShareCombinationDialog>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p className="font-semibold">
-                  Copy combination image to clipboard
-                </p>
-              </TooltipContent>
-            </Tooltip>
+            <ShareCombinationDialog combination={combination}>
+              <Button variant="ghost" className="ml-auto size-8">
+                <Share2 />
+              </Button>
+            </ShareCombinationDialog>
           )}
         </div>
 
@@ -78,17 +63,16 @@ function Troops({ combination }: { combination: CombinationWithRelations }) {
     <div className="flex w-full flex-row justify-center gap-1">
       {combination.troops?.map((troop) => {
         return (
-          <TroopInfoCard key={troop.simplifiedName} troop={troop}>
-            <div className="shrink basis-16">
+          <TroopInfoCard key={troop.simplifiedName} troop={troop} asChild>
+            <button className="shrink basis-16 border-none bg-transparent p-0">
               <Image
                 src={`/troops/${troop.simplifiedName}.png`}
                 width={100}
                 height={150}
                 alt={troop.name}
-                loading="lazy"
                 className="h-auto w-full object-contain"
               />
-            </div>
+            </button>
           </TroopInfoCard>
         );
       })}
