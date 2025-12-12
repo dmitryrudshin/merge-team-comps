@@ -18,6 +18,6 @@ export async function getTroops(): Promise<TroopWithTraits[]> {
 
   return data.map((troop) => ({
     ...troop,
-    traits: troop.traitsToTroops.map((pivot) => pivot.trait),
+    traits: troop.traitsToTroops.map((joinEntry) => joinEntry.trait),
   }));
 }

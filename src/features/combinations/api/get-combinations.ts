@@ -34,44 +34,15 @@ export async function getCombinations(options?: {
   const pageSize = options?.pagination?.pageSize || 10;
   const offset = (page - 1) * pageSize;
 
-  function buildOrderByClause() {
-    const { field = "id", direction = "asc" } = options?.sorting || {};
-    const sortableColumns: Record<string, PgColumn | undefined> = {
-      elixir: combinations.elixir,
-      id: combinations.id,
-    };
-    const column = sortableColumns[field];
-    if (!column) {
-      return asc(combinations.id);
-    }
-    return direction === "desc" ? desc(column) : asc(column);
-  }
-
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  function buildWhereClause(table: any) {
+  function whereClause() {
     if (!options) {
       return undefined;
     }
-    const conditions: SQL<unknown>[] = [];
+    const conditions: SQL[] = [];
 
     if (options?.filters?.teamSize) {
-      conditions.push(eq(table.teamSize, options.filters.teamSize));
+      conditions.push(eq(combinations.teamSize, options.filters.teamSize));
     }
-
-    const hasTraitWithCount = (traitId: number, minCount: number) => {
-      return exists(
-        db
-          .select()
-          .from(traitsToCombinations)
-          .where(
-            and(
-              eq(traitsToCombinations.combinationId, table.id),
-              eq(traitsToCombinations.traitId, traitId),
-              gte(traitsToCombinations.traitCount, minCount),
-            ),
-          ),
-      );
-    };
 
     const hasTraitQuantityInRange = (
       requiredQuantity: number,
@@ -79,7 +50,7 @@ export async function getCombinations(options?: {
       maxTraitCount?: number,
     ) => {
       const whereConditions = [
-        eq(traitsToCombinations.combinationId, table.id),
+        eq(traitsToCombinations.combinationId, combinations.id),
         gte(traitsToCombinations.traitCount, minTraitCount),
       ];
 
@@ -106,7 +77,7 @@ export async function getCombinations(options?: {
               .from(troopsToCombinations)
               .where(
                 and(
-                  eq(troopsToCombinations.combinationId, table.id),
+                  eq(troopsToCombinations.combinationId, combinations.id),
                   eq(troopsToCombinations.troopId, troop),
                 ),
               ),
@@ -117,7 +88,20 @@ export async function getCombinations(options?: {
 
     if (options.filters?.requiredTraits?.length) {
       options.filters.requiredTraits.forEach((trait) =>
-        conditions.push(hasTraitWithCount(trait.id, trait.count)),
+        conditions.push(
+          exists(
+            db
+              .select()
+              .from(traitsToCombinations)
+              .where(
+                and(
+                  eq(traitsToCombinations.combinationId, combinations.id),
+                  eq(traitsToCombinations.traitId, trait.id),
+                  gte(traitsToCombinations.traitCount, trait.count),
+                ),
+              ),
+          ),
+        ),
       );
     }
 
@@ -136,18 +120,31 @@ export async function getCombinations(options?: {
     return conditions.length > 0 ? and(...conditions) : undefined;
   }
 
+  function orderByClause() {
+    const { field = "id", direction = "asc" } = options?.sorting || {};
+    const sortableColumns: Record<string, PgColumn | undefined> = {
+      elixir: combinations.elixir,
+      id: combinations.id,
+    };
+    const column = sortableColumns[field];
+    if (!column) {
+      return asc(combinations.id);
+    }
+    return direction === "desc" ? desc(column) : asc(column);
+  }
+
   const idsQuery = db
     .select({ id: combinations.id })
     .from(combinations)
-    .where(buildWhereClause(combinations))
-    .orderBy(buildOrderByClause())
+    .where(whereClause())
+    .orderBy(orderByClause())
     .limit(pageSize)
     .offset(offset);
 
   const countQuery = db
     .select({ value: count() })
     .from(combinations)
-    .where(buildWhereClause(combinations));
+    .where(whereClause());
 
   const [idsResult, totalResult] = await Promise.all([idsQuery, countQuery]);
 
@@ -165,7 +162,7 @@ export async function getCombinations(options?: {
 
   const rawData = await db.query.combinations.findMany({
     where: inArray(combinations.id, targetedIds),
-    orderBy: buildOrderByClause(),
+    orderBy: orderByClause(),
     with: {
       troopsToCombinations: {
         with: {
