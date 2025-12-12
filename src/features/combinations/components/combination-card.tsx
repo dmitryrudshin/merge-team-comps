@@ -1,8 +1,10 @@
+import { Share2 } from "lucide-react";
 import Image from "next/image";
 
 import { ImageBadge } from "@/components/image-badge";
 import { TroopInfoCard } from "@/components/troop-info-card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   Tooltip,
   TooltipContent,
@@ -11,12 +13,15 @@ import {
 import { CombinationWithRelations } from "@/types";
 import { getTraitActivation } from "@/utils/getTraitActivation";
 
+import { ShareCombinationDialog } from "./share-combination-dialog";
 import { TraitItem } from "./trait-item";
 
 export function CombinationCard({
   combination,
+  hideShareButton = false,
 }: {
   combination: CombinationWithRelations;
+  hideShareButton?: boolean;
 }) {
   return (
     <div className="content-visibility-auto bg-card flex flex-col gap-1 rounded-xl border p-2">
@@ -43,7 +48,25 @@ export function CombinationCard({
               <p className="font-semibold">Average elixir cost</p>
             </TooltipContent>
           </Tooltip>
+
+          {!hideShareButton && (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <ShareCombinationDialog combination={combination}>
+                  <Button variant="ghost" className="ml-auto size-8">
+                    <Share2 />
+                  </Button>
+                </ShareCombinationDialog>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p className="font-semibold">
+                  Copy combination image to clipboard
+                </p>
+              </TooltipContent>
+            </Tooltip>
+          )}
         </div>
+
         <Troops combination={combination} />
         <Traits combination={combination} />
       </div>
@@ -56,7 +79,7 @@ function Troops({ combination }: { combination: CombinationWithRelations }) {
       {combination.troops?.map((troop) => {
         return (
           <TroopInfoCard key={troop.simplifiedName} troop={troop}>
-            <div className="w-16">
+            <div className="shrink basis-16">
               <Image
                 src={`/troops/${troop.simplifiedName}.png`}
                 width={100}

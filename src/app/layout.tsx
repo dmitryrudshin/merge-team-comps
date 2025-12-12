@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Toaster } from "sonner";
 
 import { Header } from "@/components/header";
 import { SidebarInset } from "@/components/ui/sidebar";
@@ -41,6 +42,7 @@ export default function RootLayout({
             <Header />
             {children}
           </SidebarInset>
+          <Toaster position="top-center" />
         </Providers>
       </body>
     </html>
