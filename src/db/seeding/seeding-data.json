@@ -122,168 +122,168 @@
       "simplifiedName": "mini_pekka",
       "elixir": 2,
       "traits": ["pekka", "brutalist"],
-      "description": "Troop descriptions will be added in the future"
+      "description": "A lightly armored heavy hitter with a soft spot for pancakes"
     },
     {
       "name": "Goblins",
       "simplifiedName": "goblins",
       "elixir": 2,
       "traits": ["goblin", "assassin"],
-      "description": "Troop descriptions will be added in the future"
+      "description": "Goblin speed and melee skills eliminate the need for that pesky armor"
     },
     {
       "name": "Spear Goblins",
       "simplifiedName": "spear_goblins",
       "elixir": 2,
       "traits": ["goblin", "blaster"],
-      "description": "Troop descriptions will be added in the future"
+      "description": "Spears that slice through wind at such a wide range that he doesn't even need armor"
     },
     {
       "name": "Barbarians",
       "simplifiedName": "barbarians",
       "elixir": 2,
       "traits": ["brawler", "clan"],
-      "description": "Troop descriptions will be added in the future"
+      "description": "An all-round melee attacker with a mean mustache"
     },
     {
       "name": "Skeleton Dragons",
       "simplifiedName": "skeleton_dragons",
       "elixir": 2,
       "traits": ["ranger", "undead"],
-      "description": "Troop descriptions will be added in the future"
+      "description": "Splits to create a new Skeleton Dragon after every few attacks"
     },
     {
       "name": "Wizard",
       "simplifiedName": "wizard",
       "elixir": 2,
       "traits": ["blaster", "clan"],
-      "description": "Troop descriptions will be added in the future"
+      "description": "Throws a Fireball at enemies in the area"
     },
     {
       "name": "Royal Giant",
       "simplifiedName": "royal_giant",
       "elixir": 2,
       "traits": ["giant", "ranger"],
-      "description": "Troop descriptions will be added in the future"
+      "description": "A slow, tanky ranger whose crown is heavier than his cannon"
     },
     {
       "name": "Musketeer",
       "simplifiedName": "musketeer",
       "elixir": 3,
       "traits": ["noble", "superstar"],
-      "description": "Troop descriptions will be added in the future"
+      "description": "A tanky gunner who pushes enemies back every few hits"
     },
     {
       "name": "Valkyrie",
       "simplifiedName": "valkyrie",
       "elixir": 3,
       "traits": ["brutalist", "clan"],
-      "description": "Troop descriptions will be added in the future"
+      "description": "A melee master who channels her rage into area damage"
     },
     {
       "name": "P.E.K.K.A.",
       "simplifiedName": "pekka",
       "elixir": 3,
       "traits": ["brawler", "pekka"],
-      "description": "Troop descriptions will be added in the future"
+      "description": "A slow, but heavily armored melee Fighter. Nothing gets past her..."
     },
     {
       "name": "Prince",
       "simplifiedName": "prince",
       "elixir": 3,
       "traits": ["noble", "brawler"],
-      "description": "Troop descriptions will be added in the future"
+      "description": "Combat Start: Charges at the nearest target, dealing double damage, pushing back enemies and stunning them for 2s"
     },
     {
       "name": "Dart Goblin",
       "simplifiedName": "dart_goblin",
       "elixir": 3,
       "traits": ["goblin", "ranger"],
-      "description": "Troop descriptions will be added in the future"
+      "description": "An unarmored ranged attacker who runs Fast, shoots Far, and chews gum"
     },
     {
       "name": "Electro Giant",
       "simplifiedName": "electro_giant",
       "elixir": 3,
       "traits": ["giant", "superstar"],
-      "description": "Troop descriptions will be added in the future"
+      "description": "Summons an electric field around himself, dealing damage and stunning nearby enemies every second"
     },
     {
       "name": "Executioner",
       "simplifiedName": "executioner",
       "elixir": 3,
       "traits": ["blaster", "ace"],
-      "description": "Troop descriptions will be added in the future"
+      "description": "Throws his boomerang axe at the nearest target across several Hexes"
     },
     {
       "name": "Witch",
       "simplifiedName": "witch",
       "elixir": 4,
       "traits": ["undead", "superstar"],
-      "description": "Troop descriptions will be added in the future"
+      "description": "Every few seconds, she summons Skeletons with 20% of her max HP and Attack Damage"
     },
     {
       "name": "Mega Knight",
       "simplifiedName": "mega_knight",
       "elixir": 4,
       "traits": ["ace", "brawler"],
-      "description": "Troop descriptions will be added in the future"
+      "description": "Jumps and strikes the largest group of enemies every few seconds, dealing damage and stunning enemies in its Hex Radius for 2s"
     },
     {
       "name": "Princess",
       "simplifiedName": "princess",
       "elixir": 4,
       "traits": ["noble", "blaster"],
-      "description": "Troop descriptions will be added in the future"
+      "description": "Fires Flaming arrows at the farthest enemy, dealing damage in a 2-Hex Radius"
     },
     {
       "name": "Royal Ghost",
       "simplifiedName": "royal_ghost",
       "elixir": 4,
       "traits": ["assassin", "undead"],
-      "description": "Troop descriptions will be added in the future"
+      "description": "Becomes invisible for 3s every few seconds"
     },
     {
       "name": "Bandit",
       "simplifiedName": "bandit",
       "elixir": 4,
       "traits": ["ace", "assassin"],
-      "description": "Troop descriptions will be added in the future"
+      "description": "Dashes to the Farthest enemy in 3 Hexes after certain hits, dealing damage and stunning all in her path For 1s"
     },
     {
       "name": "Goblin Machine",
       "simplifiedName": "goblin_machine",
       "elixir": 4,
       "traits": ["goblin", "brutalist"],
-      "description": "Troop descriptions will be added in the future"
+      "description": "Fires a rocket at the Farthest enemy after certain hits, dealing 100% bonus damage"
     },
     {
       "name": "Golden Knight",
       "simplifiedName": "golden_knight",
       "elixir": 5,
       "traits": ["noble", "assassin"],
-      "description": "Troop descriptions will be added in the future"
+      "description": "Dashes to the lowest HP enemy, after defeating an enemy, and deals bonus damage"
     },
     {
       "name": "Skeleton King",
       "simplifiedName": "skeleton_king",
       "elixir": 5,
       "traits": ["undead", "brutalist"],
-      "description": "Troop descriptions will be added in the future"
+      "description": "Deals damage to enemies in a cone radius and summons a Skeleton for every enemy he defeats"
     },
     {
       "name": "Archer Queen",
       "simplifiedName": "archer_queen",
       "elixir": 5,
       "traits": ["ranger", "clan"],
-      "description": "Troop descriptions will be added in the future"
+      "description": "Fires multiple arrows at her closest enemies. When her HP drops below 50%, she'll turn invisible and deal bonus damage"
     },
     {
       "name": "Monk",
       "simplifiedName": "monk",
       "elixir": 5,
       "traits": ["ace", "superstar"],
-      "description": "Troop descriptions will be added in the future"
+      "description": "Creates a Shield that deflects damage onto the offender and heals Monk for a few seconds every few hits"
     }
   ]
 }
