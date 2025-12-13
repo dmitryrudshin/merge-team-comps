@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import { Toaster } from "sonner";
 
 import { Header } from "@/components/header";
@@ -36,6 +37,11 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} bg-sidebar flex h-screen antialiased`}
       >
+        <Script
+          defer
+          src="https://analytics.michalges.tech/script.js"
+          data-website-id="1b7a4583-6bca-4da5-b119-550b37a8fe7c"
+        />
         <Providers>
           <AppSidebar />
           <SidebarInset>
