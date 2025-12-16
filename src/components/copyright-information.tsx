@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -13,27 +12,24 @@ import {
 import {
   Tooltip,
   TooltipContent,
-  TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { COPYRIGHT_INFO } from "@/lib/constants";
 
-export function CopyrightInfo({ children }: { children: ReactNode }) {
+export function CopyrightInformation({ children }: { children: ReactNode }) {
   return (
     <Dialog>
-      <TooltipProvider>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <DialogTrigger asChild>{children}</DialogTrigger>
-          </TooltipTrigger>
-          <TooltipContent>Copyright information</TooltipContent>
-        </Tooltip>
-      </TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <DialogTrigger asChild>{children}</DialogTrigger>
+        </TooltipTrigger>
+        <TooltipContent>Copyright information</TooltipContent>
+      </Tooltip>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Copyright information</DialogTitle>
-          <DialogDescription>{COPYRIGHT_INFO}</DialogDescription>
         </DialogHeader>
+        <p>{COPYRIGHT_INFO}</p>
         <DialogFooter>
           <DialogTrigger asChild>
             <Button>Got it</Button>

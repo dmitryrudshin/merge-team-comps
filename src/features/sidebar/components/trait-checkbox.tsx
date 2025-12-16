@@ -11,13 +11,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { useSidebar } from "@/components/ui/sidebar";
 import { useFilters } from "@/hooks/use-filters";
 import { Trait } from "@/types";
 
 export function TraitCheckbox({ trait }: { trait: Trait }) {
   const { filters, toggleTrait, setTraitCount } = useFilters();
-  const { isCollapsed } = useSidebar();
 
   const activeTrait = filters.requiredTraits.find(
     (requiredTrait) => requiredTrait.id === trait.id,
@@ -28,19 +26,13 @@ export function TraitCheckbox({ trait }: { trait: Trait }) {
   const count = activeTrait?.count ?? 1;
 
   return (
-    <Label
-      className={`hover:bg-accent/50 has-aria-checked:border-foreground/25 has-aria-checked:bg-accent flex cursor-pointer items-center rounded-lg border transition ${
-        isCollapsed ? "size-8 justify-center" : "p-2"
-      }`}
-    >
+    <Label className="hover:bg-sidebar/50 has-aria-checked:bg-sidebar/50 bg-sidebar flex cursor-pointer items-center rounded-lg p-2 transition">
       <Checkbox
         checked={isChecked}
         onCheckedChange={() => toggleTrait(trait.id)}
-        className="peer sr-only"
+        className=""
       />
-      <div
-        className={`flex w-full flex-row items-center gap-2 ${isCollapsed ? "justify-center" : ""}`}
-      >
+      <div className="flex w-full flex-row items-center gap-2">
         <Image
           src={`/traits/color/${trait.simplifiedName}.webp`}
           width={64}
@@ -49,33 +41,27 @@ export function TraitCheckbox({ trait }: { trait: Trait }) {
           className={`h-6 w-6 object-contain`}
         />
 
-        {!isCollapsed && (
-          <>
-            <p className="grow text-sm font-medium">{trait.name}</p>
+        <p className="grow text-sm font-medium">{trait.name}</p>
 
-            {isChecked && (
-              <Select
-                value={String(count)}
-                onValueChange={(value) =>
-                  setTraitCount(trait.id, Number(value))
-                }
-              >
-                <SelectTrigger className="border-foreground/10">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {trait.maxCount === 2 ? (
-                    <SelectItem value={String(2)}>Maxed</SelectItem>
-                  ) : (
-                    <>
-                      <SelectItem value={String(2)}>Active</SelectItem>
-                      <SelectItem value={String(4)}>Maxed</SelectItem>
-                    </>
-                  )}
-                </SelectContent>
-              </Select>
-            )}
-          </>
+        {isChecked && (
+          <Select
+            value={String(count)}
+            onValueChange={(value) => setTraitCount(trait.id, Number(value))}
+          >
+            <SelectTrigger className="border-foreground/10">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {trait.maxCount === 2 ? (
+                <SelectItem value={String(2)}>Maxed</SelectItem>
+              ) : (
+                <>
+                  <SelectItem value={String(2)}>Active</SelectItem>
+                  <SelectItem value={String(4)}>Maxed</SelectItem>
+                </>
+              )}
+            </SelectContent>
+          </Select>
         )}
       </div>
     </Label>

@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 
 import { SidebarProvider } from "@/components/ui/sidebar";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { FiltersProvider } from "@/contexts/filters-context";
 
 import { QueryProvider } from "./query-provider";
@@ -16,7 +17,9 @@ export async function Providers({ children }: { children: ReactNode }) {
         disableTransitionOnChange
       >
         <FiltersProvider>
-          <SidebarProvider>{children}</SidebarProvider>
+          <TooltipProvider>
+            <SidebarProvider>{children}</SidebarProvider>
+          </TooltipProvider>
         </FiltersProvider>
       </ThemeProvider>
     </QueryProvider>

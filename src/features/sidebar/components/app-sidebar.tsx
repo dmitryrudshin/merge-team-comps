@@ -24,10 +24,10 @@ export async function AppSidebar() {
 
   return (
     <Sidebar variant="inset">
-      <SidebarHeader className="">
-        <div className="bg-accent flex flex-row items-center gap-2 rounded-lg p-2">
-          <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
-            <Swords className="text-foreground size-4" />
+      <SidebarHeader className="p-0 pb-2">
+        <div className="bg-card flex flex-row items-center gap-2 rounded-lg border p-2">
+          <div className="bg-primary flex aspect-square size-8 items-center justify-center rounded-lg">
+            <Swords className="size-4" />
           </div>
           <div className="flex flex-col">
             <span className="truncate text-sm font-semibold">
@@ -37,12 +37,12 @@ export async function AppSidebar() {
           </div>
         </div>
       </SidebarHeader>
-      <SidebarContent>
-        <SidebarBox label="Team size">
-          <TeamSize />
-        </SidebarBox>
+      <SidebarContent className="space-y-1">
         <SidebarBox label="Sort by">
           <Sorting />
+        </SidebarBox>
+        <SidebarBox label="Team size">
+          <TeamSize />
         </SidebarBox>
         <SidebarBox label="Min. trait counts">
           <TraitCounts />
@@ -60,7 +60,7 @@ export async function AppSidebar() {
           </div>
         </SidebarBox>
       </SidebarContent>
-      <SidebarFooter>
+      <SidebarFooter className="p-0 pt-2">
         <ResetFilters />
       </SidebarFooter>
     </Sidebar>

@@ -13,8 +13,6 @@ import {
   SidebarGroupContent,
   SidebarGroupLabel,
 } from "@/components/ui/sidebar";
-import { useIsMobile } from "@/hooks/use-mobile";
-import { cn } from "@/lib/utils";
 
 export function SidebarBox({
   label,
@@ -25,11 +23,9 @@ export function SidebarBox({
   defaultOpen?: boolean;
   children: ReactNode;
 }) {
-  const isMobile = useIsMobile();
-
   return (
     <Collapsible defaultOpen={defaultOpen} className="group/collapsible">
-      <SidebarGroup className={cn("space-y-2", isMobile ? "p-2" : "p-0")}>
+      <SidebarGroup className="bg-sidebar-accent gap-1 rounded-lg group-data-[state=open]/collapsible:pb-2">
         <SidebarGroupLabel asChild>
           <CollapsibleTrigger>
             {label}

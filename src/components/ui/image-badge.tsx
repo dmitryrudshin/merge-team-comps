@@ -20,7 +20,7 @@ export function ImageBadge({
         width={32}
         height={32}
         alt={alt}
-        className="h-[1em] w-[1em] object-contain"
+        className="h-[1.2em] w-[1.2em] object-contain"
       />
       <span>{text}</span>
     </Badge>

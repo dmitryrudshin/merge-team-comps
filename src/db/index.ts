@@ -6,4 +6,4 @@ import { env } from "@/config/env";
 import * as schema from "./schema";
 
 export { schema };
-export const db = drizzle(env.DATABASE_URL!, { schema });
+export const db = drizzle(env.DATABASE_URL, { schema });

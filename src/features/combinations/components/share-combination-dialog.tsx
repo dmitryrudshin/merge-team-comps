@@ -8,7 +8,6 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
-  DialogClose,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -78,9 +77,9 @@ export function ShareCombinationDialog({
           id="capture-combination-image"
           className="bg-background flex flex-col gap-4 p-6"
         >
-          <div className="flex flex-row items-center gap-2 rounded-lg">
-            <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
-              <Swords className="text-foreground size-4" />
+          <div className="bg-card flex flex-row items-center gap-2 rounded-lg border p-2">
+            <div className="bg-primary flex aspect-square size-8 items-center justify-center rounded-lg">
+              <Swords className="size-4" />
             </div>
             <div className="flex flex-col">
               <span className="truncate text-sm font-semibold">
@@ -95,20 +94,20 @@ export function ShareCombinationDialog({
         </div>
 
         <DialogFooter>
-          <DialogClose asChild>
+          <DialogTrigger asChild>
             <Button type="button" variant="secondary">
               Close
             </Button>
-          </DialogClose>
-          <DialogClose asChild>
+          </DialogTrigger>
+          <DialogTrigger asChild>
             <Button
               onClick={() => copyDivToClipboard("capture-combination-image")}
               autoFocus
             >
-              <Copy className="size-4" />
-              Copy image to clipboard
+              <Copy className="size-3" />
+              Copy to clipboard
             </Button>
-          </DialogClose>
+          </DialogTrigger>
         </DialogFooter>
       </DialogContent>
     </Dialog>
