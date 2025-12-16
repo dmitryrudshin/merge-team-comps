@@ -1,8 +1,12 @@
 "use client";
 
+import { Info } from "lucide-react";
+
 import { useFilters } from "@/hooks/use-filters";
 
+import { CopyrightInfo } from "./copyright-info";
 import { ModeToggle } from "./mode-toggle";
+import { Button } from "./ui/button";
 import { Separator } from "./ui/separator";
 import { SidebarTrigger } from "./ui/sidebar";
 
@@ -16,12 +20,18 @@ export function Header() {
         orientation="vertical"
         className="data-[orientation=vertical]:h-4"
       />
-      <ModeToggle />
       {resultsCount && (
-        <span className="text-muted-foreground ml-auto text-sm">
+        <span className="text-muted-foreground mr-auto p-2 text-sm">
           {resultsCount} results
         </span>
       )}
+
+      <CopyrightInfo>
+        <Button variant="ghost" size="icon">
+          <Info />
+        </Button>
+      </CopyrightInfo>
+      <ModeToggle />
     </header>
   );
 }

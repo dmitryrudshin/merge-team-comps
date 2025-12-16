@@ -2,7 +2,7 @@
 
 import { Copy, Swords } from "lucide-react";
 import { domToBlob } from "modern-screenshot";
-import { ReactNode, useRef, useState } from "react";
+import { ReactNode } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -32,9 +32,6 @@ export function ShareCombinationDialog({
   combination: CombinationWithRelations;
   children: ReactNode;
 }) {
-  const [showTooltip, setShowTooltip] = useState(false);
-  const isJustClosedRef = useRef(false);
-
   async function copyDivToClipboard(elementId: string) {
     const element = document.getElementById(elementId);
 
@@ -63,32 +60,13 @@ export function ShareCombinationDialog({
 
   return (
     <Dialog>
-      <Tooltip
-        open={showTooltip}
-        onOpenChange={(open) => {
-          if (isJustClosedRef.current) {
-            setShowTooltip(false);
-            return;
-          }
-          setShowTooltip(open);
-        }}
-      >
+      <Tooltip>
         <TooltipTrigger asChild>
           <DialogTrigger asChild>{children}</DialogTrigger>
         </TooltipTrigger>
-        <TooltipContent>
-          <p className="font-semibold">Share / copy</p>
-        </TooltipContent>
+        <TooltipContent>Share / copy</TooltipContent>
       </Tooltip>
-      <DialogContent
-        className="w-[calc(100%-2rem)] rounded-lg"
-        onCloseAutoFocus={() => {
-          isJustClosedRef.current = true;
-          setTimeout(() => {
-            isJustClosedRef.current = false;
-          }, 100);
-        }}
-      >
+      <DialogContent className="w-[calc(100%-2rem)] rounded-lg">
         <DialogHeader>
           <DialogTitle>Share Combination</DialogTitle>
           <DialogDescription>

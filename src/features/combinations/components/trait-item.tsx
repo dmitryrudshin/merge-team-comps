@@ -16,7 +16,7 @@ export function TraitItem({
 
   return (
     <TraitInfoCard trait={trait} asChild>
-      <button className="flex w-8 flex-col items-center border-none bg-transparent p-0">
+      <div className="flex w-8 flex-col items-center border-none bg-transparent p-0">
         <div
           className={`flex size-8 items-center justify-center rounded-full border border-black ${
             activation === "max" ? "" : "bg-black/75 dark:bg-black/40"
@@ -56,7 +56,7 @@ export function TraitItem({
             /{trait.maxCount}
           </span>
         </p>
-      </button>
+      </div>
     </TraitInfoCard>
   );
 }

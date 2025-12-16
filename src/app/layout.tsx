@@ -5,6 +5,7 @@ import { Toaster } from "sonner";
 
 import { Header } from "@/components/header";
 import { SidebarInset } from "@/components/ui/sidebar";
+import { WelcomeToast } from "@/components/welcome-toast";
 import { AppSidebar } from "@/features/sidebar";
 import { Providers } from "@/providers/providers";
 
@@ -48,7 +49,8 @@ export default function RootLayout({
             <Header />
             {children}
           </SidebarInset>
-          <Toaster />
+          <Toaster closeButton />
+          <WelcomeToast />
         </Providers>
       </body>
     </html>

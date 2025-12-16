@@ -1,7 +1,6 @@
 import Image from "next/image";
 
 import { Badge } from "./badge";
-import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip";
 
 export function ImageBadge({
   src,
@@ -14,8 +13,8 @@ export function ImageBadge({
   text: string;
   tooltip?: string;
 }) {
-  const content = (
-    <Badge className="flex items-center gap-1">
+  return (
+    <Badge className="flex items-center gap-1" tooltip={tooltip}>
       <Image
         src={src}
         width={32}
@@ -26,17 +25,4 @@ export function ImageBadge({
       <span>{text}</span>
     </Badge>
   );
-
-  if (tooltip) {
-    return (
-      <Tooltip>
-        <TooltipTrigger asChild>{content}</TooltipTrigger>
-        <TooltipContent>
-          <p className="font-semibold">{tooltip}</p>
-        </TooltipContent>
-      </Tooltip>
-    );
-  }
-
-  return content;
 }

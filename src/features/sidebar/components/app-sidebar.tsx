@@ -10,6 +10,7 @@ import { Trait, TroopWithTraits } from "@/types";
 
 import { getTraits } from "../api/traits";
 import { getTroops } from "../api/troops";
+import { ResetFilters } from "./reset-filters";
 import { SidebarBox } from "./sidebar-box";
 import { Sorting } from "./sorting-selects";
 import { TeamSize } from "./team-size";
@@ -59,7 +60,9 @@ export async function AppSidebar() {
           </div>
         </SidebarBox>
       </SidebarContent>
-      <SidebarFooter></SidebarFooter>
+      <SidebarFooter>
+        <ResetFilters />
+      </SidebarFooter>
     </Sidebar>
   );
 }

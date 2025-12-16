@@ -5,11 +5,6 @@ import { TroopInfoCard } from "@/components/troop-info-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ImageBadge } from "@/components/ui/image-badge";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import { CombinationWithRelations } from "@/types";
 import { getTraitActivation } from "@/utils/getTraitActivation";
 
@@ -27,14 +22,9 @@ export function CombinationCard({
     <div className="content-visibility-auto bg-card flex flex-col gap-1 rounded-xl border p-2">
       <div className="flex flex-col items-center gap-2">
         <div className="flex w-full items-center space-x-2">
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Badge className="font-semibold">ID {combination.id}</Badge>
-            </TooltipTrigger>
-            <TooltipContent>
-              <p className="font-semibold">Database ID</p>
-            </TooltipContent>
-          </Tooltip>
+          <Badge className="font-semibold" tooltip="Database ID">
+            ID {combination.id}
+          </Badge>
 
           <ImageBadge
             src={`/elixir.png`}
@@ -64,7 +54,7 @@ function Troops({ combination }: { combination: CombinationWithRelations }) {
       {combination.troops?.map((troop) => {
         return (
           <TroopInfoCard key={troop.simplifiedName} troop={troop} asChild>
-            <button className="shrink basis-16 border-none bg-transparent p-0">
+            <div className="shrink basis-16 border-none bg-transparent p-0">
               <Image
                 src={`/troops/${troop.simplifiedName}.png`}
                 width={100}
@@ -72,7 +62,7 @@ function Troops({ combination }: { combination: CombinationWithRelations }) {
                 alt={troop.name}
                 className="h-auto w-full object-contain"
               />
-            </button>
+            </div>
           </TroopInfoCard>
         );
       })}
