@@ -3,9 +3,25 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        DATABASE_URL: postgresql://${DB_USER}:${DB_PASSWORD}@db:5432/${DB_NAME}
+        DB_HOST: db
+        DB_USER: ${DB_USER}
+        DB_PASSWORD: ${DB_PASSWORD}
+        DB_NAME: ${DB_NAME}
+        DB_PORT: 5432
+        NEXT_PUBLIC_ANALYTICS_SCRIPT_SRC: ${NEXT_PUBLIC_ANALYTICS_SCRIPT_SRC}
+        NEXT_PUBLIC_ANALYTICS_WEBSITE_ID: ${NEXT_PUBLIC_ANALYTICS_WEBSITE_ID}
     container_name: web-merge-team-comps
     environment:
       - DATABASE_URL=postgresql://${DB_USER}:${DB_PASSWORD}@db:5432/${DB_NAME}
+      - DB_HOST=db
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_NAME=${DB_NAME}
+      - DB_PORT=5432
+      - NEXT_PUBLIC_ANALYTICS_SCRIPT_SRC=${NEXT_PUBLIC_ANALYTICS_SCRIPT_SRC}
+      - NEXT_PUBLIC_ANALYTICS_WEBSITE_ID=${NEXT_PUBLIC_ANALYTICS_WEBSITE_ID}
     ports:
       - "1234:3000"
     depends_on:

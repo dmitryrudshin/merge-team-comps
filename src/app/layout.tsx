@@ -6,6 +6,7 @@ import { Toaster } from "sonner";
 import { Header } from "@/components/header";
 import { SidebarInset } from "@/components/ui/sidebar";
 import { WelcomeToast } from "@/components/welcome-toast";
+import { env } from "@/config/env";
 import { AppSidebar } from "@/features/sidebar";
 import { Providers } from "@/providers/providers";
 
@@ -40,8 +41,8 @@ export default function RootLayout({
       >
         <Script
           defer
-          src="https://analytics.michalges.tech/script.js"
-          data-website-id="1b7a4583-6bca-4da5-b119-550b37a8fe7c"
+          src={env.NEXT_PUBLIC_ANALYTICS_SCRIPT_SRC}
+          data-website-id={env.NEXT_PUBLIC_ANALYTICS_WEBSITE_ID}
         />
         <Providers>
           <AppSidebar />
