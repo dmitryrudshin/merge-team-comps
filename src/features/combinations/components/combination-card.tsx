@@ -21,7 +21,7 @@ export function CombinationCard({
   return (
     <div className="content-visibility-auto bg-card flex flex-col gap-1 rounded-xl border p-2">
       <div className="flex flex-col items-center gap-2">
-        <div className="flex w-full items-center space-x-2">
+        <div className="flex w-full items-start gap-x-2">
           <Badge className="font-semibold" tooltip="Database ID">
             ID {combination.id}
           </Badge>
@@ -54,7 +54,7 @@ function Troops({ combination }: { combination: CombinationWithRelations }) {
       {combination.troops?.map((troop) => {
         return (
           <TroopInfoCard key={troop.simplifiedName} troop={troop} asChild>
-            <div className="shrink basis-16 border-none bg-transparent p-0">
+            <div className="shrink basis-16">
               <Image
                 src={`/troops/${troop.simplifiedName}.png`}
                 width={100}
