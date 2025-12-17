@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ImageBadge } from "@/components/ui/image-badge";
 import { CombinationWithRelations } from "@/types";
-import { getTraitActivation } from "@/utils/getTraitActivation";
+import { getTraitActivation } from "@/utils/getTraitsActivation";
 
 import { ShareCombinationDialog } from "./share-combination-dialog";
 import { TraitItem } from "./trait-item";
@@ -22,7 +22,7 @@ export function CombinationCard({
     <div className="content-visibility-auto bg-card flex flex-col gap-1 rounded-xl border p-2">
       <div className="flex flex-col items-center gap-2">
         <div className="flex w-full items-start gap-x-2">
-          <Badge className="font-semibold" tooltip="Database ID">
+          <Badge className="font-semibold" tooltip="Team Comp ID">
             ID {combination.id}
           </Badge>
 
@@ -73,10 +73,9 @@ function Troops({ combination }: { combination: CombinationWithRelations }) {
 function Traits({ combination }: { combination: CombinationWithRelations }) {
   const traits = (combination.traits ? [...combination.traits] : []).sort(
     (a, b) => {
-      return (
-        getTraitActivation(b.traitCount, b.maxCount).weight -
-        getTraitActivation(a.traitCount, a.maxCount).weight
-      );
+      const aWeight = getTraitActivation(a.traitCount, a.maxCount).value;
+      const bWeight = getTraitActivation(b.traitCount, b.maxCount).value;
+      return bWeight !== aWeight ? bWeight - aWeight : b.maxCount - a.maxCount;
     },
   );
 

@@ -14,6 +14,7 @@ export function ResetFilters() {
         resetFilters();
         resetSorting();
       }}
+      className="py-4"
     >
       <ListRestart />
       Reset filters

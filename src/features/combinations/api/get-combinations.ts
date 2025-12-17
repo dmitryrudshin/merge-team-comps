@@ -11,6 +11,7 @@ import {
   gte,
   inArray,
   lte,
+  notExists,
 } from "drizzle-orm";
 import { PgColumn } from "drizzle-orm/pg-core";
 
@@ -87,22 +88,26 @@ export async function getCombinations(options?: {
     }
 
     if (options.filters?.requiredTraits?.length) {
-      options.filters.requiredTraits.forEach((trait) =>
-        conditions.push(
-          exists(
-            db
-              .select()
-              .from(traitsToCombinations)
-              .where(
-                and(
-                  eq(traitsToCombinations.combinationId, combinations.id),
-                  eq(traitsToCombinations.traitId, trait.id),
-                  gte(traitsToCombinations.traitCount, trait.count),
-                ),
-              ),
-          ),
-        ),
-      );
+      options.filters.requiredTraits.forEach((trait) => {
+        const traitExistsSubquery = db
+          .select()
+          .from(traitsToCombinations)
+          .where(
+            and(
+              eq(traitsToCombinations.combinationId, combinations.id),
+              eq(traitsToCombinations.traitId, trait.id),
+              trait.count > 0
+                ? gte(traitsToCombinations.traitCount, trait.count)
+                : undefined,
+            ),
+          );
+
+        if (trait.count === 0) {
+          conditions.push(notExists(traitExistsSubquery));
+        } else {
+          conditions.push(exists(traitExistsSubquery));
+        }
+      });
     }
 
     if (options.filters?.minActive2Traits) {

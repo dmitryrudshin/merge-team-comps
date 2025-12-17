@@ -5,16 +5,15 @@ import { Toaster } from "sonner";
 
 import { Header } from "@/components/header";
 import { SidebarInset } from "@/components/ui/sidebar";
-import { WelcomeToast } from "@/components/welcome-toast";
 import { env } from "@/config/env";
 import { AppSidebar } from "@/features/sidebar";
 import { Providers } from "@/providers/providers";
 
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
-
 export const dynamic = "force-dynamic";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -52,8 +51,7 @@ export default function RootLayout({
             <Header />
             {children}
           </SidebarInset>
-          <Toaster closeButton />
-          <WelcomeToast />
+          <Toaster />
         </Providers>
       </body>
     </html>

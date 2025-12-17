@@ -27,4 +27,4 @@ export interface Sorting {
   direction: SortDirection;
 }
 
-export type TraitActivation = "off" | "active" | "max";
+export type TraitActivation = "Banned" | "Inactive" | "Active" | "Maxed";

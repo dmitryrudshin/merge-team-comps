@@ -1,4 +1,6 @@
-import { ReactNode } from "react";
+"use client";
+
+import { ReactNode, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -14,11 +16,12 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { COPYRIGHT_INFO } from "@/lib/constants";
 
 export function CopyrightInformation({ children }: { children: ReactNode }) {
+  const [open, setOpen] = useState(false); // TODO
+
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <Tooltip>
         <TooltipTrigger asChild>
           <DialogTrigger asChild>{children}</DialogTrigger>
@@ -29,7 +32,17 @@ export function CopyrightInformation({ children }: { children: ReactNode }) {
         <DialogHeader>
           <DialogTitle>Copyright information</DialogTitle>
         </DialogHeader>
-        <p>{COPYRIGHT_INFO}</p>
+        <div className="space-y-2 text-justify">
+          <p>
+            {`This material is unofficial and is not endorsed by Supercell. For more
+          information see Supercell's Fan Content Policy:
+          www.supercell.com/fan-content-policy.`}
+          </p>
+          <p className="text-muted-foreground">
+            This information can be accessed at any time by selecting the info
+            icon.
+          </p>
+        </div>
         <DialogFooter>
           <DialogTrigger asChild>
             <Button>Got it</Button>
