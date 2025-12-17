@@ -71,11 +71,31 @@ function Troops({ combination }: { combination: CombinationWithRelations }) {
 }
 
 function Traits({ combination }: { combination: CombinationWithRelations }) {
+  const weights = [
+    { value: 4, max: 4 },
+    { value: 2, max: 2 },
+    { value: 3, max: 4 },
+    { value: 2, max: 4 },
+    { value: 1, max: 4 },
+    { value: 1, max: 2 },
+    { value: 0, max: 4 },
+    { value: 0, max: 2 },
+  ];
+
   const traits = (combination.traits ? [...combination.traits] : []).sort(
     (a, b) => {
-      const aWeight = getTraitActivation(a.traitCount, a.maxCount).value;
-      const bWeight = getTraitActivation(b.traitCount, b.maxCount).value;
-      return bWeight !== aWeight ? bWeight - aWeight : b.maxCount - a.maxCount;
+      const indexA = weights.findIndex(
+        (weight) => weight.value === a.traitCount && weight.max === a.maxCount,
+      );
+
+      const indexB = weights.findIndex(
+        (weight) => weight.value === b.traitCount && weight.max === b.maxCount,
+      );
+
+      const rankA = indexA === -1 ? Infinity : indexA;
+      const rankB = indexB === -1 ? Infinity : indexB;
+
+      return rankA - rankB;
     },
   );
 

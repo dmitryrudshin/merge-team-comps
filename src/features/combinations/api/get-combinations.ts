@@ -87,6 +87,24 @@ export async function getCombinations(options?: {
       );
     }
 
+    if (options.filters?.bannedTroops?.length) {
+      options.filters.bannedTroops.forEach((troop) =>
+        conditions.push(
+          notExists(
+            db
+              .select()
+              .from(troopsToCombinations)
+              .where(
+                and(
+                  eq(troopsToCombinations.combinationId, combinations.id),
+                  eq(troopsToCombinations.troopId, troop),
+                ),
+              ),
+          ),
+        ),
+      );
+    }
+
     if (options.filters?.requiredTraits?.length) {
       options.filters.requiredTraits.forEach((trait) => {
         const traitExistsSubquery = db

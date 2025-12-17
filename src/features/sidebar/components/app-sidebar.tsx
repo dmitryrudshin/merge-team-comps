@@ -16,7 +16,7 @@ import { Sorting } from "./sorting-selects";
 import { TeamSize } from "./team-size";
 import { TraitCheckbox } from "./trait-checkbox";
 import { TraitCounts } from "./trait-counts";
-import { TroopCheckbox } from "./troop-checkbox";
+import { TroopFilters } from "./troop-filters";
 
 export async function AppSidebar() {
   const traits: Trait[] = await getTraits();
@@ -47,17 +47,13 @@ export async function AppSidebar() {
         <SidebarBox label="Min. trait counts">
           <TraitCounts />
         </SidebarBox>
-        <SidebarBox label="Required traits" defaultOpen>
+        <SidebarBox label="Traits" defaultOpen>
           {traits.map((trait) => (
             <TraitCheckbox key={trait.id} trait={trait} />
           ))}
         </SidebarBox>
-        <SidebarBox label="Required troops">
-          <div className="flex flex-wrap justify-center gap-2">
-            {troops.map((troop) => (
-              <TroopCheckbox key={troop.id} troop={troop} />
-            ))}
-          </div>
+        <SidebarBox label="Troops">
+          <TroopFilters troops={troops} />
         </SidebarBox>
       </SidebarContent>
       <SidebarFooter className="p-0 pt-2">

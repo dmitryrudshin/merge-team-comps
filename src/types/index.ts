@@ -17,6 +17,7 @@ export interface Filters {
   teamSize: number;
   requiredTraits: RequiredTrait[];
   requiredTroops: number[];
+  bannedTroops: number[];
   minActive2Traits: number | null;
   minActive4Traits: number | null;
 }

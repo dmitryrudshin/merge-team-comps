@@ -24,7 +24,8 @@ export const FiltersContext = createContext<
       setMinActive4Traits: (count: number | null) => void;
       toggleTrait: (traitId: number) => void;
       setTraitCount: (traitId: number, count: number) => void;
-      toggleTroop: (troopId: number) => void;
+      setRequiredTroops: (troops: string[]) => void;
+      setBannedTroops: (troops: string[]) => void;
 
       resetFilters: () => void;
       resetSorting: () => void;
@@ -42,7 +43,8 @@ export function FiltersProvider({ children }: { children: ReactNode }) {
   const [minActive2Traits, setMinActive2Traits] = useState<number | null>(null);
   const [minActive4Traits, setMinActive4Traits] = useState<number | null>(null);
   const [requiredTraits, setRequiredTraits] = useState<RequiredTrait[]>([]);
-  const [requiredTroops, setRequiredTroops] = useState<number[]>([]);
+  const [requiredTroops, setRequiredTroopsState] = useState<number[]>([]);
+  const [bannedTroops, setBannedTroopsState] = useState<number[]>([]);
   const [resultsCount, setResultsCount] = useState<number | null>(null);
 
   function toggleTrait(traitId: number) {
@@ -63,18 +65,19 @@ export function FiltersProvider({ children }: { children: ReactNode }) {
     );
   }
 
-  function toggleTroop(troopId: number) {
-    setRequiredTroops((prev) =>
-      prev.includes(troopId)
-        ? prev.filter((id) => id !== troopId)
-        : [...prev, troopId],
-    );
+  function setRequiredTroops(troops: string[]) {
+    setRequiredTroopsState(troops.map(Number));
+  }
+
+  function setBannedTroops(troops: string[]) {
+    setBannedTroopsState(troops.map(Number));
   }
 
   function resetFilters() {
     setTeamSize(6);
     setRequiredTraits([]);
-    setRequiredTroops([]);
+    setRequiredTroopsState([]);
+    setBannedTroopsState([]);
     setMinActive2Traits(null);
     setMinActive4Traits(null);
   }
@@ -91,6 +94,7 @@ export function FiltersProvider({ children }: { children: ReactNode }) {
           teamSize,
           requiredTraits,
           requiredTroops,
+          bannedTroops,
           minActive2Traits,
           minActive4Traits,
         },
@@ -102,7 +106,8 @@ export function FiltersProvider({ children }: { children: ReactNode }) {
         setMinActive4Traits,
         toggleTrait,
         setTraitCount,
-        toggleTroop,
+        setRequiredTroops,
+        setBannedTroops,
         resetFilters,
         resetSorting,
         resultsCount,

@@ -62,17 +62,11 @@ export function TraitCheckbox({ trait }: { trait: Trait }) {
           </SelectTrigger>
           <SelectContent>
             {getTraitsActivation(trait.maxCount).map((tier) => (
-              <SelectItem
-                key={tier.value}
-                value={String(tier.value)}
-                className="w-full"
-              >
-                <div className="flex w-full items-center justify-between gap-2">
-                  <span>{tier.label}</span>
-                  <span className="text-muted-foreground/50">
-                    ({tier.value}/{trait.maxCount})
-                  </span>
-                </div>
+              <SelectItem key={tier.value} value={String(tier.value)}>
+                <span>{tier.label}</span>
+                <span className="text-muted-foreground/50">
+                  ({tier.value}/{trait.maxCount})
+                </span>
               </SelectItem>
             ))}
           </SelectContent>
