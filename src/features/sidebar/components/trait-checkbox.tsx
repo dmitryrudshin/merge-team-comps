@@ -60,7 +60,7 @@ export function TraitCheckbox({ trait }: { trait: Trait }) {
           <SelectTrigger className="h-full! border-none bg-transparent!">
             <SelectValue />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent className="p-1">
             {getTraitsActivation(trait.maxCount).map((tier) => (
               <SelectItem key={tier.value} value={String(tier.value)}>
                 <span>{tier.label}</span>
