@@ -1,5 +1,3 @@
-"use client";
-
 import { Copy, Swords } from "lucide-react";
 import { domToBlob } from "modern-screenshot";
 import { ReactNode } from "react";
@@ -65,7 +63,7 @@ export function ShareCombinationDialog({
         </TooltipTrigger>
         <TooltipContent>Share / copy</TooltipContent>
       </Tooltip>
-      <DialogContent className="w-[calc(100%-2rem)] rounded-lg">
+      <DialogContent className="mx-auto w-[calc(100%-2rem)] rounded-lg">
         <DialogHeader>
           <DialogTitle>Share Combination</DialogTitle>
           <DialogDescription>
@@ -77,7 +75,7 @@ export function ShareCombinationDialog({
           id="capture-combination-image"
           className="bg-background flex flex-col gap-4 p-6"
         >
-          <div className="bg-card flex flex-row items-center gap-2 rounded-lg border p-2">
+          <div className="bg-card grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 rounded-lg border p-2">
             <div className="bg-primary flex aspect-square size-8 items-center justify-center rounded-lg">
               <Swords className="size-4" />
             </div>
@@ -85,7 +83,7 @@ export function ShareCombinationDialog({
               <span className="truncate text-sm font-semibold">
                 Merge Team Comps
               </span>
-              <span className="truncate text-xs font-medium">
+              <span className="truncate text-[0.5rem] font-medium">
                 {window.location.hostname}
               </span>
             </div>
