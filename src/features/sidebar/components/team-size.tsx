@@ -42,7 +42,7 @@ function RadioOption({
 }) {
   return (
     <div>
-      <RadioGroupItem value={value} id={id} className="peer sr-only absolute" />
+      <RadioGroupItem value={value} id={id} className="peer sr-only!" />
       <Label
         htmlFor={id}
         className={cn(

@@ -39,7 +39,7 @@ export function TraitCheckbox({ trait }: { trait: Trait }) {
       <Checkbox
         checked={isChecked}
         onCheckedChange={() => toggleTrait(trait.id)}
-        className="peer sr-only absolute"
+        className="sr-only!"
       />
       <div className="flex w-full flex-row items-center gap-2 p-2">
         <Image
