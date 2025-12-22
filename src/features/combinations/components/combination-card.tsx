@@ -6,7 +6,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ImageBadge } from "@/components/ui/image-badge";
 import { CombinationWithRelations } from "@/types";
-import { getTraitActivation } from "@/utils/getTraitsActivation";
 
 import { ShareCombinationDialog } from "./share-combination-dialog";
 import { TraitItem } from "./trait-item";

@@ -43,13 +43,15 @@ export function TroopFilters({ troops }: { troops: TroopWithTraits[] }) {
               overflowBehavior="cutoff"
             />
           </MultiSelectTrigger>
-          <MultiSelectContent>
+          <MultiSelectContent search={false}>
             <MultiSelectGroup>
-              {requiredOptions.map((option) => (
-                <MultiSelectItem key={option.value} value={option.value}>
-                  {option.label}
-                </MultiSelectItem>
-              ))}
+              {requiredOptions
+                .sort((a, b) => a.label.localeCompare(b.label))
+                .map((option) => (
+                  <MultiSelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </MultiSelectItem>
+                ))}
             </MultiSelectGroup>
           </MultiSelectContent>
         </MultiSelect>
@@ -66,13 +68,15 @@ export function TroopFilters({ troops }: { troops: TroopWithTraits[] }) {
               overflowBehavior="cutoff"
             />
           </MultiSelectTrigger>
-          <MultiSelectContent>
+          <MultiSelectContent search={false}>
             <MultiSelectGroup>
-              {bannedOptions.map((option) => (
-                <MultiSelectItem key={option.value} value={option.value}>
-                  {option.label}
-                </MultiSelectItem>
-              ))}
+              {bannedOptions
+                .sort((a, b) => a.label.localeCompare(b.label))
+                .map((option) => (
+                  <MultiSelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </MultiSelectItem>
+                ))}
             </MultiSelectGroup>
           </MultiSelectContent>
         </MultiSelect>
