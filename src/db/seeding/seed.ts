@@ -78,13 +78,13 @@ async function seedTraits(inputTraits: InputTrait[]) {
 
   const valuesToInsert = inputTraits.map((t) => {
     const colorImagePath = path.join(
-      process.cwd(),
-      "public/traits/color",
+      __dirname,
+      "images/traits/color",
       `${t.simplifiedName}.webp`,
     );
     const whiteImagePath = path.join(
-      process.cwd(),
-      "public/traits/white",
+      __dirname,
+      "images/traits/white",
       `${t.simplifiedName}.webp`,
     );
 
@@ -115,8 +115,8 @@ async function seedTroops(inputTroops: InputTroop[]) {
 
   const valuesToInsert = inputTroops.map((troop) => {
     const troopPath = path.join(
-      process.cwd(),
-      "public/troops",
+      __dirname,
+      "images/troops",
       `${troop.simplifiedName}.png`,
     );
 
