@@ -42,6 +42,17 @@ interface DbTroop {
   elixir: number;
 }
 
+function fileToBase64(filePath: string): string {
+  if (!fs.existsSync(filePath)) {
+    console.warn(`File not found: ${filePath}`);
+    return "";
+  }
+  const buffer = fs.readFileSync(filePath);
+  const extension = path.extname(filePath).replace(".", "");
+  const mimeType = extension === "webp" ? "image/webp" : "image/png";
+  return `data:${mimeType};base64,${buffer.toString("base64")}`;
+}
+
 function loadSeedingData(): InputData | null {
   try {
     const fileContent = fs.readFileSync(SEEDING_DATA_PATH, "utf8");
@@ -65,15 +76,30 @@ async function clearDatabase() {
 async function seedTraits(inputTraits: InputTrait[]) {
   console.log("Creating Traits...");
 
-  const valuesToInsert = inputTraits.map((t) => ({
-    name: t.name,
-    simplifiedName: t.simplifiedName,
-    maxCount: t.maxCount,
-    color: t.color,
-    description: t.description,
-    descriptionActive: t.active ?? null,
-    descriptionMaxed: t.maxed,
-  }));
+  const valuesToInsert = inputTraits.map((t) => {
+    const colorImagePath = path.join(
+      process.cwd(),
+      "public/traits/color",
+      `${t.simplifiedName}.webp`,
+    );
+    const whiteImagePath = path.join(
+      process.cwd(),
+      "public/traits/white",
+      `${t.simplifiedName}.webp`,
+    );
+
+    return {
+      name: t.name,
+      simplifiedName: t.simplifiedName,
+      maxCount: t.maxCount,
+      color: t.color,
+      description: t.description,
+      descriptionActive: t.active ?? null,
+      descriptionMaxed: t.maxed,
+      imageUrl: fileToBase64(colorImagePath),
+      whiteImageUrl: fileToBase64(whiteImagePath),
+    };
+  });
 
   const created = await db
     .insert(schema.traits)
@@ -87,12 +113,21 @@ async function seedTraits(inputTraits: InputTrait[]) {
 async function seedTroops(inputTroops: InputTroop[]) {
   console.log("Creating Troops...");
 
-  const valuesToInsert = inputTroops.map((troop) => ({
-    name: troop.name,
-    simplifiedName: troop.simplifiedName,
-    description: troop.description,
-    elixir: troop.elixir,
-  }));
+  const valuesToInsert = inputTroops.map((troop) => {
+    const troopPath = path.join(
+      process.cwd(),
+      "public/troops",
+      `${troop.simplifiedName}.png`,
+    );
+
+    return {
+      name: troop.name,
+      simplifiedName: troop.simplifiedName,
+      description: troop.description,
+      elixir: troop.elixir,
+      imageUrl: fileToBase64(troopPath),
+    };
+  });
 
   const created = await db
     .insert(schema.troops)

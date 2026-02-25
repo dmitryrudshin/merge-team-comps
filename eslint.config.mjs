@@ -16,6 +16,7 @@ const eslintConfig = defineConfig([
   {
     rules: {
       curly: ["error"],
+      "func-style": ["error", "declaration"],
       "no-console": ["warn"],
       "no-restricted-imports": [
         "error",

@@ -3,10 +3,7 @@ import { Geist, Geist_Mono, Inter } from "next/font/google";
 import Script from "next/script";
 import { Toaster } from "sonner";
 
-import { Header } from "@/components/header";
-import { SidebarInset } from "@/components/ui/sidebar";
 import { env } from "@/config/env";
-import { AppSidebar } from "@/features/sidebar";
 import { Providers } from "@/providers/providers";
 
 import "./globals.css";
@@ -38,7 +35,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className={inter.variable}>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} bg-sidebar flex h-screen antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} bg-background antialiased`}
       >
         <Script
           defer
@@ -46,11 +43,7 @@ export default function RootLayout({
           data-website-id={env.NEXT_PUBLIC_ANALYTICS_WEBSITE_ID}
         />
         <Providers>
-          <AppSidebar />
-          <SidebarInset>
-            <Header />
-            {children}
-          </SidebarInset>
+          {children}
           <Toaster />
         </Providers>
       </body>

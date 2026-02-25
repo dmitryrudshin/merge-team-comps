@@ -32,7 +32,7 @@ export function TroopInfoCard({
             {troop.traits?.map((trait) => (
               <ImageBadge
                 key={trait.name}
-                src={`/traits/color/${trait.simplifiedName}.webp`}
+                src={trait.imageUrl}
                 alt={trait.name}
                 text={trait.name}
               />

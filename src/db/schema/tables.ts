@@ -20,6 +20,9 @@ export const traits = pgTable("traits", {
 
   maxCount: integer("max_count").notNull(),
   color: text().notNull(),
+
+  imageUrl: text("image_url").notNull(),
+  whiteImageUrl: text("white_image_url").notNull(),
 });
 
 export const troops = pgTable("troops", {
@@ -31,6 +34,8 @@ export const troops = pgTable("troops", {
   description: text().notNull(),
 
   elixir: integer().notNull(),
+
+  imageUrl: text("image_url").notNull(),
 });
 
 export const combinations = pgTable(

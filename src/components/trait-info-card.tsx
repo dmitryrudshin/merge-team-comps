@@ -25,7 +25,7 @@ export function TraitInfoCard({
         <div className="flex flex-col gap-2">
           <div className="flex flex-row items-center gap-1">
             <Image
-              src={`/traits/color/${trait.simplifiedName}.webp`}
+              src={trait.imageUrl}
               width={64}
               height={64}
               alt={trait.name}

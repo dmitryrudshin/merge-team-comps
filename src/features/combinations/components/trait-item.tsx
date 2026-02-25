@@ -14,6 +14,8 @@ export function TraitItem({
     trait.maxCount,
   ).label;
 
+  const activeImageUrl = activation === "Maxed" ? trait.whiteImageUrl : trait.imageUrl;
+
   return (
     <TraitInfoCard trait={trait} asChild>
       <div className="flex w-8 flex-col items-center border-none bg-transparent p-0">
@@ -25,18 +27,22 @@ export function TraitItem({
             backgroundColor: activation === "Maxed" ? `${trait.color}` : "",
           }}
         >
-          <Image
-            src={`/traits/${activation === "Maxed" ? "white" : "color"}/${trait.simplifiedName}.webp`}
-            width={64}
-            height={64}
-            alt={trait.name}
-            loading="lazy"
-            className={`w-6 ${activation === "Banned" || activation === "Inactive" ? "grayscale" : ""} ${
-              activation === "Maxed"
-                ? "drop-shadow-sm drop-shadow-black/50"
-                : ""
-            }`}
-          />
+          {activeImageUrl ? (
+            <Image
+              src={activeImageUrl}
+              width={64}
+              height={64}
+              alt={trait.name}
+              loading="lazy"
+              className={`w-6 ${activation === "Banned" || activation === "Inactive" ? "grayscale" : ""} ${
+                activation === "Maxed"
+                  ? "drop-shadow-sm drop-shadow-black/50"
+                  : ""
+              }`}
+            />
+          ) : (
+             <div className="size-6 bg-muted rounded-full" />
+          )}
         </div>
         <p
           className={`-mt-2 ml-8 rounded-full bg-black px-1.5 py-0.5 text-[0.6rem] font-bold ${

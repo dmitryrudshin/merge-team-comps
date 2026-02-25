@@ -20,10 +20,10 @@ import { Popover, PopoverContent, PopoverTrigger } from "./popover";
 
 const InfoCardMobileContext = createContext<boolean | undefined>(undefined);
 
-export const InfoCard = ({
+export function InfoCard({
   children,
   ...props
-}: HoverCardProps & PopoverProps) => {
+}: HoverCardProps & PopoverProps) {
   const isMobile = useIsMobile();
 
   return (
@@ -35,11 +35,11 @@ export const InfoCard = ({
       )}
     </InfoCardMobileContext.Provider>
   );
-};
+}
 
-export const InfoCardTrigger = (
+export function InfoCardTrigger(
   props: HoverCardTriggerProps & PopoverTriggerProps,
-) => {
+) {
   const isMobile = useContext(InfoCardMobileContext);
 
   const isMobileResolved = isMobile === undefined ? false : isMobile;
@@ -49,11 +49,11 @@ export const InfoCardTrigger = (
   ) : (
     <HoverCardTrigger {...props} />
   );
-};
+}
 
-export const InfoCardContent = (
+export function InfoCardContent(
   props: HoverCardContentProps & PopoverContentProps,
-) => {
+) {
   const isMobile = useContext(InfoCardMobileContext);
   const isMobileResolved = isMobile === undefined ? false : isMobile;
 
@@ -62,4 +62,4 @@ export const InfoCardContent = (
   ) : (
     <HoverCardContent className="m-1 shadow-md" {...props} />
   );
-};
+}

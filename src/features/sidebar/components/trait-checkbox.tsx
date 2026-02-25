@@ -43,7 +43,7 @@ export function TraitCheckbox({ trait }: { trait: Trait }) {
       />
       <div className="flex w-full flex-row items-center gap-2 p-2">
         <Image
-          src={`/traits/color/${trait.simplifiedName}.webp`}
+          src={trait.imageUrl}
           width={64}
           height={64}
           alt={trait.name}

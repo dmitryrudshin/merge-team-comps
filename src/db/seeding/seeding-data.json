@@ -84,4 +84,178 @@
       "maxCount": 4,
       "color": "#7ecbfb",
       "description": "Combat Start: Superstars' ability bar is partially filled. 50% chance to recast after casting their ability.",
-      "active": "1/3
+      "active": "1/3",
+      "maxed": "2/3"
+    },
+    {
+      "name": "Tank",
+      "simplifiedName": "tank",
+      "maxCount": 4,
+      "color": "#e5e642",
+      "description": "Tanks heal rapidly when below 50% HP",
+      "active": "+40% max HP",
+      "maxed": "+80% max HP"
+    },
+    {
+      "name": "Titan",
+      "simplifiedName": "titan",
+      "maxCount": 2,
+      "color": "#e0e756",
+      "description": "Titans gain special effects",
+      "maxed": "Giant and surrounding troops take less damage. Royal Giant and surrounding troops deal bonus damage."
+    },
+    {
+      "name": "Undead",
+      "simplifiedName": "undead",
+      "maxCount": 4,
+      "color": "#a5fbb7",
+      "description": "The enemy with the highest HP is cursed, and your Undead gain 30% bonus Damage when that enemy is defeated",
+      "active": "Curses 2 enemies, max HP cut by -25%",
+      "maxed": "Curses 3 enemies, max HP cut by -50%"
+    },
+    {
+      "name": "Warrior",
+      "simplifiedName": "warrior",
+      "maxCount": 4,
+      "color": "#f25762",
+      "description": "Warriors gain bonus damage and hit speed (8s after battle starts)",
+      "active": "+30% damage, +30% Hit Speed",
+      "maxed": "+60% damage, +60% Hit Speed"
+    }
+  ],
+  "troops": [
+    {
+      "name": "Goblins",
+      "simplifiedName": "goblins",
+      "elixir": 2,
+      "traits": ["goblin", "assassin"],
+      "description": "Goblin speed and melee skills eliminate the need for that pesky armor"
+    },
+    {
+      "name": "Barbarians",
+      "simplifiedName": "barbarians",
+      "elixir": 2,
+      "traits": ["warrior", "clan"],
+      "description": "An all-round melee attacker with a mean mustache"
+    },
+    {
+      "name": "Skeleton Dragons",
+      "simplifiedName": "skeleton_dragons",
+      "elixir": 2,
+      "traits": ["dragon", "undead"],
+      "description": "Splits to create a new Skeleton Dragon after every few attacks"
+    },
+    {
+      "name": "Wizard",
+      "simplifiedName": "wizard",
+      "elixir": 2,
+      "traits": ["fire", "hinder"],
+      "description": "Throws a Fireball at enemies in the area"
+    },
+    {
+      "name": "Dart Goblin",
+      "simplifiedName": "dart_goblin",
+      "elixir": 2,
+      "traits": ["goblin", "marksman"],
+      "description": "An unarmored ranged attacker who runs Fast, shoots Far, and chews gum"
+    },
+    {
+      "name": "Goblin Demolisher",
+      "simplifiedName": "goblin_demolisher",
+      "elixir": 3,
+      "traits": ["goblin", "warrior"],
+      "description": "An aggressive brawler who thrives in the thick of combat."
+    },
+    {
+      "name": "Royal Giant",
+      "simplifiedName": "royal_giant",
+      "elixir": 3,
+      "traits": ["titan", "marksman"],
+      "description": "A slow, tanky ranger whose crown is heavier than his cannon"
+    },
+    {
+      "name": "Giant",
+      "simplifiedName": "giant",
+      "elixir": 3,
+      "traits": ["titan", "marksman"],
+      "description": "A slow, tanky ranger whose crown is heavier than his cannon"
+    },
+    {
+      "name": "Musketeer",
+      "simplifiedName": "musketeer",
+      "elixir": 3,
+      "traits": ["noble", "marksman"],
+      "description": "A tanky gunner who pushes enemies back every few hits"
+    },
+    {
+      "name": "Valkyrie",
+      "simplifiedName": "valkyrie",
+      "elixir": 3,
+      "traits": ["tank", "clan"],
+      "description": "A melee master who channels her rage into area damage"
+    },
+    {
+      "name": "Baby Dragon",
+      "simplifiedName": "baby_dragon",
+      "elixir": 4,
+      "traits": ["dragon", "fire"],
+      "description": "Spits fireballs and provides a speed aura to his allies"
+    },
+    {
+      "name": "Prince",
+      "simplifiedName": "prince",
+      "elixir": 4,
+      "traits": ["noble", "warrior"],
+      "description": "Combat Start: Charges at the nearest target, dealing double damage and stunning them"
+    },
+    {
+      "name": "P.E.K.K.A.",
+      "simplifiedName": "pekka",
+      "elixir": 4,
+      "traits": ["ace", "superstar"],
+      "description": "A slow, but heavily armored melee Fighter. Nothing gets past her..."
+    },
+    {
+      "name": "Witch",
+      "simplifiedName": "witch",
+      "elixir": 4,
+      "traits": ["undead", "hinder"],
+      "description": "Summons Skeletons with a portion of her own stats to overwhelm the enemy."
+    },
+    {
+      "name": "Goblin Machine",
+      "simplifiedName": "goblin_machine",
+      "elixir": 4,
+      "traits": ["goblin", "superstar"],
+      "description": "Fires a rocket at the Farthest enemy after certain hits, dealing massive bonus damage"
+    },
+    {
+      "name": "Golden Knight",
+      "simplifiedName": "golden_knight",
+      "elixir": 5,
+      "traits": ["noble", "assassin"],
+      "description": "Dashes to the lowest HP enemy after defeating a target."
+    },
+    {
+      "name": "Skeleton King",
+      "simplifiedName": "skeleton_king",
+      "elixir": 5,
+      "traits": ["undead", "warrior"],
+      "description": "Deals damage in a cone and summons a Skeleton for every enemy he defeats"
+    },
+    {
+      "name": "Archer Queen",
+      "simplifiedName": "archer_queen",
+      "elixir": 5,
+      "traits": ["clan", "superstar"],
+      "description": "Fires multiple arrows and turns invisible when HP drops low."
+    },
+    {
+      "name": "Monk",
+      "simplifiedName": "monk",
+      "elixir": 5,
+      "traits": ["tank", "superstar"],
+      "description": "Creates a Shield that deflects damage and heals every few hits."
+    }
+  ]
+}

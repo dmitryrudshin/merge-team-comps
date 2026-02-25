@@ -54,13 +54,17 @@ function Troops({ combination }: { combination: CombinationWithRelations }) {
         return (
           <TroopInfoCard key={troop.simplifiedName} troop={troop} asChild>
             <div className="shrink basis-16">
-              <Image
-                src={`/troops/${troop.simplifiedName}.png`}
-                width={100}
-                height={150}
-                alt={troop.name}
-                className="h-auto w-full object-contain"
-              />
+              {troop.imageUrl ? (
+                <Image
+                  src={troop.imageUrl}
+                  width={100}
+                  height={150}
+                  alt={troop.name}
+                  className="h-auto w-full object-contain"
+                />
+              ) : (
+                <div>No Image</div>
+              )}
             </div>
           </TroopInfoCard>
         );

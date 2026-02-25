@@ -45,11 +45,11 @@ export async function getCombinations(options?: {
       conditions.push(eq(combinations.teamSize, options.filters.teamSize));
     }
 
-    const hasTraitQuantityInRange = (
+    function hasTraitQuantityInRange(
       requiredQuantity: number,
       minTraitCount: number,
       maxTraitCount?: number,
-    ) => {
+    ) {
       const whereConditions = [
         eq(traitsToCombinations.combinationId, combinations.id),
         gte(traitsToCombinations.traitCount, minTraitCount),
@@ -67,7 +67,7 @@ export async function getCombinations(options?: {
         .where(and(...whereConditions));
 
       return gte(traitCountSubquery, requiredQuantity);
-    };
+    }
 
     if (options.filters?.requiredTroops?.length) {
       options.filters.requiredTroops.forEach((troop) =>
@@ -219,6 +219,7 @@ export async function getCombinations(options?: {
         description: joinEntry.troop.description,
 
         elixir: joinEntry.troop.elixir,
+        imageUrl: joinEntry.troop.imageUrl,
         traits: joinEntry.troop.traitsToTroops.map((trait) => trait.trait),
       })),
 
@@ -234,6 +235,8 @@ export async function getCombinations(options?: {
 
         maxCount: joinEntry.trait.maxCount,
         color: joinEntry.trait.color,
+        imageUrl: joinEntry.trait.imageUrl,
+        whiteImageUrl: joinEntry.trait.whiteImageUrl,
 
         traitCount: joinEntry.traitCount,
       })),
