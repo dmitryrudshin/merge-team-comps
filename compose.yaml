@@ -4,39 +4,25 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        DATABASE_URL: postgresql://${DB_USER}:${DB_PASSWORD}@db:5432/${DB_NAME}
-        DB_HOST: db
-        DB_USER: ${DB_USER}
-        DB_PASSWORD: ${DB_PASSWORD}
-        DB_NAME: ${DB_NAME}
-        DB_PORT: 5432
-        NEXT_PUBLIC_ANALYTICS_SCRIPT_SRC: ${NEXT_PUBLIC_ANALYTICS_SCRIPT_SRC}
-        NEXT_PUBLIC_ANALYTICS_WEBSITE_ID: ${NEXT_PUBLIC_ANALYTICS_WEBSITE_ID}
-    container_name: web-merge-team-comps
+        - NEXT_PUBLIC_ANALYTICS_SCRIPT_SRC=${NEXT_PUBLIC_ANALYTICS_SCRIPT_SRC}
+        - NEXT_PUBLIC_ANALYTICS_WEBSITE_ID=${NEXT_PUBLIC_ANALYTICS_WEBSITE_ID}
     environment:
-      - DATABASE_URL=postgresql://${DB_USER}:${DB_PASSWORD}@db:5432/${DB_NAME}
+      - DATABASE_URL=${DATABASE_URL}
       - DB_HOST=db
-      - DB_USER=${DB_USER}
-      - DB_PASSWORD=${DB_PASSWORD}
-      - DB_NAME=${DB_NAME}
-      - DB_PORT=5432
       - NEXT_PUBLIC_ANALYTICS_SCRIPT_SRC=${NEXT_PUBLIC_ANALYTICS_SCRIPT_SRC}
       - NEXT_PUBLIC_ANALYTICS_WEBSITE_ID=${NEXT_PUBLIC_ANALYTICS_WEBSITE_ID}
-    ports:
-      - "1234:3000"
     depends_on:
       - db
     restart: unless-stopped
 
   db:
     image: postgres:16.2
-    container_name: db-merge-team-comps
     environment:
-      - POSTGRES_PASSWORD=${DB_PASSWORD}
-      - POSTGRES_USER=${DB_USER}
-      - POSTGRES_DB=${DB_NAME}
+      - POSTGRES_PASSWORD=password123
+      - POSTGRES_USER=admin
+      - POSTGRES_DB=admin
     ports:
-      - "${DB_PORT}:5432"
+      - 127.0.0.1:5432:5432
     volumes:
       - postgres-data:/var/lib/postgresql/data
     restart: unless-stopped

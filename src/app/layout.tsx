@@ -32,16 +32,21 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const ANALYTICS_SCRIPT_SRC = env.NEXT_PUBLIC_ANALYTICS_SCRIPT_SRC;
+  const ANALYTICS_WEBSITE_ID = env.NEXT_PUBLIC_ANALYTICS_WEBSITE_ID;
+
   return (
     <html lang="en" suppressHydrationWarning className={inter.variable}>
       <body
         className={`${geistSans.variable} ${geistMono.variable} bg-background antialiased`}
       >
-        <Script
-          defer
-          src={env.NEXT_PUBLIC_ANALYTICS_SCRIPT_SRC}
-          data-website-id={env.NEXT_PUBLIC_ANALYTICS_WEBSITE_ID}
-        />
+        {ANALYTICS_SCRIPT_SRC && ANALYTICS_WEBSITE_ID && (
+          <Script
+            defer
+            src={ANALYTICS_SCRIPT_SRC}
+            data-website-id={ANALYTICS_WEBSITE_ID}
+          />
+        )}
         <Providers>
           {children}
           <Toaster />
