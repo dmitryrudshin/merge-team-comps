@@ -5,7 +5,11 @@ export default async function AdminPage() {
   const isAuth = await isAuthenticated();
 
   if (!isAuth) {
-    return <AdminLoginForm />;
+    return (
+      <div className="flex-1 overflow-y-auto">
+        <AdminLoginForm />
+      </div>
+    );
   }
 
   const troops = await getTroops();

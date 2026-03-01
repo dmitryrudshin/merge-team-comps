@@ -1,5 +1,5 @@
-import { Header } from "@/components/header";
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { ContentHeader } from "@/components/content-header";
+import { SidebarInset } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/features/sidebar";
 
 export default function MainLayout({
@@ -8,12 +8,12 @@ export default function MainLayout({
   children: React.ReactNode;
 }) {
   return (
-    <SidebarProvider>
+    <div className="flex flex-1 overflow-hidden">
       <AppSidebar />
       <SidebarInset>
-        <Header />
+        <ContentHeader />
         {children}
       </SidebarInset>
-    </SidebarProvider>
+    </div>
   );
 }

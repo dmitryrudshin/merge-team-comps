@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Inter } from "next/font/google";
 import Script from "next/script";
 import { Toaster } from "sonner";
 
+import { Navbar } from "@/components/navbar";
 import { env } from "@/config/env";
 import { Providers } from "@/providers/providers";
 
@@ -48,7 +49,10 @@ export default function RootLayout({
           />
         )}
         <Providers>
-          {children}
+          <div className="flex h-svh w-full flex-col">
+            <Navbar />
+            {children}
+          </div>
           <Toaster />
         </Providers>
       </body>

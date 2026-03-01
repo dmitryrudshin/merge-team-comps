@@ -1,5 +1,3 @@
-import { Swords } from "lucide-react";
-
 import {
   Sidebar,
   SidebarContent,
@@ -24,19 +22,7 @@ export async function AppSidebar() {
 
   return (
     <Sidebar variant="inset">
-      <SidebarHeader className="p-0 pb-2">
-        <div className="bg-card flex flex-row items-center gap-2 rounded-lg p-2">
-          <div className="bg-primary flex aspect-square size-8 items-center justify-center rounded-lg">
-            <Swords className="size-4" />
-          </div>
-          <div className="flex flex-col">
-            <span className="truncate text-sm font-semibold">
-              Merge Team Comps
-            </span>
-            <span className="truncate text-xs font-medium">Database</span>
-          </div>
-        </div>
-      </SidebarHeader>
+      <SidebarHeader className="bg-transparent p-0 pb-2"></SidebarHeader>
       <SidebarContent className="space-y-1">
         <SidebarBox label="Sort by">
           <Sorting />
