@@ -9,7 +9,11 @@ import {
   troopsToCombinations,
 } from "@/db/schema/tables";
 
-export async function regenerateCombinations() {
+import { checkAuth } from "./auth";
+
+export async function generateCombinations() {
+  await checkAuth();
+
   const COMBINATION_SIZES = [5, 6, 7];
 
   await db.delete(traitsToCombinations);

@@ -11,6 +11,7 @@ import {
   traitsToTroops,
   troopsToCombinations,
 } from "@/db/schema/tables";
+import { checkAuth } from "./auth";
 
 export async function createTrait(data: {
   name: string;
@@ -23,6 +24,8 @@ export async function createTrait(data: {
   imageUrl: string;
   whiteImageUrl: string;
 }) {
+  await checkAuth();
+
   const [newTrait] = await db
     .insert(traits)
     .values({
@@ -57,6 +60,8 @@ export async function updateTrait(
     whiteImageUrl?: string | null;
   },
 ) {
+  await checkAuth();
+
   await db
     .update(traits)
     .set({
@@ -77,6 +82,8 @@ export async function updateTrait(
 }
 
 export async function deleteTrait(id: number) {
+  await checkAuth();
+
   const combinationsToDelete = await db
     .select({ id: traitsToCombinations.combinationId })
     .from(traitsToCombinations)

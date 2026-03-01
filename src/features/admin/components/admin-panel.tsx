@@ -1,6 +1,7 @@
 "use client";
 
-import { Plus } from "lucide-react";
+import { LogOut, Plus } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -8,7 +9,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Trait, TroopWithTraits } from "@/types";
 
-import { regenerateCombinations } from "../api/combinations";
+import { logout } from "../api/auth";
+import { generateCombinations } from "../api/combinations";
 import { deleteTrait } from "../api/traits";
 import { deleteTroop } from "../api/troops";
 import { DeleteButton } from "./delete-button";
@@ -22,32 +24,41 @@ export function AdminPanel({
   initialTroops: TroopWithTraits[];
   initialTraits: Trait[];
 }) {
-  const [isRegenerating, setIsRegenerating] = useState(false);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const router = useRouter();
 
-  async function handleRegenerateCombinations() {
-    setIsRegenerating(true);
-    toast.info("Regenerating combinations... This may take a while.", {
+  async function handleGenerateCombinations() {
+    setIsGenerating(true);
+    toast.info("Generating combinations... This may take a while.", {
       duration: 10000,
     });
     try {
-      await regenerateCombinations();
-      toast.success("Combinations regenerated successfully!");
+      await generateCombinations();
+      toast.success("Combinations generated successfully!");
     } catch {
-      toast.error("Failed to regenerate combinations.");
+      toast.error("Failed to generate combinations.");
     } finally {
-      setIsRegenerating(false);
+      setIsGenerating(false);
     }
+  }
+
+  async function handleLogout() {
+    await logout();
+    router.refresh();
   }
 
   return (
     <div className="flex flex-col gap-8">
       <div className="flex items-center justify-between">
         <Button
-          onClick={handleRegenerateCombinations}
-          disabled={isRegenerating}
+          onClick={handleGenerateCombinations}
+          disabled={isGenerating}
           variant="destructive"
         >
-          {isRegenerating ? "Regenerating..." : "Run Combinations Generation"}
+          {isGenerating ? "Generating..." : "Run Combinations Generation"}
+        </Button>
+        <Button onClick={handleLogout} variant="outline" size="icon">
+          <LogOut className="h-4 w-4" />
         </Button>
       </div>
 
