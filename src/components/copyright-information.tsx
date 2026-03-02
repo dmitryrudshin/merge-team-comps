@@ -1,8 +1,10 @@
 "use client";
 
 import { Info } from "lucide-react";
+import Link from "next/link";
 import { ReactNode, useEffect, useState } from "react";
 
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -56,16 +58,21 @@ export function CopyrightInformation({ children }: { children: ReactNode }) {
         <div className="flex flex-col gap-4 text-justify">
           <p>
             {
-              "This material is unofficial and is not endorsed by Supercell. For more information see Supercell's Fan Content Policy: www.supercell.com/fan-content-policy."
+              "This material is unofficial and is not endorsed by Supercell. For more information see Supercell's Fan Content Policy:"
             }
+            <Button variant="link" className="p-0" asChild>
+              <Link href="https://www.supercell.com/fan-content-policy">
+                {"www.supercell.com/fan-content-policy"}
+              </Link>
+            </Button>
           </p>
-          <div className="text-muted-foreground bg-card flex items-start gap-2 rounded-md p-2">
-            <Info className="size-3 shrink-0 translate-y-0.5" />
-            <p className="text-xs">
+          <Alert>
+            <Info />
+            <AlertDescription>
               This information can be accessed at any time by selecting the info
               icon.
-            </p>
-          </div>
+            </AlertDescription>
+          </Alert>
         </div>
         <DialogFooter className="mt-6">
           <DialogTrigger asChild>
