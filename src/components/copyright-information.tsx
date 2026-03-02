@@ -55,7 +55,7 @@ export function CopyrightInformation({ children }: { children: ReactNode }) {
             }
           </DialogDescription>
         </DialogHeader>
-        <div className="flex flex-col gap-4 text-justify">
+        <div className="flex flex-col gap-4">
           <p>
             {
               "This material is unofficial and is not endorsed by Supercell. For more information see Supercell's Fan Content Policy:"
