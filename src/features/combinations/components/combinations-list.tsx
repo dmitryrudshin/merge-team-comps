@@ -114,9 +114,7 @@ export function CombinationList() {
         </div>
       ) : (
         <>
-          <div className="absolute top-0 right-0 left-0 z-10">
-            <SidebarNav />
-          </div>
+          <SidebarNav />
           <VList className="h-full w-full px-2 pt-2">
             {isMobile && <div className="h-14 w-full shrink-0" />}
             {combinations.map((combination) => (

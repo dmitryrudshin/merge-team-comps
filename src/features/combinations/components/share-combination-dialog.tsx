@@ -1,4 +1,4 @@
-import { Copy, Swords } from "lucide-react";
+import { Copy, Download, Swords } from "lucide-react";
 import { domToBlob } from "modern-screenshot";
 import { ReactNode } from "react";
 import { toast } from "sonner";
@@ -29,7 +29,79 @@ export function ShareCombinationDialog({
   combination: CombinationWithRelations;
   children: ReactNode;
 }) {
-  async function copyDivToClipboard(elementId: string) {
+  async function copyImage(elementId: string) {
+    try {
+      const blob = await getShareImage(elementId);
+
+      if (blob) {
+        await navigator.clipboard.write([
+          new ClipboardItem({ "image/png": blob }),
+        ]);
+        toast.success("Image copied to clipboard successfully!");
+      } else {
+        toast.error("Failed to copy image to clipboard.");
+      }
+    } catch {
+      toast.error("Failed to copy image to clipboard.");
+    }
+  }
+
+  async function saveImage(elementId: string, combinationId: number) {
+    try {
+      const blob = await getShareImage(elementId);
+
+      if (!blob) {
+        toast.error("Failed to generate image.");
+        return;
+      }
+
+      const defaultFilename = `merge-team-comps-id-${combinationId}.png`;
+
+      if ("showSaveFilePicker" in window) {
+        try {
+          const fileHandle = await window.showSaveFilePicker({
+            suggestedName: defaultFilename,
+            types: [
+              {
+                description: "PNG Image",
+                accept: { "image/png": [".png"] },
+              },
+            ],
+          });
+
+          const writableStream = await fileHandle.createWritable();
+          await writableStream.write(blob);
+          await writableStream.close();
+
+          toast.success("Image saved successfully!");
+          return;
+        } catch (error) {
+          if ((error as Error).name === "AbortError") {
+            return;
+          }
+
+          toast.error("Failed to save image.");
+        }
+      }
+
+      const blobUrl = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = blobUrl;
+      link.download = defaultFilename;
+
+      document.body.appendChild(link);
+      link.click();
+
+      document.body.removeChild(link);
+      URL.revokeObjectURL(blobUrl);
+
+      toast.success("Image downloaded successfully!");
+    } catch {
+      toast.error("An error occurred while saving the image.");
+    }
+  }
+
+  async function getShareImage(elementId: string) {
     const element = document.getElementById(elementId);
 
     if (!element) {
@@ -42,16 +114,10 @@ export function ShareCombinationDialog({
         features: {},
       });
 
-      if (blob) {
-        await navigator.clipboard.write([
-          new ClipboardItem({ "image/png": blob }),
-        ]);
-        toast.success("Image copied to clipboard successfully!");
-      } else {
-        toast.error("Failed to copy image to clipboard.");
-      }
+      return blob;
     } catch {
-      toast.error("Failed to copy image to clipboard.");
+      toast.error("Failed to create image.");
+      return;
     }
   }
 
@@ -67,29 +133,31 @@ export function ShareCombinationDialog({
         <DialogHeader>
           <DialogTitle>Share Comp</DialogTitle>
           <DialogDescription>
-            Click button below to copy image to your clipboard!
+            Choose how you want to share selected comp.
           </DialogDescription>
         </DialogHeader>
 
-        <div
-          id="capture-combination-image"
-          className="bg-background flex flex-col gap-4 p-6"
-        >
-          <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2">
-            <div className="bg-primary flex aspect-square size-8 items-center justify-center rounded-lg">
-              <Swords className="size-4" />
+        <div className="border-2 border-dashed">
+          <div
+            id="capture-combination-image"
+            className="bg-background flex flex-col gap-4 p-6"
+          >
+            <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2">
+              <div className="bg-primary flex aspect-square size-8 items-center justify-center rounded-lg">
+                <Swords className="size-4" />
+              </div>
+              <div className="flex flex-col">
+                <span className="truncate text-sm font-semibold tracking-tighter">
+                  Merge Team Comps
+                </span>
+                <span className="truncate text-[0.5rem] font-medium">
+                  {window.location.hostname}
+                </span>
+              </div>
             </div>
-            <div className="flex flex-col">
-              <span className="truncate text-sm font-semibold tracking-tighter">
-                Merge Team Comps
-              </span>
-              <span className="truncate text-[0.5rem] font-medium">
-                {window.location.hostname}
-              </span>
+            <div style={{ zoom: 0.6 }}>
+              <CombinationCard combination={combination} hideShareButton />
             </div>
-          </div>
-          <div style={{ zoom: 0.6 }}>
-            <CombinationCard combination={combination} hideShareButton />
           </div>
         </div>
 
@@ -101,11 +169,22 @@ export function ShareCombinationDialog({
           </DialogTrigger>
           <DialogTrigger asChild>
             <Button
-              onClick={() => copyDivToClipboard("capture-combination-image")}
+              onClick={() => copyImage("capture-combination-image")}
               autoFocus
             >
               <Copy className="size-3" />
               Copy to clipboard
+            </Button>
+          </DialogTrigger>
+          <DialogTrigger asChild>
+            <Button
+              onClick={() =>
+                saveImage("capture-combination-image", combination.id)
+              }
+              autoFocus
+            >
+              <Download className="size-3" />
+              Save to device
             </Button>
           </DialogTrigger>
         </DialogFooter>
