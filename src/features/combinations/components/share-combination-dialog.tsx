@@ -75,12 +75,12 @@ export function ShareCombinationDialog({
           id="capture-combination-image"
           className="bg-background flex flex-col gap-4 p-6"
         >
-          <div className="bg-card grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 rounded-lg border p-2">
+          <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2">
             <div className="bg-primary flex aspect-square size-8 items-center justify-center rounded-lg">
               <Swords className="size-4" />
             </div>
             <div className="flex flex-col">
-              <span className="truncate text-sm font-semibold">
+              <span className="truncate text-sm font-semibold tracking-tighter">
                 Merge Team Comps
               </span>
               <span className="truncate text-[0.5rem] font-medium">
@@ -88,7 +88,9 @@ export function ShareCombinationDialog({
               </span>
             </div>
           </div>
-          <CombinationCard combination={combination} hideShareButton />
+          <div style={{ zoom: 0.6 }}>
+            <CombinationCard combination={combination} hideShareButton />
+          </div>
         </div>
 
         <DialogFooter>
