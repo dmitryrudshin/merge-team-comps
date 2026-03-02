@@ -13,10 +13,8 @@ export function SidebarNav() {
   return (
     <div
       className={cn(
-        "flex flex-row items-center gap-1 rounded-lg backdrop-blur-sm",
-        isMobile
-          ? "bg-background/75 w-full border p-1"
-          : "bg-background/50 w-min",
+        "bg-background/80 flex flex-row items-center gap-2 backdrop-blur-sm",
+        isMobile ? "w-full border-b p-2" : "m-2 w-min rounded-lg",
       )}
     >
       <SidebarTrigger size="icon" />

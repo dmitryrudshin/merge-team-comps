@@ -65,7 +65,7 @@ export function ShareCombinationDialog({
       </Tooltip>
       <DialogContent className="mx-auto w-[calc(100%-2rem)] rounded-lg">
         <DialogHeader>
-          <DialogTitle>Share Combination</DialogTitle>
+          <DialogTitle>Share Comp</DialogTitle>
           <DialogDescription>
             Click button below to copy image to your clipboard!
           </DialogDescription>

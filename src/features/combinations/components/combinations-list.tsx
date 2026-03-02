@@ -114,7 +114,7 @@ export function CombinationList() {
         </div>
       ) : (
         <>
-          <div className="absolute top-0 right-0 left-0 z-10 p-2">
+          <div className="absolute top-0 right-0 left-0 z-10">
             <SidebarNav />
           </div>
           <VList className="h-full w-full px-2 pt-2">

@@ -9,7 +9,7 @@ import { Button } from "./ui/button";
 
 export function Navbar() {
   return (
-    <nav className="bg-muted/25 sticky top-0 flex w-full items-center gap-2 border-b px-2 py-4 backdrop-blur-sm">
+    <nav className="bg-background/80 sticky top-0 flex w-full items-center gap-2 border-b px-2 py-4 backdrop-blur-sm">
       <Link
         href="/"
         className="flex items-center gap-2 font-semibold tracking-tighter"

@@ -47,6 +47,7 @@ export function CombinationCard({
     </div>
   );
 }
+
 function Troops({ combination }: { combination: CombinationWithRelations }) {
   return (
     <div className="flex w-full flex-row justify-center gap-1">
