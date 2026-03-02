@@ -1,12 +1,14 @@
-// TODO: refactor 😭
 /* eslint-disable no-console */
+// TODO: refactor 😭
 import fs from "fs";
 import path from "path";
+
+import { generateAndSaveCombinations } from "@/features/combinations";
+import { Troop } from "@/types";
 
 import { db, schema } from "..";
 
 const SEEDING_DATA_PATH = path.resolve(__dirname, "./seeding-data.json");
-const COMBINATION_SIZES = [5, 6, 7];
 
 interface InputTrait {
   name: string;
@@ -34,12 +36,6 @@ interface InputData {
 interface DbTrait {
   id: number;
   name: string;
-}
-
-interface DbTroop {
-  id: number;
-  name: string;
-  elixir: number;
 }
 
 function fileToBase64(filePath: string): string {
@@ -138,7 +134,7 @@ async function seedTroops(inputTroops: InputTroop[]) {
   return created;
 }
 
-function createIdMap(entities: DbTroop[] | DbTrait[]): Record<string, number> {
+function createIdMap(entities: Troop[] | DbTrait[]): Record<string, number> {
   return entities.reduce(
     (acc, entity) => {
       acc[entity.name] = entity.id;
@@ -163,7 +159,7 @@ async function assignTraitsWithCorrectMapping(
     {} as Record<string, number>,
   );
 
-  const troopMap = createIdMap(dbTroops);
+  const troopMap = createIdMap(dbTroops as Troop[]);
   const traitToTroopRows: { traitId: number; troopId: number }[] = [];
 
   for (const troop of inputTroops) {
@@ -197,99 +193,12 @@ async function assignTraitsWithCorrectMapping(
 }
 
 async function seedCombinations(
-  dbTroops: DbTroop[],
+  dbTroops: Troop[],
   troopToTraitMap: Record<number, number[]>,
 ) {
-  function getArrayCombinations<T>(array: T[], n: number): T[][] {
-    if (n === 0) {
-      return [[]];
-    }
-    if (array.length === 0) {
-      return [];
-    }
-    const [first, ...rest] = array;
-    const withFirst = getArrayCombinations(rest, n - 1).map((combination) => [
-      first,
-      ...combination,
-    ]);
-    const withoutFirst = getArrayCombinations(rest, n);
-    return [...withFirst, ...withoutFirst];
-  }
-
-  for (const size of COMBINATION_SIZES) {
-    console.log(`\n--- Generating Combinations (Size: ${size}) ---`);
-
-    const currentCombinations = getArrayCombinations(dbTroops, size);
-
-    console.log(
-      `Generated ${currentCombinations.length} combinations of size ${size}. Inserting...`,
-    );
-
-    const BATCH_SIZE = 1000;
-
-    for (let i = 0; i < currentCombinations.length; i += BATCH_SIZE) {
-      const chunk = currentCombinations.slice(i, i + BATCH_SIZE);
-      const combinationValues = chunk.map((combo) => {
-        const avgElixir =
-          combo.reduce((acc, troop) => acc + troop.elixir, 0) / size;
-
-        return {
-          elixir: avgElixir.toFixed(2),
-          teamSize: size,
-        };
-      });
-
-      const insertedCombinations = await db
-        .insert(schema.combinations)
-        .values(combinationValues)
-        .returning({ id: schema.combinations.id });
-
-      const troopLinksToInsert: { combinationId: number; troopId: number }[] =
-        [];
-      const traitLinksToInsert: {
-        combinationId: number;
-        traitId: number;
-        traitCount: number;
-      }[] = [];
-
-      insertedCombinations.forEach((insertedRow, index) => {
-        const combinationId = insertedRow.id;
-        const originalTroops = chunk[index];
-
-        originalTroops.forEach((troop) => {
-          troopLinksToInsert.push({
-            combinationId,
-            troopId: troop.id,
-          });
-        });
-
-        const traitCounts = new Map<number, number>();
-        originalTroops.forEach((troop) => {
-          const traits = troopToTraitMap[troop.id] || [];
-          traits.forEach((tId) => {
-            traitCounts.set(tId, (traitCounts.get(tId) || 0) + 1);
-          });
-        });
-
-        traitCounts.forEach((count, traitId) => {
-          traitLinksToInsert.push({
-            combinationId,
-            traitId,
-            traitCount: count,
-          });
-        });
-      });
-
-      if (troopLinksToInsert.length > 0) {
-        await db.insert(schema.troopsToCombinations).values(troopLinksToInsert);
-      }
-
-      if (traitLinksToInsert.length > 0) {
-        await db.insert(schema.traitsToCombinations).values(traitLinksToInsert);
-      }
-    }
-    console.log(`Finished inserting size ${size}.`);
-  }
+  console.log("\n--- Generating Combinations ---");
+  await generateAndSaveCombinations(dbTroops, troopToTraitMap);
+  console.log("Finished inserting combinations.");
 }
 
 async function main() {

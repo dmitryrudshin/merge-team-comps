@@ -3,6 +3,7 @@
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { useFilters } from "@/hooks/use-filters";
+import { COMBINATION_SIZES } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 export function TeamSize() {
@@ -14,17 +15,25 @@ export function TeamSize() {
       onValueChange={(value) => setTeamSize(Number(value))}
       className="flex flex-row items-center justify-center gap-0 transition-all"
     >
-      <RadioOption value="5" id="size-5" className="rounded-l-md border-r-0">
-        5
-      </RadioOption>
+      {COMBINATION_SIZES.map((size, index) => {
+        const isFirst = index === 0;
+        const isLast = index === COMBINATION_SIZES.length - 1;
 
-      <RadioOption value="6" id="size-6" className="border-r-0">
-        6
-      </RadioOption>
-
-      <RadioOption value="7" id="size-7" className="rounded-r-md">
-        7
-      </RadioOption>
+        return (
+          <RadioOption
+            key={size}
+            value={size.toString()}
+            id={`size-${size}`}
+            className={cn(
+              !isLast && "border-r-0",
+              isFirst && "rounded-l-md",
+              isLast && "rounded-r-md",
+            )}
+          >
+            {size}
+          </RadioOption>
+        );
+      })}
     </RadioGroup>
   );
 }
