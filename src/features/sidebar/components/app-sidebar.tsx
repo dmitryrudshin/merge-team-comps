@@ -7,6 +7,7 @@ import { Trait, TroopWithTraits } from "@/types";
 
 import { getTraits } from "../api/traits";
 import { getTroops } from "../api/troops";
+import { BonusTraits } from "./bonus-traits";
 import { ResetFilters } from "./reset-filters";
 import { SidebarBox } from "./sidebar-box";
 import { Sorting } from "./sorting-selects";
@@ -30,6 +31,9 @@ export async function AppSidebar() {
         </SidebarBox>
         <SidebarBox label="Min. trait counts">
           <TraitCounts />
+        </SidebarBox>
+        <SidebarBox label="Bonus traits">
+          <BonusTraits traits={traits} />
         </SidebarBox>
         <SidebarBox label="Traits" defaultOpen>
           {traits.map((trait) => (

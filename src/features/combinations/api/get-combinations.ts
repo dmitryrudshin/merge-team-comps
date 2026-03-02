@@ -1,3 +1,4 @@
+//TODO: cleanup
 "use server";
 
 import {
@@ -12,12 +13,14 @@ import {
   inArray,
   lte,
   notExists,
+  sql,
 } from "drizzle-orm";
 import { PgColumn } from "drizzle-orm/pg-core";
 
 import { db } from "@/db";
 import {
   combinations,
+  traits,
   traitsToCombinations,
   troopsToCombinations,
 } from "@/db/schema/tables";
@@ -40,31 +43,35 @@ export async function getCombinations(options?: {
       return undefined;
     }
     const conditions: SQL[] = [];
+    const bonusTraits = options.filters?.bonusTraits || [];
 
-    if (options?.filters?.teamSize) {
+    if (options.filters?.teamSize) {
       conditions.push(eq(combinations.teamSize, options.filters.teamSize));
     }
+
+    const bonusCondition =
+      bonusTraits.length > 0
+        ? inArray(traitsToCombinations.traitId, bonusTraits)
+        : sql`FALSE`;
+    const effectiveCountSql = sql<number>`${traitsToCombinations.traitCount} + (CASE WHEN ${bonusCondition} THEN 1 ELSE 0 END)`;
 
     function hasTraitQuantityInRange(
       requiredQuantity: number,
       minTraitCount: number,
       maxTraitCount?: number,
     ) {
-      const whereConditions = [
-        eq(traitsToCombinations.combinationId, combinations.id),
-        gte(traitsToCombinations.traitCount, minTraitCount),
-      ];
-
-      if (maxTraitCount !== undefined) {
-        whereConditions.push(
-          lte(traitsToCombinations.traitCount, maxTraitCount),
-        );
-      }
-
       const traitCountSubquery = db
         .select({ value: count() })
         .from(traitsToCombinations)
-        .where(and(...whereConditions));
+        .where(
+          and(
+            eq(traitsToCombinations.combinationId, combinations.id),
+            gte(effectiveCountSql, minTraitCount),
+            maxTraitCount !== undefined
+              ? lte(effectiveCountSql, maxTraitCount)
+              : undefined,
+          ),
+        );
 
       return gte(traitCountSubquery, requiredQuantity);
     }
@@ -107,6 +114,31 @@ export async function getCombinations(options?: {
 
     if (options.filters?.requiredTraits?.length) {
       options.filters.requiredTraits.forEach((trait) => {
+        const isBonus = bonusTraits.includes(trait.id);
+
+        if (trait.count === 0) {
+          if (isBonus) {
+            conditions.push(sql`1=0`);
+          } else {
+            const traitExistsSubquery = db
+              .select()
+              .from(traitsToCombinations)
+              .where(
+                and(
+                  eq(traitsToCombinations.combinationId, combinations.id),
+                  eq(traitsToCombinations.traitId, trait.id),
+                ),
+              );
+            conditions.push(notExists(traitExistsSubquery));
+          }
+          return;
+        }
+
+        const neededDbCount = isBonus ? trait.count - 1 : trait.count;
+        if (neededDbCount <= 0) {
+          return; // Requirement already met by bonus
+        }
+
         const traitExistsSubquery = db
           .select()
           .from(traitsToCombinations)
@@ -114,17 +146,11 @@ export async function getCombinations(options?: {
             and(
               eq(traitsToCombinations.combinationId, combinations.id),
               eq(traitsToCombinations.traitId, trait.id),
-              trait.count > 0
-                ? gte(traitsToCombinations.traitCount, trait.count)
-                : undefined,
+              gte(traitsToCombinations.traitCount, neededDbCount),
             ),
           );
 
-        if (trait.count === 0) {
-          conditions.push(notExists(traitExistsSubquery));
-        } else {
-          conditions.push(exists(traitExistsSubquery));
-        }
+        conditions.push(exists(traitExistsSubquery));
       });
     }
 
@@ -175,10 +201,7 @@ export async function getCombinations(options?: {
   const totalPages = Math.ceil(totalItems / pageSize);
 
   if (idsResult.length === 0) {
-    return {
-      data: [],
-      meta: { page, pageSize, totalItems, totalPages },
-    };
+    return { data: [], meta: { page, pageSize, totalItems, totalPages } };
   }
 
   const targetedIds = idsResult.map((r) => r.id);
@@ -191,20 +214,43 @@ export async function getCombinations(options?: {
         with: {
           troop: {
             with: {
-              traitsToTroops: {
-                with: { trait: true },
-              },
+              traitsToTroops: { with: { trait: true } },
             },
           },
         },
       },
-      traitsToCombinations: {
-        with: { trait: true },
-      },
+      traitsToCombinations: { with: { trait: true } },
     },
   });
 
+  const bonusTraitsIds = options?.filters?.bonusTraits || [];
+  const bonusTraitsData =
+    bonusTraitsIds.length > 0
+      ? await db.query.traits.findMany({
+          where: inArray(traits.id, bonusTraitsIds),
+        })
+      : [];
+
   const formattedData = rawData.map((combination) => {
+    const bonusMap = new Map(bonusTraitsData.map((t) => [t.id, t]));
+
+    const existingTraits = combination.traitsToCombinations.map((joinEntry) => {
+      const isBonus = bonusMap.has(joinEntry.trait.id);
+      if (isBonus) {
+        bonusMap.delete(joinEntry.trait.id);
+      }
+
+      return {
+        ...joinEntry.trait,
+        traitCount: joinEntry.traitCount + (isBonus ? 1 : 0),
+      };
+    });
+
+    const bonusOnlyTraits = Array.from(bonusMap.values()).map((t) => ({
+      ...t,
+      traitCount: 1,
+    }));
+
     return {
       id: combination.id,
       teamSize: combination.teamSize,
@@ -212,44 +258,20 @@ export async function getCombinations(options?: {
 
       troops: combination.troopsToCombinations.map((joinEntry) => ({
         id: joinEntry.troop.id,
-
         name: joinEntry.troop.name,
         simplifiedName: joinEntry.troop.simplifiedName,
-
         description: joinEntry.troop.description,
-
         elixir: joinEntry.troop.elixir,
         imageUrl: joinEntry.troop.imageUrl,
         traits: joinEntry.troop.traitsToTroops.map((trait) => trait.trait),
       })),
 
-      traits: combination.traitsToCombinations.map((joinEntry) => ({
-        id: joinEntry.trait.id,
-
-        name: joinEntry.trait.name,
-        simplifiedName: joinEntry.trait.simplifiedName,
-
-        description: joinEntry.trait.description,
-        descriptionActive: joinEntry.trait.descriptionActive,
-        descriptionMaxed: joinEntry.trait.descriptionMaxed,
-
-        maxCount: joinEntry.trait.maxCount,
-        color: joinEntry.trait.color,
-        imageUrl: joinEntry.trait.imageUrl,
-        whiteImageUrl: joinEntry.trait.whiteImageUrl,
-
-        traitCount: joinEntry.traitCount,
-      })),
+      traits: [...existingTraits, ...bonusOnlyTraits],
     };
   });
 
   return {
     data: formattedData,
-    meta: {
-      page,
-      pageSize,
-      totalItems,
-      totalPages,
-    },
+    meta: { page, pageSize, totalItems, totalPages },
   };
 }

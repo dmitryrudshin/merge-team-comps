@@ -29,7 +29,7 @@ export function TroopFilters({ troops }: { troops: TroopWithTraits[] }) {
   );
 
   return (
-    <div className="flex w-full max-w-md flex-col gap-2">
+    <div className="flex w-full flex-col gap-2">
       <div className="space-y-2">
         <Label className="text-muted-foreground text-xs">Required</Label>
 
@@ -37,7 +37,7 @@ export function TroopFilters({ troops }: { troops: TroopWithTraits[] }) {
           onValuesChange={(value) => setRequiredTroops(value)}
           defaultValues={filters.requiredTroops.map((id) => id.toString())}
         >
-          <MultiSelectTrigger className="w-full max-w-[400px]">
+          <MultiSelectTrigger className="w-full">
             <MultiSelectValue
               placeholder="Select troops..."
               overflowBehavior="cutoff"
@@ -62,7 +62,7 @@ export function TroopFilters({ troops }: { troops: TroopWithTraits[] }) {
           onValuesChange={(value) => setBannedTroops(value)}
           defaultValues={filters.bannedTroops.map((id) => id.toString())}
         >
-          <MultiSelectTrigger className="w-full max-w-[400px]">
+          <MultiSelectTrigger className="w-full">
             <MultiSelectValue
               placeholder="Select  troops..."
               overflowBehavior="cutoff"

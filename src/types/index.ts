@@ -15,6 +15,7 @@ export type CombinationWithRelations = Combination & {
 export type RequiredTrait = { id: number; count: number };
 export interface Filters {
   teamSize: number;
+  bonusTraits: number[];
   requiredTraits: RequiredTrait[];
   requiredTroops: number[];
   bannedTroops: number[];

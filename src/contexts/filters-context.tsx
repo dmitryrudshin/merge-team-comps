@@ -22,6 +22,7 @@ export const FiltersContext = createContext<
 
       setMinActive2Traits: (count: number | null) => void;
       setMinActive4Traits: (count: number | null) => void;
+      setBonusTraits: (traits: string[]) => void;
       toggleTrait: (traitId: number) => void;
       setTraitCount: (traitId: number, count: number) => void;
       setRequiredTroops: (troops: string[]) => void;
@@ -42,6 +43,7 @@ export function FiltersProvider({ children }: { children: ReactNode }) {
   const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
   const [minActive2Traits, setMinActive2Traits] = useState<number | null>(null);
   const [minActive4Traits, setMinActive4Traits] = useState<number | null>(null);
+  const [bonusTraits, setBonusTraitsState] = useState<number[]>([]);
   const [requiredTraits, setRequiredTraits] = useState<RequiredTrait[]>([]);
   const [requiredTroops, setRequiredTroopsState] = useState<number[]>([]);
   const [bannedTroops, setBannedTroopsState] = useState<number[]>([]);
@@ -65,6 +67,10 @@ export function FiltersProvider({ children }: { children: ReactNode }) {
     );
   }
 
+  function setBonusTraits(traits: string[]) {
+    setBonusTraitsState(traits.map(Number));
+  }
+
   function setRequiredTroops(troops: string[]) {
     setRequiredTroopsState(troops.map(Number));
   }
@@ -80,6 +86,7 @@ export function FiltersProvider({ children }: { children: ReactNode }) {
     setBannedTroopsState([]);
     setMinActive2Traits(null);
     setMinActive4Traits(null);
+    setBonusTraitsState([]);
   }
 
   function resetSorting() {
@@ -92,6 +99,7 @@ export function FiltersProvider({ children }: { children: ReactNode }) {
       value={{
         filters: {
           teamSize,
+          bonusTraits,
           requiredTraits,
           requiredTroops,
           bannedTroops,
@@ -104,6 +112,7 @@ export function FiltersProvider({ children }: { children: ReactNode }) {
         setSortDirection,
         setMinActive2Traits,
         setMinActive4Traits,
+        setBonusTraits,
         toggleTrait,
         setTraitCount,
         setRequiredTroops,
