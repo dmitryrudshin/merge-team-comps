@@ -2,7 +2,6 @@ import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
-  SidebarHeader,
 } from "@/components/ui/sidebar";
 import { Trait, TroopWithTraits } from "@/types";
 
@@ -21,9 +20,9 @@ export async function AppSidebar() {
   const troops: TroopWithTraits[] = await getTroops();
 
   return (
-    <Sidebar variant="inset">
-      <SidebarHeader className="bg-transparent p-0 pb-2"></SidebarHeader>
-      <SidebarContent className="space-y-1">
+    <Sidebar>
+      {/* <SidebarHeader className="bg-transparent p-0 pb-2"></SidebarHeader> */}
+      <SidebarContent className="space-y-1 p-1">
         <SidebarBox label="Sort by">
           <Sorting />
         </SidebarBox>

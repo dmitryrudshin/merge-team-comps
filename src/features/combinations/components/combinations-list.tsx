@@ -111,9 +111,9 @@ export function CombinationList() {
           No combinations found for these filters.
         </div>
       ) : (
-        <VList className="h-full">
+        <VList className="h-full px-4">
           {combinations.map((combination) => (
-            <div key={combination.id} className="mb-4 pr-4">
+            <div key={combination.id} className="mb-4">
               <CombinationCard combination={combination} />
             </div>
           ))}

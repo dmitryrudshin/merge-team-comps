@@ -9,12 +9,15 @@ import { Button } from "./ui/button";
 
 export function Navbar() {
   return (
-    <nav className="sticky top-0 flex w-full items-center gap-2 border-b px-2 py-4 backdrop-blur-sm">
-      <Link href="/" className="flex items-center gap-2 font-bold">
+    <nav className="bg-muted/25 sticky top-0 flex w-full items-center gap-2 border-b px-2 py-4">
+      <Link
+        href="/"
+        className="flex items-center gap-2 font-semibold tracking-tighter"
+      >
         <div className="bg-primary flex aspect-square size-8 items-center justify-center rounded-lg">
           <Swords className="text-primary-foreground size-4" />
         </div>
-        <span className="hidden sm:inline-block">Merge Team Comps</span>
+        <h1>Merge Team Comps</h1>
       </Link>
       <div className="flex flex-1 items-center justify-end gap-2">
         <CopyrightInformation>
