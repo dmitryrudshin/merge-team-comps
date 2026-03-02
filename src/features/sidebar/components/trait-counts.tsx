@@ -18,9 +18,7 @@ export function TraitCounts() {
   return (
     <div className="flex w-full flex-col gap-2">
       <div className="space-y-2">
-        <Label className="text-muted-foreground px-2 text-xs">
-          2-trait counts
-        </Label>
+        <Label className="text-muted-foreground text-xs">2-trait counts</Label>
         <Select
           value={
             filters.minActive2Traits ? String(filters.minActive2Traits) : "0"
@@ -47,9 +45,7 @@ export function TraitCounts() {
       </div>
 
       <div className="space-y-2">
-        <Label className="text-muted-foreground px-2 text-xs">
-          4-trait counts
-        </Label>
+        <Label className="text-muted-foreground text-xs">4-trait counts</Label>
         <Select
           value={
             filters.minActive4Traits ? String(filters.minActive4Traits) : "0"

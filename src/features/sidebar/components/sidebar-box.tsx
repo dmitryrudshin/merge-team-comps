@@ -26,7 +26,7 @@ export function SidebarBox({
   return (
     <Collapsible defaultOpen={defaultOpen} className="group/collapsible">
       <SidebarGroup className="bg-sidebar-accent gap-1 rounded-lg group-data-[state=open]/collapsible:pb-2">
-        <SidebarGroupLabel asChild>
+        <SidebarGroupLabel asChild className="px-0">
           <CollapsibleTrigger>
             {label}
             <ChevronDown className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-180" />

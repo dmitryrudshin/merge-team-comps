@@ -6,7 +6,9 @@ import { useEffect } from "react";
 import { useInView } from "react-intersection-observer";
 import { VList } from "virtua";
 
+import { SidebarNav } from "@/features/sidebar";
 import { useFilters } from "@/hooks/use-filters";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { Filters, Sorting } from "@/types";
 
 import { getCombinations } from "../api/get-combinations";
@@ -39,7 +41,7 @@ async function fetchCombinationsPage({
 
 export function CombinationList() {
   const { filters, sorting, setResultsCount } = useFilters();
-
+  const isMobile = useIsMobile();
   const { ref, inView } = useInView();
 
   const {
@@ -105,31 +107,38 @@ export function CombinationList() {
   }
 
   return (
-    <div className="mx-auto h-full w-full xl:w-2/3 2xl:w-1/2">
+    <div className="relative mx-auto h-full w-full">
       {combinations.length === 0 ? (
         <div className="text-muted-foreground py-8 text-center">
           No combinations found for these filters.
         </div>
       ) : (
-        <VList className="h-full px-4">
-          {combinations.map((combination) => (
-            <div key={combination.id} className="mb-4">
-              <CombinationCard combination={combination} />
-            </div>
-          ))}
-
-          {(hasNextPage || isFetchingNextPage) && (
-            <div ref={ref} className="flex justify-center py-4">
-              <Loader2 className="text-muted-foreground h-6 w-6 animate-spin" />
-            </div>
-          )}
-
-          {!hasNextPage && combinations.length > 0 && (
-            <p className="text-muted-foreground py-4 text-center text-sm">
-              No more combinations to load.
-            </p>
-          )}
-        </VList>
+        <>
+          <div className="absolute top-0 right-0 left-0 z-10 p-2">
+            <SidebarNav />
+          </div>
+          <VList className="h-full w-full px-2 pt-2">
+            {isMobile && <div className="h-14 w-full shrink-0" />}
+            {combinations.map((combination) => (
+              <div
+                key={combination.id}
+                className="mx-auto mb-2 xl:w-2/3 2xl:w-1/2"
+              >
+                <CombinationCard combination={combination} />
+              </div>
+            ))}
+            {(hasNextPage || isFetchingNextPage) && (
+              <div ref={ref} className="flex justify-center py-4">
+                <Loader2 className="text-muted-foreground h-6 w-6 animate-spin" />
+              </div>
+            )}
+            {!hasNextPage && combinations.length > 0 && (
+              <p className="text-muted-foreground py-4 text-center text-sm">
+                No more combinations to load.
+              </p>
+            )}
+          </VList>
+        </>
       )}
     </div>
   );

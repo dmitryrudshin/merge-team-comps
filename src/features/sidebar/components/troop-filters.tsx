@@ -31,7 +31,7 @@ export function TroopFilters({ troops }: { troops: TroopWithTraits[] }) {
   return (
     <div className="flex w-full max-w-md flex-col gap-2">
       <div className="space-y-2">
-        <Label className="text-muted-foreground px-2 text-xs">Required</Label>
+        <Label className="text-muted-foreground text-xs">Required</Label>
 
         <MultiSelect
           onValuesChange={(value) => setRequiredTroops(value)}
@@ -57,7 +57,7 @@ export function TroopFilters({ troops }: { troops: TroopWithTraits[] }) {
         </MultiSelect>
       </div>
       <div className="space-y-2">
-        <Label className="text-muted-foreground px-2 text-xs">Banned</Label>
+        <Label className="text-muted-foreground text-xs">Banned</Label>
         <MultiSelect
           onValuesChange={(value) => setBannedTroops(value)}
           defaultValues={filters.bannedTroops.map((id) => id.toString())}

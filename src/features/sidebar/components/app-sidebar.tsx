@@ -21,8 +21,7 @@ export async function AppSidebar() {
 
   return (
     <Sidebar>
-      {/* <SidebarHeader className="bg-transparent p-0 pb-2"></SidebarHeader> */}
-      <SidebarContent className="space-y-1 p-1">
+      <SidebarContent className="space-y-1 p-2">
         <SidebarBox label="Sort by">
           <Sorting />
         </SidebarBox>
@@ -41,7 +40,7 @@ export async function AppSidebar() {
           <TroopFilters troops={troops} />
         </SidebarBox>
       </SidebarContent>
-      <SidebarFooter className="p-0 pt-2">
+      <SidebarFooter className="p-2">
         <ResetFilters />
       </SidebarFooter>
     </Sidebar>
