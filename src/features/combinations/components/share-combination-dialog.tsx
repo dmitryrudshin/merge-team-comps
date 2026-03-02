@@ -29,7 +29,7 @@ export function ShareCombinationDialog({
   combination: CombinationWithRelations;
   children: ReactNode;
 }) {
-  async function copyImage(elementId: string) {
+  async function copyImageToClipboard(elementId: string) {
     try {
       const blob = await getShareImage(elementId);
 
@@ -46,7 +46,7 @@ export function ShareCombinationDialog({
     }
   }
 
-  async function saveImage(elementId: string, combinationId: number) {
+  async function downloadImage(elementId: string, combinationId: number) {
     try {
       const blob = await getShareImage(elementId);
 
@@ -169,7 +169,7 @@ export function ShareCombinationDialog({
           </DialogTrigger>
           <DialogTrigger asChild>
             <Button
-              onClick={() => copyImage("capture-combination-image")}
+              onClick={() => copyImageToClipboard("capture-combination-image")}
               autoFocus
             >
               <Copy className="size-3" />
@@ -179,12 +179,12 @@ export function ShareCombinationDialog({
           <DialogTrigger asChild>
             <Button
               onClick={() =>
-                saveImage("capture-combination-image", combination.id)
+                downloadImage("capture-combination-image", combination.id)
               }
               autoFocus
             >
               <Download className="size-3" />
-              Save to device
+              Download image
             </Button>
           </DialogTrigger>
         </DialogFooter>

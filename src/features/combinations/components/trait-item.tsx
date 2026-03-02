@@ -18,9 +18,9 @@ export function TraitItem({
 
   return (
     <TraitInfoCard trait={trait} asChild>
-      <div className="flex w-8 flex-col items-center border-none bg-transparent p-0">
+      <div className="flex w-7 flex-col items-center border-none bg-transparent p-0">
         <div
-          className={`flex size-8 items-center justify-center rounded-full border border-black ${
+          className={`flex size-7 items-center justify-center rounded-full border border-black ${
             activation === "Maxed" ? "" : "bg-black/75 dark:bg-black/40"
           }`}
           style={{
@@ -34,18 +34,18 @@ export function TraitItem({
               height={64}
               alt={trait.name}
               loading="lazy"
-              className={`w-6 ${activation === "Banned" || activation === "Inactive" ? "grayscale" : ""} ${
+              className={`w-5 ${activation === "Banned" || activation === "Inactive" ? "grayscale" : ""} ${
                 activation === "Maxed"
                   ? "drop-shadow-sm drop-shadow-black/50"
                   : ""
               }`}
             />
           ) : (
-             <div className="size-6 bg-muted rounded-full" />
+             <div className="size-5 bg-muted rounded-full" />
           )}
         </div>
         <p
-          className={`-mt-2 ml-8 rounded-full bg-black px-1.5 py-0.5 text-[0.6rem] font-bold ${
+          className={`-mt-2 ml-7 rounded-full bg-black px-1.5 py-0.5 text-[0.6rem] font-bold ${
             activation === "Banned" || activation === "Inactive"
               ? "text-muted-foreground"
               : ""

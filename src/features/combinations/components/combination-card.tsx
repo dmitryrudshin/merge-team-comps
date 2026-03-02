@@ -104,7 +104,7 @@ function Traits({ combination }: { combination: CombinationWithRelations }) {
   );
 
   return (
-    <div className="flex w-full flex-wrap items-center justify-center gap-2">
+    <div className="flex w-full flex-wrap items-center justify-center gap-1.5">
       {traits.map((trait) => (
         <TraitItem key={trait.simplifiedName} trait={trait} />
       ))}
