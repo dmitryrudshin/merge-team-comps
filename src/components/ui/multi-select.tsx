@@ -58,20 +58,20 @@ export function MultiSelect({
   const selectedValues = values ? new Set(values) : internalValues;
   const [items, setItems] = useState<Map<string, ReactNode>>(new Map());
 
-      function toggleValue(value: string) {
-        function getNewSet(prev: Set<string>) {
-          const newSet = new Set(prev);
-          if (newSet.has(value)) {
-            newSet.delete(value);
-          } else {
-            newSet.add(value);
-          }
-          return newSet;
-        }
-        setInternalValues(getNewSet);
-        onValuesChange?.([...getNewSet(selectedValues)]);
+  function toggleValue(value: string) {
+    function getNewSet(prev: Set<string>) {
+      const newSet = new Set(prev);
+      if (newSet.has(value)) {
+        newSet.delete(value);
+      } else {
+        newSet.add(value);
       }
-    const onItemAdded = useCallback((value: string, label: ReactNode) => {
+      return newSet;
+    }
+    setInternalValues(getNewSet);
+    onValuesChange?.([...getNewSet(selectedValues)]);
+  }
+  const onItemAdded = useCallback((value: string, label: ReactNode) => {
     setItems((prev) => {
       if (prev.get(value) === label) {
         return prev;

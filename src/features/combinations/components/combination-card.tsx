@@ -1,10 +1,13 @@
-import { Share2 } from "lucide-react";
+"use client";
+
+import { Ban, Share2 } from "lucide-react";
 import Image from "next/image";
 
 import { TroopInfoCard } from "@/components/troop-info-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ImageBadge } from "@/components/ui/image-badge";
+import { useFilters } from "@/hooks/use-filters";
 import { CombinationWithRelations } from "@/types";
 
 import { ShareCombinationDialog } from "./share-combination-dialog";
@@ -17,6 +20,16 @@ export function CombinationCard({
   combination: CombinationWithRelations;
   hideShareButton?: boolean;
 }) {
+  const { filters, setBannedTroops } = useFilters();
+
+  function handleBanTeam() {
+    const troopIds =
+      combination.troops?.map((troop) => troop.id.toString()) || [];
+    const currentBanned = filters.bannedTroops.map((id) => id.toString());
+    const newBanned = Array.from(new Set([...currentBanned, ...troopIds]));
+    setBannedTroops(newBanned);
+  }
+
   return (
     <div className="content-visibility-auto bg-card flex flex-col gap-1 rounded-xl border p-2">
       <div className="flex flex-col items-center gap-2">
@@ -33,11 +46,22 @@ export function CombinationCard({
           />
 
           {!hideShareButton && (
-            <ShareCombinationDialog combination={combination}>
-              <Button variant="ghost" className="ml-auto size-8">
-                <Share2 />
+            <div className="ml-auto flex items-center gap-1">
+              <Button
+                variant="ghost"
+                className="size-8"
+                onClick={handleBanTeam}
+                tooltip="Ban this whole team (Duos)"
+              >
+                <Ban className="size-4" />
               </Button>
-            </ShareCombinationDialog>
+
+              <ShareCombinationDialog combination={combination}>
+                <Button variant="ghost" className="size-8">
+                  <Share2 className="size-4" />
+                </Button>
+              </ShareCombinationDialog>
+            </div>
           )}
         </div>
 

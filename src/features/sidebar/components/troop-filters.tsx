@@ -35,7 +35,7 @@ export function TroopFilters({ troops }: { troops: TroopWithTraits[] }) {
 
         <MultiSelect
           onValuesChange={(value) => setRequiredTroops(value)}
-          defaultValues={filters.requiredTroops.map((id) => id.toString())}
+          values={filters.requiredTroops.map((id) => id.toString())}
         >
           <MultiSelectTrigger className="w-full">
             <MultiSelectValue
@@ -56,15 +56,16 @@ export function TroopFilters({ troops }: { troops: TroopWithTraits[] }) {
           </MultiSelectContent>
         </MultiSelect>
       </div>
+
       <div className="space-y-2">
         <Label className="text-muted-foreground text-xs">Banned</Label>
         <MultiSelect
           onValuesChange={(value) => setBannedTroops(value)}
-          defaultValues={filters.bannedTroops.map((id) => id.toString())}
+          values={filters.bannedTroops.map((id) => id.toString())}
         >
           <MultiSelectTrigger className="w-full">
             <MultiSelectValue
-              placeholder="Select  troops..."
+              placeholder="Select troops..."
               overflowBehavior="cutoff"
             />
           </MultiSelectTrigger>

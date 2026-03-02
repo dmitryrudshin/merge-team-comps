@@ -26,7 +26,7 @@ export function BonusTraits({ traits }: { traits: Trait[] }) {
       </span>
       <MultiSelect
         onValuesChange={(value) => setBonusTraits(value)}
-        defaultValues={filters.bonusTraits.map((id) => id.toString())}
+        values={filters.bonusTraits.map((id) => id.toString())}
       >
         <MultiSelectTrigger className="w-full">
           <MultiSelectValue
