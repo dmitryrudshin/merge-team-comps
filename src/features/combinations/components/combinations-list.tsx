@@ -40,8 +40,8 @@ async function fetchCombinationsPage({
 
 export function CombinationList() {
   const { filters, sorting, setResultsCount } = useFilters();
-  const isMobile = useIsMobile();
   const { ref, inView } = useInView();
+  const isMobile = useIsMobile();
 
   const {
     data,
@@ -113,7 +113,9 @@ export function CombinationList() {
         </div>
       ) : (
         <VList className="h-full w-full px-2 pt-2">
-          {isMobile && <div className="h-14 w-full shrink-0" />}
+          {/* Space for sidebar nav on mobile */}
+          {isMobile && <div className="h-13" />}
+
           {combinations.map((combination) => (
             <div
               key={combination.id}

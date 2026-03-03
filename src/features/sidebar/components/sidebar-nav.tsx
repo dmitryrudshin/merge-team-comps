@@ -13,7 +13,7 @@ export function SidebarNav() {
   return (
     <div
       className={cn(
-        "absolute top-0 right-0 left-0 z-10",
+        "absolute z-10",
         "bg-background/80 flex flex-row items-center gap-2 backdrop-blur-sm",
         isMobile ? "w-full border-b p-2" : "m-2 w-min rounded-lg",
       )}

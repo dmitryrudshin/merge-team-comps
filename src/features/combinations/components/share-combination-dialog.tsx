@@ -156,7 +156,7 @@ export function ShareCombinationDialog({
               </div>
             </div>
             <div style={{ zoom: 0.6 }}>
-              <CombinationCard combination={combination} hideShareButton />
+              <CombinationCard combination={combination} hideButtons />
             </div>
           </div>
         </div>

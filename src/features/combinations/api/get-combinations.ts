@@ -112,6 +112,24 @@ export async function getCombinations(options?: {
       );
     }
 
+    if (options.filters?.selectedTeam?.length) {
+      options.filters.selectedTeam.forEach((troop) =>
+        conditions.push(
+          notExists(
+            db
+              .select()
+              .from(troopsToCombinations)
+              .where(
+                and(
+                  eq(troopsToCombinations.combinationId, combinations.id),
+                  eq(troopsToCombinations.troopId, troop.id),
+                ),
+              ),
+          ),
+        ),
+      );
+    }
+
     if (options.filters?.requiredTraits?.length) {
       options.filters.requiredTraits.forEach((trait) => {
         const isBonus = bonusTraits.includes(trait.id);

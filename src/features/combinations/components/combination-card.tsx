@@ -1,6 +1,6 @@
 "use client";
 
-import { Ban, Share2 } from "lucide-react";
+import { Share2 } from "lucide-react";
 import Image from "next/image";
 
 import { TroopInfoCard } from "@/components/troop-info-card";
@@ -15,50 +15,47 @@ import { TraitItem } from "./trait-item";
 
 export function CombinationCard({
   combination,
-  hideShareButton = false,
+  hideButtons = false,
 }: {
   combination: CombinationWithRelations;
-  hideShareButton?: boolean;
+  hideButtons?: boolean;
 }) {
-  const { filters, setBannedTroops } = useFilters();
+  const { setSelectedTeam } = useFilters();
 
-  function handleBanTeam() {
-    const troopIds =
-      combination.troops?.map((troop) => troop.id.toString()) || [];
-    const currentBanned = filters.bannedTroops.map((id) => id.toString());
-    const newBanned = Array.from(new Set([...currentBanned, ...troopIds]));
-    setBannedTroops(newBanned);
+  function selectTeam() {
+    setSelectedTeam(combination.troops || []);
   }
 
   return (
     <div className="content-visibility-auto bg-card flex flex-col gap-1 rounded-xl border p-2">
       <div className="flex flex-col items-center gap-2">
-        <div className="flex w-full items-start gap-x-2">
-          <Badge className="font-semibold" tooltip="Team Comp ID">
-            ID {combination.id}
-          </Badge>
+        <div className="flex w-full justify-between">
+          <div className="flex flex-row gap-x-2">
+            <Badge className="font-semibold" tooltip="Team Comp ID">
+              ID {combination.id}
+            </Badge>
+            <ImageBadge
+              src={`/elixir.png`}
+              alt="elixir"
+              text={combination.elixir}
+              tooltip="Average elixir cost"
+            />
+          </div>
 
-          <ImageBadge
-            src={`/elixir.png`}
-            alt="elixir"
-            text={combination.elixir}
-            tooltip="Average elixir cost"
-          />
-
-          {!hideShareButton && (
+          {!hideButtons && (
             <div className="ml-auto flex items-center gap-1">
               <Button
-                variant="ghost"
-                className="size-8"
-                onClick={handleBanTeam}
-                tooltip="Ban this whole team (Duos)"
+                variant="outline"
+                className="text-[0.6rem]"
+                onClick={selectTeam}
+                tooltip="Select as first team for Duos"
               >
-                <Ban className="size-4" />
+                Select for Duos
               </Button>
 
               <ShareCombinationDialog combination={combination}>
-                <Button variant="ghost" className="size-8">
-                  <Share2 className="size-4" />
+                <Button variant="outline">
+                  <Share2 />
                 </Button>
               </ShareCombinationDialog>
             </div>

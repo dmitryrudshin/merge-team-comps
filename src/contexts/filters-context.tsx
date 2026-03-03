@@ -8,6 +8,7 @@ import {
   SortDirection,
   SortableFieldKey,
   Sorting,
+  type Troop,
 } from "@/types";
 
 export const FiltersContext = createContext<
@@ -27,6 +28,7 @@ export const FiltersContext = createContext<
       setTraitCount: (traitId: number, count: number) => void;
       setRequiredTroops: (troops: string[]) => void;
       setBannedTroops: (troops: string[]) => void;
+      setSelectedTeam: (troops: Troop[]) => void;
 
       resetFilters: () => void;
       resetSorting: () => void;
@@ -47,6 +49,7 @@ export function FiltersProvider({ children }: { children: ReactNode }) {
   const [requiredTraits, setRequiredTraits] = useState<RequiredTrait[]>([]);
   const [requiredTroops, setRequiredTroopsState] = useState<number[]>([]);
   const [bannedTroops, setBannedTroopsState] = useState<number[]>([]);
+  const [selectedTeam, setSelectedTeam] = useState<Troop[]>([]);
   const [resultsCount, setResultsCount] = useState<number | null>(null);
 
   function toggleTrait(traitId: number) {
@@ -81,12 +84,13 @@ export function FiltersProvider({ children }: { children: ReactNode }) {
 
   function resetFilters() {
     setTeamSize(6);
-    setRequiredTraits([]);
-    setRequiredTroopsState([]);
-    setBannedTroopsState([]);
     setMinActive2Traits(null);
     setMinActive4Traits(null);
     setBonusTraitsState([]);
+    setRequiredTraits([]);
+    setSelectedTeam([]);
+    setRequiredTroopsState([]);
+    setBannedTroopsState([]);
   }
 
   function resetSorting() {
@@ -99,26 +103,29 @@ export function FiltersProvider({ children }: { children: ReactNode }) {
       value={{
         filters: {
           teamSize,
+          minActive2Traits,
+          minActive4Traits,
           bonusTraits,
           requiredTraits,
           requiredTroops,
           bannedTroops,
-          minActive2Traits,
-          minActive4Traits,
+          selectedTeam,
         },
         sorting: { field: sortField, direction: sortDirection },
-        setTeamSize,
         setSortField,
         setSortDirection,
+        setTeamSize,
         setMinActive2Traits,
         setMinActive4Traits,
         setBonusTraits,
+        setSelectedTeam,
         toggleTrait,
         setTraitCount,
         setRequiredTroops,
         setBannedTroops,
         resetFilters,
         resetSorting,
+
         resultsCount,
         setResultsCount,
       }}

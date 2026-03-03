@@ -15,12 +15,13 @@ export type CombinationWithRelations = Combination & {
 export type RequiredTrait = { id: number; count: number };
 export interface Filters {
   teamSize: number;
+  minActive2Traits: number | null;
+  minActive4Traits: number | null;
   bonusTraits: number[];
   requiredTraits: RequiredTrait[];
   requiredTroops: number[];
   bannedTroops: number[];
-  minActive2Traits: number | null;
-  minActive4Traits: number | null;
+  selectedTeam: Troop[];
 }
 export type SortableFieldKey = "id" | "elixir";
 export type SortDirection = "asc" | "desc";

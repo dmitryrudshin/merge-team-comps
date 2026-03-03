@@ -8,6 +8,7 @@ import { Trait, TroopWithTraits } from "@/types";
 import { getTraits } from "../api/traits";
 import { getTroops } from "../api/troops";
 import { ResetFilters } from "./reset-filters";
+import { SelectedTeam } from "./selected-team";
 import { SidebarFilterList } from "./sidebar-filter-list";
 
 export async function AppSidebar() {
@@ -17,6 +18,7 @@ export async function AppSidebar() {
   return (
     <Sidebar>
       <SidebarContent className="space-y-1 p-2">
+        <SelectedTeam />
         <SidebarFilterList traits={traits} troops={troops} />
       </SidebarContent>
       <SidebarFooter className="p-2">
