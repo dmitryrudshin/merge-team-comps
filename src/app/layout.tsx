@@ -25,7 +25,26 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Merge Team Comps",
-  description: "Database of all possible Merge Tactics team compositions.",
+  applicationName: "Merge Team Comps",
+  description:
+    "Discover the best Merge Tactics team comps. Browse our database for top meta builds, trait synergies, and Ruler strategies to dominate.",
+  keywords: [
+    "Clash Royale",
+    "Merge Tactics",
+    "Team Comps",
+    "Merge Tactics Builds",
+    "Merge Tactics Team Comps",
+    "Merge Tactics New Season",
+    "Merge Tactics Meta",
+    "Merge Tactics Tier List",
+    "Best Synergies Merge Tactics",
+    "Spirit Empress Builds",
+    "Spirit Empress Comps",
+    "Elixir Loong Builds",
+    "Elixir Loong Comps",
+    "Merge Tactics Sage",
+  ],
+  metadataBase: new URL("https://merge-team-comps.michalges.com"),
 };
 
 export default function RootLayout({
