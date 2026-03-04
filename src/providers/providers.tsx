@@ -7,7 +7,7 @@ import { FiltersProvider } from "@/contexts/filters-context";
 import { QueryProvider } from "./query-provider";
 import { ThemeProvider } from "./theme-provider";
 
-export async function Providers({ children }: { children: ReactNode }) {
+export function Providers({ children }: { children: ReactNode }) {
   return (
     <QueryProvider>
       <ThemeProvider
