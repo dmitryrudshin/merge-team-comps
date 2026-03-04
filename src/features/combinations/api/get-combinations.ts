@@ -113,7 +113,7 @@ export async function getCombinations(options?: {
     }
 
     if (options.filters?.selectedTeam?.length) {
-      options.filters.selectedTeam.forEach((troop) =>
+      options.filters.selectedTeam.forEach((troopId) =>
         conditions.push(
           notExists(
             db
@@ -122,7 +122,7 @@ export async function getCombinations(options?: {
               .where(
                 and(
                   eq(troopsToCombinations.combinationId, combinations.id),
-                  eq(troopsToCombinations.troopId, troop.id),
+                  eq(troopsToCombinations.troopId, troopId),
                 ),
               ),
           ),

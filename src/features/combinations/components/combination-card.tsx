@@ -23,7 +23,7 @@ export function CombinationCard({
   const { setSelectedTeam } = useFilters();
 
   function selectTeam() {
-    setSelectedTeam(combination.troops || []);
+    setSelectedTeam((combination.troops || []).map((troop) => troop.id));
   }
 
   return (

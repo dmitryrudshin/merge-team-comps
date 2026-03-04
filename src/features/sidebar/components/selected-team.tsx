@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleQuestionMark, X } from "lucide-react";
+import { X } from "lucide-react";
 import Image from "next/image";
 
 import { TroopInfoCard } from "@/components/troop-info-card";
@@ -11,15 +11,21 @@ import {
   InfoCardTrigger,
 } from "@/components/ui/info-card";
 import { useFilters } from "@/hooks/use-filters";
+import { Troop } from "@/types";
 
-export function SelectedTeam() {
+export function SelectedTeam({ troops }: { troops: Troop[] }) {
   const { filters, setSelectedTeam } = useFilters();
 
   function deselectTeam() {
     setSelectedTeam([]);
   }
 
-  if (filters?.selectedTeam?.length === 0) {
+  const selectedTroops =
+    filters?.selectedTeam
+      ?.map((id) => troops.find((troop) => troop.id === id))
+      .filter((troop): troop is Troop => !!troop) || [];
+
+  if (selectedTroops.length === 0) {
     return null;
   }
 
@@ -28,7 +34,7 @@ export function SelectedTeam() {
       <p>Selected first team for duos:</p>
 
       <div className="flex flex-row items-center gap-1">
-        {filters.selectedTeam.map((troop) => {
+        {selectedTroops.map((troop) => {
           return (
             <TroopInfoCard key={troop.simplifiedName} troop={troop} asChild>
               <div className="w-6">

@@ -8,7 +8,6 @@ import {
   SortDirection,
   SortableFieldKey,
   Sorting,
-  type Troop,
 } from "@/types";
 
 export const FiltersContext = createContext<
@@ -28,7 +27,7 @@ export const FiltersContext = createContext<
       setTraitCount: (traitId: number, count: number) => void;
       setRequiredTroops: (troops: string[]) => void;
       setBannedTroops: (troops: string[]) => void;
-      setSelectedTeam: (troops: Troop[]) => void;
+      setSelectedTeam: (troops: number[]) => void;
 
       resetFilters: () => void;
       resetSorting: () => void;
@@ -49,7 +48,7 @@ export function FiltersProvider({ children }: { children: ReactNode }) {
   const [requiredTraits, setRequiredTraits] = useState<RequiredTrait[]>([]);
   const [requiredTroops, setRequiredTroopsState] = useState<number[]>([]);
   const [bannedTroops, setBannedTroopsState] = useState<number[]>([]);
-  const [selectedTeam, setSelectedTeam] = useState<Troop[]>([]);
+  const [selectedTeam, setSelectedTeam] = useState<number[]>([]);
   const [resultsCount, setResultsCount] = useState<number | null>(null);
 
   function toggleTrait(traitId: number) {

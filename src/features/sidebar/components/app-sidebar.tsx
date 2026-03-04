@@ -18,7 +18,7 @@ export async function AppSidebar() {
   return (
     <Sidebar>
       <SidebarContent className="space-y-1 p-2">
-        <SelectedTeam />
+        <SelectedTeam troops={troops} />
         <SidebarFilterList traits={traits} troops={troops} />
       </SidebarContent>
       <SidebarFooter className="p-2">

@@ -21,7 +21,7 @@ export interface Filters {
   requiredTraits: RequiredTrait[];
   requiredTroops: number[];
   bannedTroops: number[];
-  selectedTeam: Troop[];
+  selectedTeam: number[];
 }
 export type SortableFieldKey = "id" | "elixir";
 export type SortDirection = "asc" | "desc";
