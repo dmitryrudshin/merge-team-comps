@@ -1,10 +1,8 @@
 "use client";
 
-import { Info } from "lucide-react";
 import Link from "next/link";
-import { ReactNode, useEffect, useState } from "react";
+import { ReactNode } from "react";
 
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -20,26 +18,10 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { LOCAL_STORAGE_KEYS } from "@/lib/constants";
 
 export function CopyrightInformation({ children }: { children: ReactNode }) {
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const dismissed = localStorage.getItem(
-      LOCAL_STORAGE_KEYS.COPYRIGHT_DONT_SHOW_AGAIN,
-    );
-    if (!dismissed) {
-      setTimeout(() => setOpen(true), 0);
-    }
-  }, []);
-
-  function handleDontShowAgain() {
-    localStorage.setItem(LOCAL_STORAGE_KEYS.COPYRIGHT_DONT_SHOW_AGAIN, "true");
-  }
-
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog>
       <Tooltip>
         <TooltipTrigger asChild>
           <DialogTrigger asChild>{children}</DialogTrigger>
@@ -66,20 +48,8 @@ export function CopyrightInformation({ children }: { children: ReactNode }) {
               </Link>
             </Button>
           </p>
-          <Alert>
-            <Info />
-            <AlertDescription>
-              This information can be accessed at any time by selecting the info
-              icon.
-            </AlertDescription>
-          </Alert>
         </div>
         <DialogFooter className="mt-6">
-          <DialogTrigger asChild>
-            <Button variant="secondary" onClick={handleDontShowAgain}>
-              {"Don't show again"}
-            </Button>
-          </DialogTrigger>
           <DialogTrigger asChild>
             <Button>Got it</Button>
           </DialogTrigger>
