@@ -11,8 +11,10 @@ import {
   exists,
   gte,
   inArray,
+  lt,
   lte,
   notExists,
+  or,
   sql,
 } from "drizzle-orm";
 import { PgColumn } from "drizzle-orm/pg-core";
@@ -60,21 +62,20 @@ export async function getCombinations(options?: {
         : sql`FALSE`;
     const effectiveCountSql = sql<number>`${traitsToCombinations.traitCount} + (CASE WHEN ${bonusCondition} THEN 1 ELSE 0 END)`;
 
-    function hasTraitQuantityInRange(
-      requiredQuantity: number,
-      minTraitCount: number,
-      maxTraitCount?: number,
-    ) {
+    // Traits whose highest reached breakpoint is exactly `tier`. Breakpoints
+    // are every 2 troops up to the trait's maxCount (see getTraitBreakpoints),
+    // so e.g. 6 Warriors (max 4) still count as a 4-trait.
+    function hasTraitsAtTier(requiredQuantity: number, tier: number) {
       const traitCountSubquery = db
         .select({ value: count() })
         .from(traitsToCombinations)
+        .innerJoin(traits, eq(traits.id, traitsToCombinations.traitId))
         .where(
           and(
             eq(traitsToCombinations.combinationId, combinations.id),
-            gte(effectiveCountSql, minTraitCount),
-            maxTraitCount !== undefined
-              ? lte(effectiveCountSql, maxTraitCount)
-              : undefined,
+            gte(effectiveCountSql, tier),
+            gte(traits.maxCount, tier),
+            or(lt(effectiveCountSql, tier + 2), eq(traits.maxCount, tier)),
           ),
         );
 
@@ -178,21 +179,15 @@ export async function getCombinations(options?: {
     }
 
     if (options.filters?.minActive2Traits) {
-      conditions.push(
-        hasTraitQuantityInRange(options.filters.minActive2Traits, 2, 3),
-      );
+      conditions.push(hasTraitsAtTier(options.filters.minActive2Traits, 2));
     }
 
     if (options.filters?.minActive4Traits) {
-      conditions.push(
-        hasTraitQuantityInRange(options.filters.minActive4Traits, 4, 5),
-      );
+      conditions.push(hasTraitsAtTier(options.filters.minActive4Traits, 4));
     }
 
     if (options.filters?.minActive6Traits) {
-      conditions.push(
-        hasTraitQuantityInRange(options.filters.minActive6Traits, 6),
-      );
+      conditions.push(hasTraitsAtTier(options.filters.minActive6Traits, 6));
     }
 
     return conditions.length > 0 ? and(...conditions) : undefined;

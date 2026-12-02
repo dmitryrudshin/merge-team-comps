@@ -47,58 +47,63 @@
     {
       "name": "Ace",
       "simplifiedName": "ace",
-      "maxCount": 6,
+      "maxCount": 4,
       "color": "#a58cfc",
       "description": "Combat Start: Aces gain bonus damage and lifesteal. Strongest ally becomes Captain and has triple the bonus",
-      "maxed": "Damage and lifesteal bonus increases with each tier"
+      "active": "Captain gains +40% damage and lifesteal",
+      "maxed": "Captain gains +70% damage and lifesteal"
     },
     {
       "name": "Warrior",
       "simplifiedName": "warrior",
-      "maxCount": 6,
+      "maxCount": 4,
       "color": "#f25762",
       "description": "Warriors gain bonus Hit and Movement Speed 5s after combat start",
-      "maxed": "Hit and Movement Speed bonus increases with each tier"
+      "maxed": "Bigger Hit and Movement Speed bonus at 4"
     },
     {
       "name": "Tank",
       "simplifiedName": "tank",
-      "maxCount": 6,
+      "maxCount": 4,
       "color": "#e5e642",
       "description": "Tanks gain a shield and are immune to control effects until it breaks",
-      "maxed": "Shield strength increases with each tier"
+      "maxed": "Stronger shield at 4"
     },
     {
       "name": "Ranger",
       "simplifiedName": "ranger",
-      "maxCount": 6,
+      "maxCount": 4,
       "color": "#7ee8cc",
       "description": "Rangers gain bonus Hit Speed per attack, stacking up to 10x",
-      "maxed": "Hit Speed per stack increases with each tier"
+      "active": "+10% Hit Speed per attack",
+      "maxed": "+15% Hit Speed per attack"
     },
     {
       "name": "Superstar",
       "simplifiedName": "superstar",
-      "maxCount": 6,
+      "maxCount": 4,
       "color": "#7ecbfb",
       "description": "Combat Start: Superstars' ability bar is partially filled with a 50% chance to recast their ability",
-      "maxed": "Starting ability charge increases with each tier"
+      "active": "Ability bar starts 1/2 full",
+      "maxed": "Ability bar starts full"
     },
     {
       "name": "Assassin",
       "simplifiedName": "assassin",
-      "maxCount": 6,
+      "maxCount": 4,
       "color": "#f16247",
       "description": "Combat Start: Assassins leap to enemy backline. Defeating a troop grants bonus Hit Speed for 3s",
-      "maxed": "Hit Speed bonus increases with each tier"
+      "active": "+30% Hit Speed for 3s after defeating a troop",
+      "maxed": "+60% Hit Speed for 3s after defeating a troop"
     },
     {
       "name": "Blaster",
       "simplifiedName": "blaster",
-      "maxCount": 6,
+      "maxCount": 4,
       "color": "#d9a066",
       "description": "Blasters gain +1 Range and extra damage based on distance",
-      "maxed": "Damage per tile of distance increases with each tier"
+      "active": "+10% damage per tile of distance",
+      "maxed": "+15% damage per tile of distance"
     }
   ],
   "troops": [
