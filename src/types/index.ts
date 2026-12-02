@@ -17,6 +17,9 @@ export interface Filters {
   teamSize: number;
   minActive2Traits: number | null;
   minActive4Traits: number | null;
+  minActive6Traits: number | null;
+  /** Max. number of orb-only troops in a comp, null = no limit */
+  maxOrbTroops: number | null;
   bonusTraits: number[];
   requiredTraits: RequiredTrait[];
   requiredTroops: number[];

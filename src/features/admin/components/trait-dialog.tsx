@@ -332,7 +332,9 @@ export function TraitDialog({
               name="descriptionActive"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Active Description (Optional)</FormLabel>
+                  <FormLabel>
+                    Active Description (Optional, one line per tier below max)
+                  </FormLabel>
                   <FormControl>
                     <Textarea {...field} value={field.value || ""} />
                   </FormControl>

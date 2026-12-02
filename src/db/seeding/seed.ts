@@ -24,6 +24,7 @@ interface InputTroop {
   name: string;
   simplifiedName: string;
   elixir: number;
+  orbOnly?: boolean;
   traits: string[];
   description: string;
 }
@@ -121,6 +122,7 @@ async function seedTroops(inputTroops: InputTroop[]) {
       simplifiedName: troop.simplifiedName,
       description: troop.description,
       elixir: troop.elixir,
+      orbOnly: troop.orbOnly ?? false,
       imageUrl: fileToBase64(troopPath),
     };
   });

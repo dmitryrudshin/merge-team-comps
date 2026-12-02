@@ -2,8 +2,37 @@ import Image from "next/image";
 import { ReactNode } from "react";
 
 import { Trait } from "@/types";
+import { getTraitBreakpoints } from "@/utils/getTraitsActivation";
 
 import { InfoCard, InfoCardContent, InfoCardTrigger } from "./ui/info-card";
+
+/**
+ * `descriptionActive` holds one line per breakpoint below the max
+ * (e.g. "[2]" and "[4]" for a 2/4/6 trait), `descriptionMaxed` the max one.
+ * Without per-tier lines, the maxed text applies to all breakpoints.
+ */
+function getTierDescriptions(trait: Trait) {
+  const breakpoints = getTraitBreakpoints(trait.maxCount);
+  const activeLines = (trait.descriptionActive ?? "")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  if (activeLines.length === 0) {
+    return [{ label: breakpoints.join("/"), text: trait.descriptionMaxed }];
+  }
+
+  return [
+    ...activeLines.map((text, index) => ({
+      label: String(breakpoints[index] ?? "?"),
+      text,
+    })),
+    {
+      label: String(breakpoints[breakpoints.length - 1]),
+      text: trait.descriptionMaxed,
+    },
+  ];
+}
 
 export function TraitInfoCard({
   children,
@@ -16,6 +45,8 @@ export function TraitInfoCard({
   className?: string;
   asChild?: boolean;
 }) {
+  const tiers = getTierDescriptions(trait);
+
   return (
     <InfoCard>
       <InfoCardTrigger className={className} asChild={asChild}>
@@ -35,16 +66,12 @@ export function TraitInfoCard({
           </div>
           <p className="text-muted-foreground text-xs">{trait.description}</p>
 
-          {trait.descriptionActive && (
-            <p className="text-muted-foreground text-xs">
-              <span>[2] </span>
-              <span>{trait.descriptionActive}</span>
+          {tiers.map((tier) => (
+            <p key={tier.label} className="text-muted-foreground text-xs">
+              <span>[{tier.label}] </span>
+              <span>{tier.text}</span>
             </p>
-          )}
-          <p className="text-muted-foreground text-xs">
-            <span>{trait.descriptionActive ? "[4] " : "[2] "}</span>
-            <span>{trait.descriptionMaxed}</span>
-          </p>
+          ))}
         </div>
       </InfoCardContent>
     </InfoCard>

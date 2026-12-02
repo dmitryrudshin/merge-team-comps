@@ -1,4 +1,5 @@
 import {
+  boolean,
   index,
   integer,
   numeric,
@@ -35,6 +36,9 @@ export const troops = pgTable("troops", {
 
   elixir: integer().notNull(),
 
+  // Not offered in the normal shop, only unlockable through orb / Ruler Quest rewards
+  orbOnly: boolean("orb_only").notNull().default(false),
+
   imageUrl: text("image_url").notNull(),
 });
 
@@ -44,10 +48,12 @@ export const combinations = pgTable(
     id: serial().primaryKey(),
     teamSize: integer("team_size").notNull(),
     elixir: numeric({ precision: 10, scale: 2 }).notNull(),
+    orbTroopCount: integer("orb_troop_count").notNull().default(0),
   },
   (table) => [
     index("size_idx").on(table.teamSize),
     index("elixir_idx").on(table.elixir),
+    index("orb_troop_count_idx").on(table.orbTroopCount),
   ],
 );
 

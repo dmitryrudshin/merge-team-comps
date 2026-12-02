@@ -22,7 +22,8 @@ export function BonusTraits({ traits }: { traits: Trait[] }) {
   return (
     <div className="flex flex-col gap-2">
       <span className="text-muted-foreground text-xs">
-        Bonus traits from rulers/modifiers
+        Bonus traits from rulers/modifiers (e.g. Barbarian King counts as Clan),
+        trait emblems or trait dummies
       </span>
       <MultiSelect
         onValuesChange={(value) => setBonusTraits(value)}

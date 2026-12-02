@@ -49,6 +49,11 @@ export async function getCombinations(options?: {
       conditions.push(eq(combinations.teamSize, options.filters.teamSize));
     }
 
+    const maxOrbTroops = options.filters?.maxOrbTroops;
+    if (maxOrbTroops !== null && maxOrbTroops !== undefined) {
+      conditions.push(lte(combinations.orbTroopCount, maxOrbTroops));
+    }
+
     const bonusCondition =
       bonusTraits.length > 0
         ? inArray(traitsToCombinations.traitId, bonusTraits)
@@ -180,7 +185,13 @@ export async function getCombinations(options?: {
 
     if (options.filters?.minActive4Traits) {
       conditions.push(
-        hasTraitQuantityInRange(options.filters.minActive4Traits, 4),
+        hasTraitQuantityInRange(options.filters.minActive4Traits, 4, 5),
+      );
+    }
+
+    if (options.filters?.minActive6Traits) {
+      conditions.push(
+        hasTraitQuantityInRange(options.filters.minActive6Traits, 6),
       );
     }
 
@@ -273,6 +284,7 @@ export async function getCombinations(options?: {
       id: combination.id,
       teamSize: combination.teamSize,
       elixir: combination.elixir,
+      orbTroopCount: combination.orbTroopCount,
 
       troops: combination.troopsToCombinations.map((joinEntry) => ({
         id: joinEntry.troop.id,
@@ -280,6 +292,7 @@ export async function getCombinations(options?: {
         simplifiedName: joinEntry.troop.simplifiedName,
         description: joinEntry.troop.description,
         elixir: joinEntry.troop.elixir,
+        orbOnly: joinEntry.troop.orbOnly,
         imageUrl: joinEntry.troop.imageUrl,
         traits: joinEntry.troop.traitsToTroops.map((trait) => trait.trait),
       })),
