@@ -36,7 +36,7 @@ const traitSchema = z.object({
   simplifiedName: z.string().min(1, "Simplified name is required"),
   description: z.string().min(1, "Description is required"),
   descriptionActive: z.string().nullable().optional(),
-  descriptionMaxed: z.string().min(1, "Maxed description is required"),
+  descriptionMaxed: z.string(),
   maxCount: z.number().int().min(1),
   color: z.string().min(1, "Color is required"),
   imageUrl: z.string().nullable().optional(),
@@ -348,7 +348,7 @@ export function TraitDialog({
               name="descriptionMaxed"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Maxed Description</FormLabel>
+                  <FormLabel>Maxed Description (Optional)</FormLabel>
                   <FormControl>
                     <Textarea {...field} />
                   </FormControl>

@@ -106,5 +106,11 @@ export const traitsToCombinations = pgTable(
       table.traitId,
       table.traitCount,
     ),
+    // "comps with >= N of trait X" without reading every row of trait X
+    index("trait_count_combination_idx").on(
+      table.traitId,
+      table.traitCount,
+      table.combinationId,
+    ),
   ],
 );

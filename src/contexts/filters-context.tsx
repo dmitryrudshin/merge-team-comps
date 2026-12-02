@@ -3,6 +3,7 @@
 import { ReactNode, createContext, useState } from "react";
 
 import {
+  BonusTrait,
   Filters,
   RequiredTrait,
   SortDirection,
@@ -25,6 +26,7 @@ export const FiltersContext = createContext<
       setMinActive6Traits: (count: number | null) => void;
       setMaxOrbTroops: (count: number | null) => void;
       setBonusTraits: (traits: string[]) => void;
+      setBonusTraitCount: (traitId: number, count: number) => void;
       toggleTrait: (traitId: number) => void;
       setTraitCount: (traitId: number, count: number) => void;
       setRequiredTroops: (troops: string[]) => void;
@@ -48,7 +50,7 @@ export function FiltersProvider({ children }: { children: ReactNode }) {
   const [minActive4Traits, setMinActive4Traits] = useState<number | null>(null);
   const [minActive6Traits, setMinActive6Traits] = useState<number | null>(null);
   const [maxOrbTroops, setMaxOrbTroops] = useState<number | null>(null);
-  const [bonusTraits, setBonusTraitsState] = useState<number[]>([]);
+  const [bonusTraits, setBonusTraitsState] = useState<BonusTrait[]>([]);
   const [requiredTraits, setRequiredTraits] = useState<RequiredTrait[]>([]);
   const [requiredTroops, setRequiredTroopsState] = useState<number[]>([]);
   const [bannedTroops, setBannedTroopsState] = useState<number[]>([]);
@@ -74,7 +76,17 @@ export function FiltersProvider({ children }: { children: ReactNode }) {
   }
 
   function setBonusTraits(traits: string[]) {
-    setBonusTraitsState(traits.map(Number));
+    setBonusTraitsState((prev) =>
+      traits
+        .map(Number)
+        .map((id) => prev.find((bonus) => bonus.id === id) ?? { id, count: 1 }),
+    );
+  }
+
+  function setBonusTraitCount(traitId: number, count: number) {
+    setBonusTraitsState((prev) =>
+      prev.map((bonus) => (bonus.id === traitId ? { ...bonus, count } : bonus)),
+    );
   }
 
   function setRequiredTroops(troops: string[]) {
@@ -127,6 +139,7 @@ export function FiltersProvider({ children }: { children: ReactNode }) {
         setMinActive6Traits,
         setMaxOrbTroops,
         setBonusTraits,
+        setBonusTraitCount,
         setSelectedTeam,
         toggleTrait,
         setTraitCount,

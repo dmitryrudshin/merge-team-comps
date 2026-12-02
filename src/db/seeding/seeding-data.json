@@ -5,105 +5,86 @@
       "simplifiedName": "clan",
       "maxCount": 6,
       "color": "#79c0f3",
-      "description": "HP below 50%: Clans recover HP and gain bonus Hit Speed for 3s (1x per round)",
-      "active": "Recover 30% HP, +15% Hit Speed\nRecover 50% HP, +30% Hit Speed",
-      "maxed": "Recover 100% HP, +60% Hit Speed"
+      "description": "HP below 50%: Clans recover HP and gain bonus Hit Speed for 3s (1x per round)"
     },
     {
       "name": "Noble",
       "simplifiedName": "noble",
       "maxCount": 6,
       "color": "#f4d25d",
-      "description": "Noble troops deal bonus damage and take reduced damage",
-      "active": "+15% damage dealt, -15% damage taken\n+30% damage dealt, -30% damage taken",
-      "maxed": "+60% damage dealt, -60% damage taken"
+      "description": "Noble troops deal bonus and take reduced damage"
     },
     {
       "name": "Goblin",
       "simplifiedName": "goblin",
       "maxCount": 6,
       "color": "#84e030",
-      "description": "After a few hits, Goblins gain Elixir",
-      "maxed": "Elixir gain increases with each tier"
+      "description": "After a few hits, gain Elixir"
     },
     {
       "name": "Undead",
       "simplifiedName": "undead",
       "maxCount": 6,
       "color": "#a5fbb7",
-      "description": "Every unit defeated increases Undeads' HP and damage for the rest of the game",
-      "active": "+1% HP and damage per unit defeated\n+3% HP and damage per unit defeated",
-      "maxed": "+5% HP and damage per unit defeated"
+      "description": "Every unit defeated increases Undeads' HP and damage for the rest of the game"
     },
     {
       "name": "Forest",
       "simplifiedName": "forest",
       "maxCount": 6,
       "color": "#4fd16b",
-      "description": "Forests gain bonus Hit Speed. Every few seconds, the lowest HP Forest becomes invisible for 2s",
-      "active": "+15% Hit Speed, invisibility every 4.5s\n+30% Hit Speed, invisibility every 3.5s",
-      "maxed": "+60% Hit Speed, invisibility every 2.5s"
+      "description": "Forests gain bonus Hit Speed. Every few seconds, the lowest HP Forest becomes invisible for 2s"
     },
     {
       "name": "Ace",
       "simplifiedName": "ace",
-      "maxCount": 4,
+      "maxCount": 6,
       "color": "#a58cfc",
       "description": "Combat Start: Aces gain bonus damage and lifesteal. Strongest ally becomes Captain and has triple the bonus",
-      "active": "Captain gains +40% damage and lifesteal",
-      "maxed": "Captain gains +70% damage and lifesteal"
+      "active": "+10% damage and lifesteal\n+20% damage and lifesteal",
+      "maxed": "+50% damage and lifesteal"
     },
     {
       "name": "Warrior",
       "simplifiedName": "warrior",
-      "maxCount": 4,
+      "maxCount": 6,
       "color": "#f25762",
-      "description": "Warriors gain bonus Hit and Movement Speed 5s after combat start",
-      "maxed": "Bigger Hit and Movement Speed bonus at 4"
+      "description": "Warriors gain bonus Hit and Movement Speed 5s after combat start"
     },
     {
       "name": "Tank",
       "simplifiedName": "tank",
-      "maxCount": 4,
+      "maxCount": 6,
       "color": "#e5e642",
-      "description": "Tanks gain a shield and are immune to control effects until it breaks",
-      "maxed": "Stronger shield at 4"
+      "description": "Tanks gain a shield and are immune to control effects until it breaks"
     },
     {
       "name": "Ranger",
       "simplifiedName": "ranger",
-      "maxCount": 4,
+      "maxCount": 6,
       "color": "#7ee8cc",
-      "description": "Rangers gain bonus Hit Speed per attack, stacking up to 10x",
-      "active": "+10% Hit Speed per attack",
-      "maxed": "+15% Hit Speed per attack"
+      "description": "Rangers gain bonus Hit Speed per attack, stacking up to 10x"
     },
     {
       "name": "Superstar",
       "simplifiedName": "superstar",
-      "maxCount": 4,
+      "maxCount": 6,
       "color": "#7ecbfb",
-      "description": "Combat Start: Superstars' ability bar is partially filled with a 50% chance to recast their ability",
-      "active": "Ability bar starts 1/2 full",
-      "maxed": "Ability bar starts full"
+      "description": "Combat Start: Superstars' ability bar is partially filled with a 50% chance to recast their ability"
     },
     {
       "name": "Assassin",
       "simplifiedName": "assassin",
-      "maxCount": 4,
+      "maxCount": 6,
       "color": "#f16247",
-      "description": "Combat Start: Assassins leap to enemy backline. Defeating a troop grants bonus Hit Speed for 3s",
-      "active": "+30% Hit Speed for 3s after defeating a troop",
-      "maxed": "+60% Hit Speed for 3s after defeating a troop"
+      "description": "Combat Start: Assassins leap to enemy backline. Defeating a troop grants bonus Hit Speed for 3s"
     },
     {
       "name": "Blaster",
       "simplifiedName": "blaster",
-      "maxCount": 4,
+      "maxCount": 6,
       "color": "#d9a066",
-      "description": "Blasters gain +1 Range and extra damage based on distance",
-      "active": "+10% damage per tile of distance",
-      "maxed": "+15% damage per tile of distance"
+      "description": "Blasters gain +1 Range and extra damage based on distance"
     }
   ],
   "troops": [

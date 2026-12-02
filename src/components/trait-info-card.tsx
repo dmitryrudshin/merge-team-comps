@@ -9,7 +9,8 @@ import { InfoCard, InfoCardContent, InfoCardTrigger } from "./ui/info-card";
 /**
  * `descriptionActive` holds one line per breakpoint below the max
  * (e.g. "[2]" and "[4]" for a 2/4/6 trait), `descriptionMaxed` the max one.
- * Without per-tier lines, the maxed text applies to all breakpoints.
+ * Without per-tier lines, the maxed text applies to all breakpoints, and
+ * without either only the description is shown.
  */
 function getTierDescriptions(trait: Trait) {
   const breakpoints = getTraitBreakpoints(trait.maxCount);
@@ -19,7 +20,9 @@ function getTierDescriptions(trait: Trait) {
     .filter(Boolean);
 
   if (activeLines.length === 0) {
-    return [{ label: breakpoints.join("/"), text: trait.descriptionMaxed }];
+    return trait.descriptionMaxed
+      ? [{ label: breakpoints.join("/"), text: trait.descriptionMaxed }]
+      : [];
   }
 
   return [
@@ -64,7 +67,12 @@ export function TraitInfoCard({
             />
             <p className="font-bold">{trait.name}</p>
           </div>
-          <p className="text-muted-foreground text-xs">{trait.description}</p>
+          <p className="text-muted-foreground text-xs">
+            {tiers.length === 0 && (
+              <span>[{getTraitBreakpoints(trait.maxCount).join("/")}] </span>
+            )}
+            {trait.description}
+          </p>
 
           {tiers.map((tier) => (
             <p key={tier.label} className="text-muted-foreground text-xs">

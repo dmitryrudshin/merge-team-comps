@@ -17,7 +17,7 @@ interface InputTrait {
   color: string;
   description: string;
   active?: string;
-  maxed: string;
+  maxed?: string;
 }
 
 interface InputTroop {
@@ -92,7 +92,7 @@ async function seedTraits(inputTraits: InputTrait[]) {
       color: t.color,
       description: t.description,
       descriptionActive: t.active ?? null,
-      descriptionMaxed: t.maxed,
+      descriptionMaxed: t.maxed ?? "",
       imageUrl: fileToBase64(colorImagePath),
       whiteImageUrl: fileToBase64(whiteImagePath),
     };
